@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+      <defs><linearGradient id="ib_u21" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1CC59A"/><stop offset="1" stop-color="#0B6E52"/></linearGradient><radialGradient id="ig_u21" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1024" height="1024" rx="230" fill="url(#ib_u21)"/>
+      <rect width="1024" height="1024" rx="230" fill="url(#ig_u21)"/>
+      <g transform="translate(152 152) scale(7.2)">
+      <defs><linearGradient id="ictealRing_u20_u21" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DDC6E"/><stop offset=".55" stop-color="#12A884"/><stop offset="1" stop-color="#0E8540"/></linearGradient></defs>
+      <g fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"><path d="M83.55 32.16 A38 38 0 0 1 83.55 67.84" /><path d="M79.11 74.43 A38 38 0 0 1 46.03 87.79" /><path d="M38.26 86.14 A38 38 0 0 1 13.47 60.47" /><path d="M12.09 52.65 A38 38 0 0 1 26.60 20.06" /><path d="M33.34 15.85 A38 38 0 0 1 66.66 15.85" /></g>
+      <g fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(0 0)">
+        <path d="M50 28 V56"/><path d="M39 45.5 L50 56.5 L61 45.5"/>
+        <path d="M33 61 V64 a5 5 0 0 0 5 5 H62 a5 5 0 0 0 5 -5 V61"/>
+      </g>
+      <g transform="translate(77.5 22.5) scale(1) rotate(0)"><path fill="#D7FFF1" d="M0 -11 C1.2 -3 3 -1.2 11 0 C3 1.2 1.2 3 0 11 C-1.2 3 -3 1.2 -11 0 C-3 -1.2 -1.2 -3 0 -11Z"/></g>
+    </g>
+    </svg>

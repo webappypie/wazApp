@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WazApp video</title>
+<link rel="stylesheet" href="lib/brand.css">
+<script src="lib/art.js"></script><script src="lib/screens.js"></script><script src="lib/compositions.js"></script><script src="lib/video.js"></script>
+<style>html,body{background:#062E1A;overflow:hidden}</style>
+</head><body><div id="stage"></div>
+<script>
+  // video.html?cut=main&fmt=v&t=3.2  (preview a single frame);  make_video.js drives window.setT(t).
+  const q = new URLSearchParams(location.search);
+  const cut = q.get('cut') || 'main', fmt = q.get('fmt') || 'v';
+  const st = document.getElementById('stage');
+  window.DURATION = VIDEO.duration(cut);
+  window.setT = (t) => { const f = VIDEO.frame(cut, fmt, t); st.style.width = f.w + 'px'; st.style.height = f.h + 'px'; st.innerHTML = f.html; };
+  window.setT(+(q.get('t') || 0));
+  window.TIMELINE = VIDEO.timeline(cut);
+  document.fonts.ready.then(() => { window.__ready = true; });
+</script></body></html>

@@ -1,0 +1,830 @@
+[
+ {
+  "id": "logo_mark",
+  "out": "branding/logo/wazapp_logo_mark_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_mark_white",
+  "out": "branding/logo/wazapp_logo_mark_white_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_mark_mono_dark",
+  "out": "branding/logo/wazapp_logo_mark_mono_dark_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_horizontal_light",
+  "out": "branding/logo/wazapp_logo_horizontal_light.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_horizontal_dark",
+  "out": "branding/logo/wazapp_logo_horizontal_dark.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_horizontal_tagline_light",
+  "out": "branding/logo/wazapp_logo_horizontal_tagline_light.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_horizontal_tagline_dark",
+  "out": "branding/logo/wazapp_logo_horizontal_tagline_dark.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_stacked_light",
+  "out": "branding/logo/wazapp_logo_stacked_light.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "logo_stacked_dark",
+  "out": "branding/logo/wazapp_logo_stacked_dark.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "tagline_lockup",
+  "out": "branding/tagline/wazapp_tagline_save_style_share_light.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "tagline_lockup_dark",
+  "out": "branding/tagline/wazapp_tagline_save_style_share_dark.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "splash_android",
+  "out": "branding/splash/wazapp_splash_android_1098x2358.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "splash_ios",
+  "out": "branding/splash/wazapp_splash_ios_1320x2868.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "icon_primary",
+  "out": "app_icon/store/google_play_icon_512.png",
+  "scale": 0.5,
+  "alpha": true
+ },
+ {
+  "id": "icon_primary",
+  "out": "app_icon/store/app_store_icon_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_primary",
+  "out": "app_icon/variations/wazapp_icon_primary_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_primary_rounded",
+  "out": "app_icon/variations/wazapp_icon_primary_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_dark",
+  "out": "app_icon/variations/wazapp_icon_dark_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_dark_rounded",
+  "out": "app_icon/variations/wazapp_icon_dark_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_light",
+  "out": "app_icon/variations/wazapp_icon_light_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_light_rounded",
+  "out": "app_icon/variations/wazapp_icon_light_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_teal",
+  "out": "app_icon/variations/wazapp_icon_teal_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_teal_rounded",
+  "out": "app_icon/variations/wazapp_icon_teal_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_gold",
+  "out": "app_icon/variations/wazapp_icon_gold_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_gold_rounded",
+  "out": "app_icon/variations/wazapp_icon_gold_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_mono",
+  "out": "app_icon/variations/wazapp_icon_mono_1024.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "icon_mono_rounded",
+  "out": "app_icon/variations/wazapp_icon_mono_rounded_1024.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "adaptive_foreground",
+  "out": "app_icon/android_adaptive/ic_launcher_foreground_432.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "adaptive_background",
+  "out": "app_icon/android_adaptive/ic_launcher_background_432.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "adaptive_monochrome",
+  "out": "app_icon/android_adaptive/ic_launcher_monochrome_432.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "icon_preview_board",
+  "out": "app_icon/wazapp_icon_system_board_1920x1080.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "favicon_16",
+  "out": "website_assets/favicons/favicon-16x16.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "favicon_32",
+  "out": "website_assets/favicons/favicon-32x32.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "favicon_48",
+  "out": "website_assets/favicons/favicon-48x48.png",
+  "scale": 1,
+  "alpha": true
+ },
+ {
+  "id": "favicon_180",
+  "out": "website_assets/favicons/apple-touch-icon-180x180.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "favicon_192",
+  "out": "website_assets/favicons/favicon-192x192.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "favicon_512",
+  "out": "website_assets/favicons/favicon-512x512.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_01_home",
+  "out": "store_screenshots/google_play_phone_1080x1920/01_home.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_02_multi",
+  "out": "store_screenshots/google_play_phone_1080x1920/02_multi.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_03_statuses",
+  "out": "store_screenshots/google_play_phone_1080x1920/03_statuses.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_04_photoEdit",
+  "out": "store_screenshots/google_play_phone_1080x1920/04_photo_edit.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_05_videoEdit",
+  "out": "store_screenshots/google_play_phone_1080x1920/05_video_edit.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_06_maker",
+  "out": "store_screenshots/google_play_phone_1080x1920/06_maker.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_07_festival",
+  "out": "store_screenshots/google_play_phone_1080x1920/07_festival.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "play_08_private",
+  "out": "store_screenshots/google_play_phone_1080x1920/08_private.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_01_saved",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/01_saved.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_02_photoEdit",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/02_photo_edit.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_03_maker",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/03_maker.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_04_festival",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/04_festival.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_05_discover",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/05_discover.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_06_events",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/06_events.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_07_private",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/07_private.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ios_08_storage",
+  "out": "store_screenshots/app_store_iphone_6.9in_1320x2868/08_storage.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_01_home",
+  "out": "store_screenshots/feature_showcase_1080x1920/01_home.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_02_single",
+  "out": "store_screenshots/feature_showcase_1080x1920/02_single.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_03_statuses",
+  "out": "store_screenshots/feature_showcase_1080x1920/03_statuses.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_04_gallery",
+  "out": "store_screenshots/feature_showcase_1080x1920/04_gallery.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_05_photoView",
+  "out": "store_screenshots/feature_showcase_1080x1920/05_photo_view.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_06_videoView",
+  "out": "store_screenshots/feature_showcase_1080x1920/06_video_view.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_07_multi",
+  "out": "store_screenshots/feature_showcase_1080x1920/07_multi.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_08_saved",
+  "out": "store_screenshots/feature_showcase_1080x1920/08_saved.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_09_photoEdit",
+  "out": "store_screenshots/feature_showcase_1080x1920/09_photo_edit.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_10_videoEdit",
+  "out": "store_screenshots/feature_showcase_1080x1920/10_video_edit.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_11_maker",
+  "out": "store_screenshots/feature_showcase_1080x1920/11_maker.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_12_festival",
+  "out": "store_screenshots/feature_showcase_1080x1920/12_festival.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_13_discover",
+  "out": "store_screenshots/feature_showcase_1080x1920/13_discover.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_14_weather",
+  "out": "store_screenshots/feature_showcase_1080x1920/14_weather.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_15_events",
+  "out": "store_screenshots/feature_showcase_1080x1920/15_events.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_16_private",
+  "out": "store_screenshots/feature_showcase_1080x1920/16_private.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_17_storage",
+  "out": "store_screenshots/feature_showcase_1080x1920/17_storage.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_18_notifications",
+  "out": "store_screenshots/feature_showcase_1080x1920/18_notifications.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_19_premium",
+  "out": "store_screenshots/feature_showcase_1080x1920/19_premium.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "showcase_20_settings",
+  "out": "store_screenshots/feature_showcase_1080x1920/20_settings.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "screen_00_splash",
+  "out": "store_screenshots/raw_app_screens_1098x2358/00_splash.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_01_home_dashboard",
+  "out": "store_screenshots/raw_app_screens_1098x2358/01_home_dashboard.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_02_home_single_source",
+  "out": "store_screenshots/raw_app_screens_1098x2358/02_home_single_source.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_03_statuses_by_day",
+  "out": "store_screenshots/raw_app_screens_1098x2358/03_statuses_by_day.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_04_status_gallery",
+  "out": "store_screenshots/raw_app_screens_1098x2358/04_status_gallery.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_05_photo_status_viewer",
+  "out": "store_screenshots/raw_app_screens_1098x2358/05_photo_status_viewer.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_06_video_status_viewer",
+  "out": "store_screenshots/raw_app_screens_1098x2358/06_video_status_viewer.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_07_save_multiple",
+  "out": "store_screenshots/raw_app_screens_1098x2358/07_save_multiple.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_08_saved_library",
+  "out": "store_screenshots/raw_app_screens_1098x2358/08_saved_library.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_09_photo_editor",
+  "out": "store_screenshots/raw_app_screens_1098x2358/09_photo_editor.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_10_video_editor",
+  "out": "store_screenshots/raw_app_screens_1098x2358/10_video_editor.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_11_text_status_maker",
+  "out": "store_screenshots/raw_app_screens_1098x2358/11_text_status_maker.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_12_festival_wishes",
+  "out": "store_screenshots/raw_app_screens_1098x2358/12_festival_wishes.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_13_daily_discover",
+  "out": "store_screenshots/raw_app_screens_1098x2358/13_daily_discover.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_14_weather_status",
+  "out": "store_screenshots/raw_app_screens_1098x2358/14_weather_status.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_15_nearby_events",
+  "out": "store_screenshots/raw_app_screens_1098x2358/15_nearby_events.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_16_private_folder",
+  "out": "store_screenshots/raw_app_screens_1098x2358/16_private_folder.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_17_storage_manager",
+  "out": "store_screenshots/raw_app_screens_1098x2358/17_storage_manager.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_18_notifications",
+  "out": "store_screenshots/raw_app_screens_1098x2358/18_notifications.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_19_premium",
+  "out": "store_screenshots/raw_app_screens_1098x2358/19_premium.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "screen_20_settings_permissions",
+  "out": "store_screenshots/raw_app_screens_1098x2358/20_settings_permissions.png",
+  "scale": 3,
+  "alpha": false
+ },
+ {
+  "id": "play_feature_graphic",
+  "out": "cover_graphics/google_play_feature_graphic_1024x500.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_cover_1600x900",
+  "out": "cover_graphics/wazapp_main_cover_1600x900.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "fb_cover_1640x624",
+  "out": "cover_graphics/facebook_page_cover_1640x624.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_hero_1920x1080",
+  "out": "website_assets/wazapp_website_hero_1920x1080.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_hero_1920x1080",
+  "out": "website_assets/wazapp_website_hero_3840x2160@2x.jpg",
+  "scale": 2,
+  "alpha": false
+ },
+ {
+  "id": "og_image_1200x630",
+  "out": "website_assets/wazapp_open_graph_1200x630.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_app_promo_banner_1200x400",
+  "out": "website_assets/wazapp_app_promo_banner_1200x400.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_banner_728x90",
+  "out": "website_assets/wazapp_leaderboard_banner_728x90.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "web_banner_300x250",
+  "out": "website_assets/wazapp_mrec_banner_300x250.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_status_saver",
+  "out": "seo_images/wazapp-status-saver-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_business_support",
+  "out": "seo_images/wazapp-business-support-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_photo_video_editor",
+  "out": "seo_images/wazapp-photo-video-editor-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_festival_wishes",
+  "out": "seo_images/wazapp-festival-wishes-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_daily_discover",
+  "out": "seo_images/wazapp-daily-discover-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_private_folder",
+  "out": "seo_images/wazapp-private-folder-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_storage_manager",
+  "out": "seo_images/wazapp-storage-manager-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "seo_text_status_maker",
+  "out": "seo_images/wazapp-text-status-maker-1200x800.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_01_launch_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_01_launch.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_02_save_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_02_save.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_03_editor_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_03_editor.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_04_festival_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_04_festival.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_05_discover_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_05_discover.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_post_06_private_1080x1350",
+  "out": "social_media/instagram_facebook_feed_1080x1350/post_06_private.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_square_01_tagline_1080x1080",
+  "out": "social_media/square_1080x1080/square_01_tagline.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "ig_square_02_features_1080x1080",
+  "out": "social_media/square_1080x1080/square_02_features.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "story_01_save_1080x1920",
+  "out": "social_media/stories_1080x1920/story_01_save.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "story_02_festival_1080x1920",
+  "out": "social_media/stories_1080x1920/story_02_festival.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "reel_cover_15s",
+  "out": "reels/covers/reel_cover_15s_1080x1920.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "reel_cover_main",
+  "out": "reels/covers/reel_cover_main_1080x1920.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "reel_cover_festival",
+  "out": "reels/covers/reel_cover_festival_1080x1920.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "yt_thumbnail_main_1280x720",
+  "out": "youtube/thumbnails/yt_thumbnail_main_1280x720.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "yt_thumbnail_60s_1280x720",
+  "out": "youtube/thumbnails/yt_thumbnail_60s_1280x720.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "yt_channel_banner_2560x1440",
+  "out": "youtube/channel_art/yt_channel_banner_2560x1440.jpg",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_01_cover",
+  "out": "brand_guidelines/pages/01_cover.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_02_story",
+  "out": "brand_guidelines/pages/02_story.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_03_logo",
+  "out": "brand_guidelines/pages/03_logo.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_04_clearspace",
+  "out": "brand_guidelines/pages/04_clearspace.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_05_dont",
+  "out": "brand_guidelines/pages/05_dont.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_06_colour",
+  "out": "brand_guidelines/pages/06_colour.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_07_type",
+  "out": "brand_guidelines/pages/07_type.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_08_ui",
+  "out": "brand_guidelines/pages/08_ui.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_09_icon",
+  "out": "brand_guidelines/pages/09_icon.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "guide_10_voice",
+  "out": "brand_guidelines/pages/10_voice.png",
+  "scale": 1,
+  "alpha": false
+ },
+ {
+  "id": "contact_sheet",
+  "out": "brand_guidelines/wazapp_screen_inventory_sheet.png",
+  "scale": 1,
+  "alpha": false
+ }
+]

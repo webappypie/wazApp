@@ -1,0 +1,117 @@
+/* WazApp marketing design system — mirrors lib/core/design/tokens.dart of the app. */
+@font-face { font-family: 'Sora'; src: url('../fonts/Sora.ttf') format('truetype'); font-weight: 100 800; }
+@font-face { font-family: 'Jakarta'; src: url('../fonts/PlusJakartaSans.ttf') format('truetype'); font-weight: 200 800; }
+@font-face { font-family: 'Hind'; src: url('../fonts/Hind-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Hind'; src: url('../fonts/Hind-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Kalam'; src: url('../fonts/Kalam-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Pacifico'; src: url('../fonts/Pacifico-Regular.ttf'); }
+@font-face { font-family: 'Rozha'; src: url('../fonts/RozhaOne-Regular.ttf'); }
+@font-face { font-family: 'Tiro'; src: url('../fonts/TiroDevanagariHindi-Regular.ttf'); }
+@font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-SemiBold.ttf'); font-weight: 600; }
+
+:root {
+  --deep: #0B4D2C;      /* Deep Forest */
+  --emerald: #0E8540;   /* Emerald (primary) */
+  --fresh: #22B455;     /* Fresh Green */
+  --accent: #25D366;    /* Status Accent */
+  --teal: #12A884;      /* Teal */
+  --mint: #D7F5E2;      /* Mint container */
+  --surface: #F3F7F4;   /* Light surface */
+  --card: #FFFFFF;
+  --ink: #14201A;
+  --muted: #55635B;
+  --line: #D3DDD7;
+  --night: #0C1410;
+  --night-card: #16211B;
+  --gold: #F2A900;
+  --gold-surface: #FFF4D6;
+  --gold-ink: #5A3D00;
+  --danger: #DC2626;
+  --warn: #B45309;
+  --grad-brand: linear-gradient(135deg, #3DDC6E 0%, #0E8540 100%);
+  --grad-hero: linear-gradient(135deg, #22B455 0%, #0E8540 100%);
+  --grad-splash: linear-gradient(160deg, #0E8540 0%, #0B4D2C 70%, #073821 100%);
+  --grad-teal: linear-gradient(135deg, #14A37A 0%, #0B6E52 100%);
+  --grad-gold: linear-gradient(135deg, #FFD36B 0%, #F2A900 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: 'Jakarta', 'Hind', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sora { font-family: 'Sora', 'Hind', sans-serif; }
+.hind { font-family: 'Hind', sans-serif; }
+
+/* ---------- Canvas ---------- */
+#stage { position: relative; overflow: hidden; }
+
+/* ---------- Phone mockup (Android, punch-hole) ---------- */
+.phone {
+  position: absolute; width: 392px; height: 812px; border-radius: 56px;
+  background: linear-gradient(145deg, #2b3430, #0d1210 40%, #1d2522);
+  padding: 13px; box-shadow: 0 50px 90px rgba(4, 30, 16, .35), 0 18px 36px rgba(4, 30, 16, .25), inset 0 0 0 2px #3c4743;
+  transform-origin: top left;
+}
+.phone::before { /* side button */
+  content: ''; position: absolute; right: -4px; top: 190px; width: 4px; height: 92px; border-radius: 0 3px 3px 0; background: #1b2320;
+}
+.phone::after { content: ''; position: absolute; right: -4px; top: 120px; width: 4px; height: 50px; border-radius: 0 3px 3px 0; background: #1b2320; }
+.screen { position: relative; width: 366px; height: 786px; border-radius: 44px; overflow: hidden; background: var(--surface); }
+.punch { position: absolute; top: 12px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #050807; z-index: 50; box-shadow: inset 0 0 0 2px #1a2420; }
+
+/* ---------- App UI primitives (logical px, 366 x 786 screen) ---------- */
+.app { position: absolute; inset: 0; display: flex; flex-direction: column; font-size: 14px; }
+.sbar { width: 100%; height: 36px; flex: 0 0 36px; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0 28px; font-size: 13px; font-weight: 700; z-index: 20; }
+.sbar .r { display: flex; gap: 5px; align-items: center; }
+.sbar.light { color: #fff; } .sbar.dark { color: var(--ink); }
+.body { flex: 1; position: relative; overflow: hidden; }
+.pad { padding: 0 16px; }
+.h-title { font-family: 'Sora'; font-weight: 800; font-size: 22px; letter-spacing: -.3px; }
+.topbar { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; }
+.topbar .t { font-family: 'Sora'; font-weight: 700; font-size: 18px; flex: 1; }
+.iconbtn { width: 38px; height: 38px; border-radius: 19px; display: grid; place-items: center; }
+.card { background: #fff; border-radius: 18px; box-shadow: 0 8px 22px rgba(15, 138, 67, .09); border: 1px solid rgba(211, 221, 215, .55); }
+.sec-title { font-family: 'Sora'; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; }
+.sec-title small { font-family: 'Jakarta'; font-size: 12px; color: var(--emerald); font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 13px; border-radius: 15px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--ink); white-space: nowrap; }
+.chip.on { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.seg { display: flex; background: #E6EEE9; border-radius: 14px; padding: 4px; gap: 4px; }
+.seg div { flex: 1; text-align: center; padding: 8px 0; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.seg div.on { background: #fff; color: var(--emerald); box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.btn { height: 48px; border-radius: 24px; background: var(--grad-hero); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 22px rgba(14, 133, 64, .3); }
+.btn.ghost { background: #fff; color: var(--emerald); border: 1.5px solid var(--emerald); box-shadow: none; }
+.btn.disabled { background: #DFE8E2; color: #8A988F; box-shadow: none; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+.navbar { height: 70px; flex: 0 0 70px; background: #fff; display: flex; border-top: 1px solid #E3EAE5; padding-bottom: 8px; }
+.navbar div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.navbar div.on { color: var(--emerald); font-weight: 800; }
+.gesture { position: absolute; bottom: 7px; left: 50%; width: 120px; margin-left: -60px; height: 4px; border-radius: 2px; background: rgba(20, 32, 26, .35); z-index: 60; }
+.gesture.light { background: rgba(255, 255, 255, .6); }
+.thumb { position: relative; overflow: hidden; border-radius: 12px; background: #cfe; }
+.thumb > svg, .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.check { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #fff; background: rgba(0, 0, 0, .18); display: grid; place-items: center; }
+.check.on { background: var(--accent); border-color: #fff; }
+.vbadge { position: absolute; left: 6px; bottom: 6px; color: #fff; font-size: 10px; font-weight: 800; background: rgba(0, 0, 0, .45); border-radius: 8px; padding: 2px 6px; display: flex; align-items: center; gap: 3px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.row + .row { border-top: 1px solid #EDF2EE; }
+.row .tx { flex: 1; min-width: 0; }
+.row .tx b { display: block; font-size: 14px; font-weight: 700; }
+.row .tx span { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.ico-tile { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--mint); color: var(--emerald); flex: 0 0 40px; }
+.switch { width: 40px; height: 24px; border-radius: 12px; background: #C9D4CD; position: relative; flex: 0 0 40px; }
+.switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 9px; background: #fff; }
+.switch.on { background: var(--emerald); } .switch.on::after { left: 19px; }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 84px; background: #1E2924; color: #fff; border-radius: 14px; padding: 13px 16px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); z-index: 30; }
+.toast b { color: #5BD98A; margin-left: auto; }
+.sample-tag { position: absolute; z-index: 40; background: rgba(255, 255, 255, .92); color: var(--warn); border: 1px solid #F4D9B5; font-size: 10px; font-weight: 800; letter-spacing: .4px; padding: 3px 8px; border-radius: 9px; text-transform: uppercase; }
+
+/* ---------- Marketing composition primitives ---------- */
+.mk-h { font-family: 'Sora'; font-weight: 800; letter-spacing: -0.025em; line-height: 1.04; }
+.mk-sub { font-family: 'Jakarta'; font-weight: 500; line-height: 1.35; }
+.mk-kicker { font-family: 'Jakarta'; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.disclaimer { font-family: 'Jakarta'; font-weight: 500; opacity: .72; }
+.hl { color: var(--accent); }
+.bg-ring { position: absolute; pointer-events: none; }
+
+/* iOS frame variant (App Store concepts) */
+.phone.ios .punch { width: 104px; height: 30px; border-radius: 15px; margin-left: -52px; top: 11px; box-shadow: none; }
+.phone.ios .sbar { padding-left: 34px; padding-right: 30px; }

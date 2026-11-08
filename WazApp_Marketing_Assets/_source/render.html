@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>WazApp render</title>
+<link rel="stylesheet" href="lib/brand.css">
+<script src="lib/art.js"></script><script src="lib/screens.js"></script><script src="lib/compositions.js"></script><script src="lib/store.js"></script><script src="lib/marketing.js"></script>
+</head><body><div id="stage"></div>
+<script>
+  // Usage: render.html?id=<composition id>   (see lib/compositions.js)
+  const id = new URLSearchParams(location.search).get('id') || 'contact_sheet';
+  const c = COMPS[id]();
+  const st = document.getElementById('stage');
+  st.style.width = c.w + 'px'; st.style.height = c.h + 'px'; st.style.background = c.bg || '#fff';
+  st.innerHTML = c.html;
+  if (c.bg === 'transparent') { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; }
+  document.title = id;
+  document.fonts.ready.then(() => { window.__ready = true; });
+</script></body></html>
