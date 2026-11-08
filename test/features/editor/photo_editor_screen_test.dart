@@ -51,7 +51,7 @@ void main() {
     final id = await seedPhoto(tester, h);
     await openEditor(tester, h, id);
 
-    expect(find.text('Edit photo'), findsOneWidget);
+    expect(find.text('Photo Editor'), findsOneWidget);
     expect(enabled(tester, find.widgetWithIcon(IconButton, Icons.undo)), isFalse);
     expect(enabled(tester, find.widgetWithIcon(IconButton, Icons.redo)), isFalse);
     expect(enabled(tester, find.widgetWithIcon(IconButton, Icons.restart_alt)), isFalse);
@@ -66,6 +66,9 @@ void main() {
     final h = await Harness.create(tester);
     final id = await seedPhoto(tester, h);
     await openEditor(tester, h, id);
+    // The editor opens on Filters; switch to Adjust for the sliders.
+    await tester.tap(find.text('Adjust'));
+    await h.settle(tester, 3);
 
     // A slider drag is one undo step.
     await tester.drag(find.byType(Slider).first, const Offset(60, 0));
@@ -132,7 +135,7 @@ void main() {
     expect(find.text('Discard changes?'), findsOneWidget);
     await tester.tap(find.text('Keep editing'));
     await h.settle(tester, 3);
-    expect(find.text('Edit photo'), findsOneWidget);
+    expect(find.text('Photo Editor'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Close editor'));
     await h.settle(tester, 3);

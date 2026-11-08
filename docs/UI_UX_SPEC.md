@@ -36,3 +36,15 @@ Startup, onboarding, permission rationale/recovery, home/discovery, source-acces
 
 ## Implemented design system (Phase 7)
 Reference: the local Clenzy project (patterns only). Tokens: `core/design/tokens.dart` (colours, spacing, radii, type) and `core/design/waz_theme.dart` (`WazTheme` extension: hero gradients, on-hero colours, signature green, `AppMotion`). Fonts: Sora (display) + Plus Jakarta Sans (body), Hind as Devanagari fallback. Components: `AppCard`, `SectionTitle`, `AccentIcon`, `StatusPill`, `Entrance`, `StatusRing`, `MediaTile`, `EmptyState`/`ErrorState`/skeletons. Home shows one hero card per installed WhatsApp app; statuses open in a source screen grouped by day.
+
+## Design-reference redesign (Phase 8, Nov 2026)
+Implemented from the owner's two WazApp reference boards. Tokens: brand green `#0E8540` (darkened from the board's green to pass WCAG AA 4.5:1 with white text), accent `#25D366`, deep green `#0B4D2C`, teal `#12A884`, premium gold. Component kit: `core/widgets/waz_components.dart` (`WazLogo`, `GradientButton`, `PillAction`, `SegmentTabs`, `IconTile`, `ToolTile`/`ToolGrid`, `RowGroup`/`RowItem`, `PremiumBanner`, `RingAvatar`, `CircleCheck`, `SourceBadge`, `DonutChart`).
+Navigation: Home / Statuses / Saved / Tools / Settings. Private Folder, Storage Cleaner, Templates, Premium, Promotions and the Settings sub-pages are pushed routes.
+Deliberate deviations from the boards (no fake data or controls):
+- Contact names/avatars: WhatsApp's status folder has no sender data, so "contacts" are real day groups ("Today · 5 statuses · 2m ago"); rings show real thumbnails. No "My Status" ring.
+- No search on Statuses (files are hash-named; nothing meaningful to search).
+- Private Folder lock uses the phone's own fingerprint/face/screen lock; there is no app PIN keypad and no "Forgot password".
+- Premium shows only the real benefit (removes ads), no price and a disabled purchase button: no billing product ID is configured.
+- Promotions show only a signed WAPCentral campaign; no invented offers, discounts or app listings.
+- Tools lists only working tools (no Merge/Compress/GIF/Collage/Remove BG/PDF). Video editor keeps Trim/Crop/Text/Stickers/Output (no Speed/Filter/Music, which the encoder path does not support). Photo editor has no Brush.
+- Storage donut shows real device used/free (Android StatFs); "Clean Now" removes only export scratch, unreferenced files and broken entries.

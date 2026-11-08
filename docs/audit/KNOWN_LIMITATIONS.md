@@ -87,3 +87,12 @@ All runtime behaviour; only static analysis and unit/widget tests were run on th
 - A status that exists in WhatsApp but has no file in the status folder cannot be listed; the cause (download timing) was not reproduced end to end and is worded as "may".
 - Detection depends on the two `<queries>` package entries; a differently named WhatsApp build (e.g. a cloned/dual app with another package name) is not detected.
 - Regular WhatsApp, Android 10-12 and 14+ were not available on the test phone.
+
+## Phase 8 (design-reference redesign) additions
+- Verified by `flutter analyze` (clean) and `flutter test` (401 passing, 368 before) on the Windows host.
+- **Device run (2026-11-08, debug APK, Xiaomi 2201116SI / Android 13, WhatsApp + WhatsApp Business both installed):** splash, Home (both source cards with real counts), Statuses tabs + day groups, gallery, viewer (photo + video playback, heart = save + favourite, save, system share sheet), Saved, Tools, Status Maker, Photo Editor (filter applied and saved as a new copy, original kept), Private Folder (real device-auth prompt, cancel handled), Storage Cleaner (real StatFs figures), Premium, Settings, Permissions & Access, Set Up Access, light and dark themes. Test statuses were synthetic files pushed into the `.Statuses` folders and removed afterwards.
+- Found on the device and fixed: action snackbars never auto-hid (Flutter now persists snackbars with an action); pull-to-refresh on Statuses left the other app's tab count stale; sheets opened inside the tab (under the nav bar); card shadows were clipped square; dark status-bar icons on the green Home header; native launcher icon/splash still used the old teal mark.
+- Not exercised on the device: the video editor export, import from Photos/Files, gallery export, Clean Now on the phone (covered by host tests), and the legacy PNG launcher icons for Android < 8 (still the old mark).
+- Contact-wise grouping is not possible (no sender metadata in the status folder); day groups are shown instead. See UI_UX_SPEC "Design-reference redesign".
+- Premium/Remove Ads remains blocked on a store product ID; the screen is informational and its purchase/restore buttons are disabled.
+- Device storage figures come from a new `deviceStorage` method on the existing `status_access` channel (StatFs of the data partition); off Android the donut shows WazApp's own usage only.

@@ -11,7 +11,7 @@ import 'package:wazapp/features/library/presentation/saved_screen.dart';
 import 'package:wazapp/features/library/presentation/viewer_screen.dart';
 import 'package:wazapp/features/private_folder/data/device_auth_service.dart';
 import 'package:wazapp/features/private_folder/presentation/private_screen.dart';
-import 'package:wazapp/features/settings/presentation/settings_screen.dart';
+import 'package:wazapp/features/settings/presentation/settings_pages.dart';
 
 import '../../support/fakes.dart';
 import '../../support/harness.dart';
@@ -178,7 +178,8 @@ void main() {
     await seed(tester, h, 'secret.jpg', private: true);
     await tester.pumpWidget(ProviderScope(retry: (_, _) => null, overrides: h.overrides, child: const WazApp()));
     await h.settle(tester, 6);
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Private')));
+    await tester.tap(find.bySemanticsLabel('Private Folder').first); // Home tool tile
+
     await h.settle(tester, 6);
     expect(find.bySemanticsLabel(RegExp('private image secret.jpg')), findsOneWidget);
 
@@ -193,14 +194,12 @@ void main() {
 
   group('Settings lock switch', () {
     Future<void> openSettings(WidgetTester tester, Harness h) async {
-      await tester.pumpWidget(screenHost(h, const SettingsScreen()));
+      await tester.pumpWidget(screenHost(h, const AppLockPage()));
       await h.settle(tester, 6);
-      await tester.scrollUntilVisible(find.text('Require device authentication'), 200,
-          scrollable: find.byType(Scrollable).first);
-      await h.settle(tester, 3);
+      expect(find.text('Require device authentication'), findsOneWidget);
     }
 
-    bool switchOn(WidgetTester t) => t.widget<SwitchListTile>(find.byType(SwitchListTile)).value;
+    bool switchOn(WidgetTester t) => t.widget<Switch>(find.byType(Switch)).value;
 
     testWidgets('turning it on requires passing the prompt and is persisted', (tester) async {
       setLock(false);
@@ -209,7 +208,7 @@ void main() {
       await openSettings(tester, h);
       expect(switchOn(tester), isFalse);
 
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(find.byType(Switch));
       await h.pumpUntil(tester, () => switchOn(tester));
       expect(auth.prompts.single, contains('turn on'));
       expect((await SharedPreferences.getInstance()).getBool('private_lock_enabled_v1'), isTrue);
@@ -222,7 +221,7 @@ void main() {
       final auth = FakeAuth(outcomes: [AuthOutcome.cancelled]);
       final h = await Harness.create(tester, auth: auth);
       await openSettings(tester, h);
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(find.byType(Switch));
       await h.pumpUntil(tester, () => find.textContaining('Not changed').evaluate().isNotEmpty);
       expect(switchOn(tester), isFalse);
       expect((await SharedPreferences.getInstance()).getBool('private_lock_enabled_v1') ?? false, isFalse);
@@ -237,12 +236,12 @@ void main() {
       await openSettings(tester, h);
       expect(switchOn(tester), isTrue);
 
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(find.byType(Switch));
       await h.pumpUntil(tester, () => find.textContaining('Not changed').evaluate().isNotEmpty);
       expect(switchOn(tester), isTrue, reason: 'someone holding the unlocked phone cannot just switch it off');
 
       await tester.pump(const Duration(seconds: 5));
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(find.byType(Switch));
       await h.pumpUntil(tester, () => !switchOn(tester));
       expect(auth.prompts.last, contains('turn off'));
       expect((await SharedPreferences.getInstance()).getBool('private_lock_enabled_v1'), isFalse);
@@ -254,7 +253,7 @@ void main() {
       setLock(false);
       final h = await Harness.create(tester, auth: FakeAuth(availabilityValue: AuthAvailability.notEnrolled));
       await openSettings(tester, h);
-      expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).onChanged, isNull);
+      expect(tester.widget<Switch>(find.byType(Switch)).onChanged, isNull);
       expect(find.textContaining('no screen lock set up'), findsOneWidget);
       await h.dispose(tester);
     });

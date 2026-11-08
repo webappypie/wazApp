@@ -12,6 +12,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/design/waz_theme.dart';
+import '../../../core/widgets/waz_components.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/error/app_error.dart';
 import '../../../core/router/app_router.dart';
@@ -39,7 +41,8 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
   Object? _loadError;
   bool _loading = true;
 
-  EditorTool _tool = EditorTool.adjust;
+  // Opens on the filter presets, the first tool in the bar (design reference).
+  EditorTool _tool = EditorTool.filters;
   String? _selectedId;
   CropAspect _aspect = CropAspect.free;
   EditState? _gestureFrom;
@@ -133,11 +136,7 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
   Future<void> addText() async {
     final text = await _askText(title: 'Add text');
     if (text == null || text.trim().isEmpty || !mounted) return;
-    final o = TextOverlay(
-      id: _newId(),
-      text: text.trim(),
-      fontKey: containsDevanagari(text) ? 'hind' : 'poppins',
-    );
+    final o = TextOverlay(id: _newId(), text: text.trim(), fontKey: containsDevanagari(text) ? 'hind' : 'poppins');
     setState(() {
       _history.push(state.upsertOverlay(o));
       _selectedId = o.id;
@@ -239,10 +238,13 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
       // Leave the editor; the original and the new copy are both in Saved.
       final router = GoRouter.of(context);
       router.pop();
-      messenger.showSnackBar(SnackBar(
-        content: const Text('Saved as a new photo. The original is unchanged.'),
-        action: SnackBarAction(label: 'View', onPressed: () => router.go(AppRoutes.saved)),
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: const Text('Saved as a new photo. The original is unchanged.'),
+          action: SnackBarAction(label: 'View', onPressed: () => router.go(AppRoutes.saved)),
+          persist: false, // auto-hide like other snackbars; the action stays tappable meanwhile
+        ),
+      );
     } else if (error != null) {
       await showDialog<void>(
         context: context,
@@ -289,11 +291,17 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
     if (_loadError != null || _preview == null) {
       final msg = _loadError is AppError ? (_loadError as AppError).message : 'This photo could not be opened.';
-      return Scaffold(appBar: AppBar(), body: ErrorState(message: msg));
+      return Scaffold(
+        appBar: AppBar(),
+        body: ErrorState(message: msg),
+      );
     }
     final scheme = Theme.of(context).colorScheme;
     return PopScope(
@@ -306,14 +314,14 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
         appBar: AppBar(
           leading: IconButton(
             tooltip: 'Close editor',
-            icon: const Icon(Icons.close),
+            icon: const Icon(Icons.arrow_back_rounded),
             onPressed: () async {
               if (await _confirmDiscard() && context.mounted) context.pop();
             },
           ),
           // Four actions leave little room on a 360 dp phone: a smaller title keeps it from collapsing.
           titleSpacing: 0,
-          title: const Text('Edit photo', style: AppTextStyles.titleMedium),
+          title: Text('Photo Editor', style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.w700)),
           actions: [
             IconButton(
               tooltip: 'Undo',
@@ -328,20 +336,15 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
             IconButton(
               tooltip: 'Reset all edits',
               icon: const Icon(Icons.restart_alt),
-              onPressed: _history.present == EditState.initial ? null : () => setState(() {
-                    _history.reset();
-                    _selectedId = null;
-                    _aspect = CropAspect.free;
-                  }),
+              onPressed: _history.present == EditState.initial
+                  ? null
+                  : () => setState(() {
+                      _history.reset();
+                      _selectedId = null;
+                      _aspect = CropAspect.free;
+                    }),
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.sm),
-              child: FilledButton(
-                onPressed: _history.present == EditState.initial ? null : _save,
-                style: FilledButton.styleFrom(minimumSize: const Size(72, 40)),
-                child: const Text('Save'),
-              ),
-            ),
+            PillAction(label: 'Save', onPressed: _history.present == EditState.initial ? null : _save),
           ],
         ),
         body: Column(
@@ -384,7 +387,15 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
               top: false,
               child: Row(
                 children: [
-                  for (final t in EditorTool.values) Expanded(child: _toolButton(t, scheme)),
+                  // Design order: Filter, Adjust, Crop, Text, Sticker.
+                  for (final t in const [
+                    EditorTool.filters,
+                    EditorTool.adjust,
+                    EditorTool.crop,
+                    EditorTool.text,
+                    EditorTool.stickers,
+                  ])
+                    Expanded(child: _toolButton(t, scheme)),
                 ],
               ),
             ),
@@ -395,18 +406,18 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
   }
 
   Widget _panel() => switch (_tool) {
-        EditorTool.adjust => AdjustPanel(actions: this),
-        EditorTool.crop => CropPanel(actions: this),
-        EditorTool.filters => FilterPanel(actions: this, image: _preview!),
-        EditorTool.text => TextPanel(actions: this),
-        EditorTool.stickers => StickerPanel(actions: this),
-      };
+    EditorTool.adjust => AdjustPanel(actions: this),
+    EditorTool.crop => CropPanel(actions: this),
+    EditorTool.filters => FilterPanel(actions: this, image: _preview!),
+    EditorTool.text => TextPanel(actions: this),
+    EditorTool.stickers => StickerPanel(actions: this),
+  };
 
   Widget _toolButton(EditorTool t, ColorScheme scheme) {
     final (icon, label) = switch (t) {
       EditorTool.adjust => (Icons.tune, 'Adjust'),
       EditorTool.crop => (Icons.crop_rotate, 'Crop'),
-      EditorTool.filters => (Icons.auto_awesome, 'Filters'),
+      EditorTool.filters => (Icons.filter_vintage_outlined, 'Filters'),
       EditorTool.text => (Icons.title, 'Text'),
       EditorTool.stickers => (Icons.emoji_emotions_outlined, 'Stickers'),
     };
@@ -429,11 +440,23 @@ class _PhotoEditorScreenState extends ConsumerState<PhotoEditorScreen> implement
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, color: selected ? scheme.primary : scheme.onSurfaceVariant),
+                AnimatedContainer(
+                  duration: AppMotion.of(context, AppMotion.fast),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 4, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: selected ? scheme.primary.withValues(alpha: 0.14) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppRadius.full),
+                  ),
+                  child: Icon(icon, color: selected ? scheme.primary : scheme.onSurfaceVariant),
+                ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(label,
-                      style: AppTextStyles.labelSmall.copyWith(color: selected ? scheme.primary : scheme.onSurfaceVariant)),
+                  child: Text(
+                    label,
+                    style: AppTextStyles.labelSmall.copyWith(
+                      color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               ],
             ),

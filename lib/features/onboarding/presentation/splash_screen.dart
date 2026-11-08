@@ -16,7 +16,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/design/waz_theme.dart';
 import '../../../core/widgets/status_ring.dart';
+import '../../../core/widgets/waz_components.dart';
 
 /// How long the splash is shown at least (tests shorten it).
 final splashHoldProvider = Provider<Duration>((ref) => const Duration(milliseconds: 1300));
@@ -28,13 +30,9 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen>
-    with SingleTickerProviderStateMixin {
+class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
   static const _duration = Duration(milliseconds: 1300);
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: _duration,
-  );
+  late final AnimationController _c = AnimationController(vsync: this, duration: _duration);
   bool _navigated = false;
   bool _started = false;
 
@@ -95,84 +93,98 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         behavior: HitTestBehavior.opaque,
         onTap: _skip,
         child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [kBrandDeepTeal, Color(0xFF053F38)],
-            ),
-          ),
-          child: Center(
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (context, _) {
-                final ring = Curves.easeOutCubic.transform(
-                  Interval(0.0, 0.62).transform(_c.value),
-                );
-                final mark = Curves.easeOutBack.transform(
-                  Interval(0.10, 0.50).transform(_c.value),
-                );
-                final title = Curves.easeOut.transform(
-                  Interval(0.45, 0.72).transform(_c.value),
-                );
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      width: 152,
-                      height: 152,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          CustomPaint(
-                            size: const Size(152, 152),
-                            painter: StatusRingPainter(
-                              segments: 3,
-                              color: kBrandAccent,
-                              trackColor: Colors.white.withValues(alpha: 0.10),
-                              progress: ring,
-                              strokeWidth: 7,
-                              gapRadians: 0.34,
-                            ),
-                          ),
-                          Transform.scale(
-                            scale: mark.clamp(0.0, 1.2),
-                            child: const AppMark(size: 84),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Opacity(
-                      opacity: title,
-                      child: Transform.translate(
-                        offset: Offset(0, 12 * (1 - title)),
-                        child: Text(
-                          'WazApp',
-                          style: AppTextStyles.headlineLarge.copyWith(
-                            color: Colors.white,
-                            letterSpacing: 0.5,
-                          ),
+          decoration: BoxDecoration(gradient: context.waz.splashGradient),
+          child: Stack(
+            children: [
+              // Loading bar tied to the real splash timeline (the onboarding flag read runs alongside it).
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 72,
+                child: Center(
+                  child: AnimatedBuilder(
+                    animation: _c,
+                    builder: (context, _) => ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadius.full),
+                      child: SizedBox(
+                        width: 96,
+                        height: 5,
+                        child: LinearProgressIndicator(
+                          value: _c.value,
+                          backgroundColor: Colors.white.withValues(alpha: 0.25),
+                          valueColor: const AlwaysStoppedAnimation(Colors.white),
                         ),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    MergeSemantics(
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (var i = 0; i < words.length; i++)
-                            _Word(
-                              text: words[i],
-                              t: Interval(0.58 + i * 0.11, 0.78 + i * 0.11).transform(_c.value),
+                  ),
+                ),
+              ),
+              Center(
+                child: AnimatedBuilder(
+                  animation: _c,
+                  builder: (context, _) {
+                    final ring = Curves.easeOutCubic.transform(Interval(0.0, 0.62).transform(_c.value));
+                    final mark = Curves.easeOutBack.transform(Interval(0.10, 0.50).transform(_c.value));
+                    final title = Curves.easeOut.transform(Interval(0.45, 0.72).transform(_c.value));
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 152,
+                          height: 152,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              CustomPaint(
+                                size: const Size(152, 152),
+                                painter: StatusRingPainter(
+                                  segments: 3,
+                                  color: Colors.white.withValues(alpha: 0.9),
+                                  trackColor: Colors.white.withValues(alpha: 0.12),
+                                  progress: ring,
+                                  strokeWidth: 7,
+                                  gapRadians: 0.34,
+                                ),
+                              ),
+                              Transform.scale(scale: mark.clamp(0.0, 1.2), child: const AppMark(size: 96)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        Opacity(
+                          opacity: title,
+                          child: Transform.translate(
+                            offset: Offset(0, 12 * (1 - title)),
+                            child: Text(
+                              'WazApp',
+                              style: AppTextStyles.headlineLarge.copyWith(
+                                color: Colors.white,
+                                fontSize: 40,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.3,
+                              ),
                             ),
-                        ],
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        MergeSemantics(
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            children: [
+                              for (var i = 0; i < words.length; i++)
+                                _Word(
+                                  text: words[i],
+                                  t: Interval(0.58 + i * 0.11, 0.78 + i * 0.11).transform(_c.value),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -194,44 +206,24 @@ class _Word extends StatelessWidget {
         offset: Offset(0, 8 * (1 - v)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Text(
-            text,
-            style: AppTextStyles.bodyLarge.copyWith(
-              color: Colors.white.withValues(alpha: 0.88),
-            ),
-          ),
+          child: Text(text, style: AppTextStyles.bodyLarge.copyWith(color: Colors.white.withValues(alpha: 0.88))),
         ),
       ),
     );
   }
 }
 
-/// Original WazApp mark: a rounded tile with a download arrow into a "status ring".
+/// The WazApp mark (see [WazLogo]); kept as a named widget for the splash and older call sites.
 class AppMark extends StatelessWidget {
   const AppMark({super.key, this.size = 64});
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'WazApp logo',
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [kBrandGreen, kBrandAccent],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(size * 0.28),
-        ),
-        child: Icon(
-          Icons.download_rounded,
-          size: size * 0.55,
-          color: Colors.white,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(size * 0.26),
+      boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
+    ),
+    child: WazLogo(size: size),
+  );
 }

@@ -34,9 +34,10 @@ class EmptyState extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       liveRegion: true,
+      // Scrolls when the space is short (small phones, large text, banners above it) instead of overflowing.
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xxxl),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl, vertical: AppSpacing.lg),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

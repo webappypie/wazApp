@@ -11,93 +11,105 @@ import '../../../core/design/tokens.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/media_tile.dart';
+import '../../../core/widgets/waz_components.dart';
 import '../../library/domain/library_models.dart';
 import '../../status_maker/domain/status_templates.dart';
 import '../../library/presentation/library_actions.dart';
 import '../../library/presentation/library_providers.dart';
 import '../../library/presentation/saved_screen.dart' show SavedThumb;
 
+/// The Tools tab (design reference: "More Tools"). Only tools that really work are listed; each tile
+/// opens the real feature.
 class CreateScreen extends ConsumerWidget {
   const CreateScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final video = ref.watch(videoEncoderProvider).isSupported;
+    final statuses = ref.watch(statusAccessServiceProvider).isSupported;
+    Widget grid(List<Widget> tiles) => ToolGrid(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      children: tiles,
+    );
     return Scaffold(
-      appBar: AppBar(title: const Text('Create')),
+      appBar: AppBar(title: const Text('Tools'), titleSpacing: AppSpacing.md + 4),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         children: [
-          _ToolCard(
-            icon: Icons.photo_filter_outlined,
-            title: 'Edit a photo',
-            body: 'Crop, rotate, adjust colours, apply filters, add text and stickers. '
-                'Your original photo is never changed.',
-            onTap: () => pickMediaToEdit(context, ref, MediaKind.image),
-          ),
-          if (ref.watch(videoEncoderProvider).isSupported) ...[
-            const SizedBox(height: AppSpacing.md),
-            _ToolCard(
-              icon: Icons.movie_edit,
-              title: 'Edit a video',
-              body: 'Trim, mute, crop and add text or stickers. Saved as a new MP4; your original is never changed.',
-              onTap: () => pickMediaToEdit(context, ref, MediaKind.video),
+          const GroupLabel('Create'),
+          grid([
+            ToolTile(
+              icon: Icons.auto_fix_high_rounded,
+              label: 'Status Maker',
+              hint: 'Text statuses in English or हिन्दी',
+              onTap: () => context.push(AppRoutes.statusMaker),
             ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          _ToolCard(
-            icon: Icons.format_quote_rounded,
-            title: 'Text status',
-            body: 'Make a status image in English or हिन्दी from ${kStatusTemplates.length} designs.',
-            onTap: () => context.push(AppRoutes.statusMaker),
+            ToolTile(
+              icon: Icons.dashboard_customize_rounded,
+              label: 'Templates',
+              hint: '${kStatusTemplates.length} status designs',
+              onTap: () => context.push(AppRoutes.templates),
+            ),
+            ToolTile(
+              icon: Icons.add_photo_alternate_rounded,
+              label: 'Import Media',
+              hint: 'From Photos or Files',
+              onTap: () => showImportSheet(context, ref),
+            ),
+          ]),
+          const GroupLabel('Edit'),
+          grid([
+            ToolTile(
+              icon: Icons.photo_filter_rounded,
+              label: 'Photo Editor',
+              hint: 'Crop, adjust, filters, text and stickers',
+              onTap: () => pickMediaToEdit(context, ref, MediaKind.image),
+            ),
+            if (video)
+              ToolTile(
+                icon: Icons.video_settings_rounded,
+                label: 'Video Editor',
+                hint: 'Trim, crop, mute, text and stickers',
+                onTap: () => pickMediaToEdit(context, ref, MediaKind.video),
+              ),
+            if (video)
+              ToolTile(
+                icon: Icons.content_cut_rounded,
+                label: 'Trim Video',
+                hint: 'Cut a video to its best part',
+                onTap: () => pickMediaToEdit(context, ref, MediaKind.video),
+              ),
+          ]),
+          const GroupLabel('Organize'),
+          grid([
+            if (statuses)
+              ToolTile(
+                icon: Icons.download_for_offline_rounded,
+                label: 'Save Statuses',
+                hint: 'Browse WhatsApp statuses',
+                onTap: () => context.go(AppRoutes.statuses),
+              ),
+            ToolTile(
+              icon: Icons.lock_rounded,
+              label: 'Private Folder',
+              hint: 'Hide saved media',
+              onTap: () => context.push(AppRoutes.private),
+            ),
+            ToolTile(
+              icon: Icons.cleaning_services_rounded,
+              label: 'Storage Cleaner',
+              hint: 'Large files and duplicates',
+              onTap: () => context.push(AppRoutes.storage),
+            ),
+          ]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md + 4, AppSpacing.lg, AppSpacing.md + 4, 0),
+            child: Text(
+              'Every tool works on this device. Your originals are never changed; edits are saved as new copies.',
+              style: AppTextStyles.bodySmall.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ToolCard extends StatelessWidget {
-  const _ToolCard({required this.icon, required this.title, required this.body, required this.onTap});
-  final IconData icon;
-  final String title;
-  final String body;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      button: true,
-      label: title,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: scheme.primaryContainer,
-                  child: Icon(icon, color: scheme.onPrimaryContainer, size: 28),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: AppTextStyles.titleMedium),
-                      const SizedBox(height: 4),
-                      Text(body, style: AppTextStyles.bodyMedium.copyWith(color: scheme.onSurfaceVariant)),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.chevron_right),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -106,6 +118,7 @@ class _ToolCard extends StatelessWidget {
 /// Lets the user choose a photo or video from the library (or import one) and opens its editor.
 Future<void> pickMediaToEdit(BuildContext context, WidgetRef ref, MediaKind kind) async {
   final id = await showModalBottomSheet<String>(
+    useRootNavigator: true, // above the tab bar, not inside the tab
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -148,7 +161,10 @@ class _MediaPickerSheet extends ConsumerWidget {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.lg),
-                        child: Text('No ${noun}s yet. Import one, or save a status first.', textAlign: TextAlign.center),
+                        child: Text(
+                          'No ${noun}s yet. Import one, or save a status first.',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     )
                   : GridView.builder(

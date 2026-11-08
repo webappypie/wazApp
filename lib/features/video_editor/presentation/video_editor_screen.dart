@@ -15,6 +15,8 @@ import 'package:video_player/video_player.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/design/waz_theme.dart';
+import '../../../core/widgets/waz_components.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/error/app_error.dart';
 import '../../../core/format.dart';
@@ -80,7 +82,9 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
       player = VideoPlayerController.file(File(media.path));
       await player.initialize();
       await player.setLooping(false);
-      final duration = player.value.duration.inMilliseconds > 0 ? player.value.duration.inMilliseconds : info.durationMs;
+      final duration = player.value.duration.inMilliseconds > 0
+          ? player.value.duration.inMilliseconds
+          : info.durationMs;
       if (duration <= 0 || media.width <= 0) {
         throw const MediaAccessError(MediaFailure.corrupt, message: 'This video cannot be edited.');
       }
@@ -258,9 +262,9 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
                 children: [
                   LinearProgressIndicator(value: s == VideoExportStage.encoding ? p : null),
                   const SizedBox(height: 12),
-                  Text(s == VideoExportStage.encoding && p != null
-                      ? '${s.label}… ${(p * 100).round()}%'
-                      : '${s.label}…'),
+                  Text(
+                    s == VideoExportStage.encoding && p != null ? '${s.label}… ${(p * 100).round()}%' : '${s.label}…',
+                  ),
                 ],
               ),
             ),
@@ -295,10 +299,13 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
     if (saved != null) {
       final router = GoRouter.of(context);
       router.pop();
-      messenger.showSnackBar(SnackBar(
-        content: const Text('Saved as a new video. The original is unchanged.'),
-        action: SnackBarAction(label: 'View', onPressed: () => router.go(AppRoutes.saved)),
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: const Text('Saved as a new video. The original is unchanged.'),
+          action: SnackBarAction(label: 'View', onPressed: () => router.go(AppRoutes.saved)),
+            persist: false, // auto-hide like other snackbars; the action stays tappable meanwhile
+        ),
+      );
     } else if (cancelled) {
       messenger.showSnackBar(const SnackBar(content: Text('Cancelled. Nothing was saved.')));
     } else if (error != null) {
@@ -345,11 +352,17 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
     if (_loadError != null || _player == null || _history == null) {
       final msg = _loadError is AppError ? (_loadError as AppError).message : 'This video could not be opened.';
-      return Scaffold(appBar: AppBar(), body: ErrorState(message: msg));
+      return Scaffold(
+        appBar: AppBar(),
+        body: ErrorState(message: msg),
+      );
     }
     final scheme = Theme.of(context).colorScheme;
     final modified = _history!.isModified;
@@ -363,13 +376,13 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
         appBar: AppBar(
           leading: IconButton(
             tooltip: 'Close editor',
-            icon: const Icon(Icons.close),
+            icon: const Icon(Icons.arrow_back_rounded),
             onPressed: () async {
               if (await _confirmDiscard() && context.mounted) context.pop();
             },
           ),
           titleSpacing: 0,
-          title: const Text('Edit video', style: AppTextStyles.titleMedium),
+          title: Text('Video Editor', style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.w700)),
           actions: [
             IconButton(
               tooltip: 'Undo',
@@ -386,20 +399,13 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
               icon: const Icon(Icons.restart_alt),
               onPressed: modified
                   ? () => setState(() {
-                        _history!.reset();
-                        _selectedId = null;
-                        _aspect = CropAspect.free;
-                      })
+                      _history!.reset();
+                      _selectedId = null;
+                      _aspect = CropAspect.free;
+                    })
                   : null,
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.sm),
-              child: FilledButton(
-                onPressed: modified ? _save : null,
-                style: FilledButton.styleFrom(minimumSize: const Size(72, 40)),
-                child: const Text('Save'),
-              ),
-            ),
+            PillAction(label: 'Save', onPressed: modified ? _save : null),
           ],
         ),
         body: Column(
@@ -497,12 +503,12 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
   }
 
   Widget _panel() => switch (_tool) {
-        _VideoTool.trim => _trimPanel(),
-        _VideoTool.crop => CropPanel(actions: this, showOrientation: false),
-        _VideoTool.text => TextPanel(actions: this),
-        _VideoTool.stickers => StickerPanel(actions: this),
-        _VideoTool.output => _outputPanel(),
-      };
+    _VideoTool.trim => _trimPanel(),
+    _VideoTool.crop => CropPanel(actions: this, showOrientation: false),
+    _VideoTool.text => TextPanel(actions: this),
+    _VideoTool.stickers => StickerPanel(actions: this),
+    _VideoTool.output => _outputPanel(),
+  };
 
   Widget _trimPanel() {
     final d = _player!.value.duration.inMilliseconds.toDouble();
@@ -518,7 +524,8 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
             formatDuration(Duration(milliseconds: _v.trimEndMs)),
           ),
           onChangeStart: (_) => beginGesture(),
-          onChanged: (v) => _onTrimChanged(v, movedStart: (v.start - _v.trimStartMs).abs() > (v.end - _v.trimEndMs).abs()),
+          onChanged: (v) =>
+              _onTrimChanged(v, movedStart: (v.start - _v.trimStartMs).abs() > (v.end - _v.trimEndMs).abs()),
           onChangeEnd: (_) => commitGesture(),
         ),
         Wrap(
@@ -554,9 +561,7 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
           title: const Text('Mute audio'),
           subtitle: Text(_sourceHasAudio ? 'Removes the sound from the saved video' : 'This video has no sound'),
           value: _v.mute && _sourceHasAudio,
-          onChanged: _sourceHasAudio
-              ? (v) => setState(() => _history!.push(_v.copyWith(mute: v)))
-              : null,
+          onChanged: _sourceHasAudio ? (v) => setState(() => _history!.push(_v.copyWith(mute: v))) : null,
         ),
         Text('Size', style: AppTextStyles.labelLarge),
         const SizedBox(height: AppSpacing.xs),
@@ -572,10 +577,7 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
-          'Saved as MP4 (H.264), ${plan.outWidth} × ${plan.outHeight}.',
-          style: AppTextStyles.bodySmall,
-        ),
+        Text('Saved as MP4 (H.264), ${plan.outWidth} × ${plan.outHeight}.', style: AppTextStyles.bodySmall),
         const SizedBox(height: AppSpacing.sm),
       ],
     );
@@ -608,11 +610,23 @@ class _VideoEditorScreenState extends ConsumerState<VideoEditorScreen> implement
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, color: selected ? scheme.primary : scheme.onSurfaceVariant),
+                AnimatedContainer(
+                  duration: AppMotion.of(context, AppMotion.fast),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm + 4, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: selected ? scheme.primary.withValues(alpha: 0.14) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppRadius.full),
+                  ),
+                  child: Icon(icon, color: selected ? scheme.primary : scheme.onSurfaceVariant),
+                ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(label,
-                      style: AppTextStyles.labelSmall.copyWith(color: selected ? scheme.primary : scheme.onSurfaceVariant)),
+                  child: Text(
+                    label,
+                    style: AppTextStyles.labelSmall.copyWith(
+                      color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               ],
             ),

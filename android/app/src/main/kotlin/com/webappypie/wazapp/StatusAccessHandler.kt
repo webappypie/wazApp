@@ -80,6 +80,11 @@ class StatusAccessHandler(
                         background(result) { accessState(app) }
                     }
                     "sdkInt" -> result.success(Build.VERSION.SDK_INT)
+                    // Device-wide internal storage (the volume that holds app data), for the Storage Cleaner.
+                    "deviceStorage" -> {
+                        val stat = android.os.StatFs(android.os.Environment.getDataDirectory().path)
+                        result.success(mapOf("total" to stat.totalBytes, "free" to stat.availableBytes))
+                    }
                     "openApp" -> result.success(openApp(pkgOf(requireApp(call.argument("app")))))
                     "openSettings" -> result.success(openSettings(call.argument<String>("kind") ?: "app"))
                     "requestAccess" -> requestAccess(requireApp(call.argument("app")), result)

@@ -159,6 +159,7 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
       }),
     ];
     showModalBottomSheet<void>(
+      useRootNavigator: true, // above the tab bar, not inside the tab
       context: context,
       showDragHandle: true,
       builder: (ctx) => SafeArea(

@@ -15,7 +15,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wazapp/app.dart';
 import 'package:wazapp/core/database/app_database.dart';
 import 'package:wazapp/features/library/domain/library_models.dart';
-import 'package:wazapp/features/create/presentation/create_screen.dart';
 import 'package:wazapp/features/settings/presentation/settings_screen.dart';
 import 'package:wazapp/features/status_maker/presentation/status_maker_screen.dart';
 
@@ -78,34 +77,60 @@ Future<Scenario> launch(WidgetTester tester, {Brightness brightness = Brightness
 /// Screens reachable from the shell by taps. Each entry opens the screen starting from the Home tab.
 final Map<String, Future<void> Function(Scenario)> screens = {
   'Home': (s) async {},
+  'Statuses': (s) => s.tab('Statuses'),
   'Saved': (s) => s.tab('Saved'),
-  'Create': (s) => s.tab('Create'),
-  'Private': (s) => s.tab('Private'),
+  'Tools': (s) => s.tab('Tools'),
+  'Private': (s) async {
+    await s.tester.tap(find.bySemanticsLabel(RegExp('^Private Folder')).first);
+    await s.h.settle(s.tester, 8);
+  },
   'Settings': (s) => s.tab('Settings'),
-  'Storage Manager': (s) async {
-    await s.tab('Settings');
-    await s.tester.scrollUntilVisible(find.text('Storage Manager'), 200,
-        scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first);
-    await s.tester.ensureVisible(find.text('Storage Manager'));
-    await s.tester.pump(const Duration(milliseconds: 100));
-    await s.tester.tap(find.text('Storage Manager'));
-    await s.h.settle(s.tester, 15);
+  'Premium': (s) async {
+    await s.tester.tap(find.byTooltip('Premium'));
+    await s.h.settle(s.tester, 8);
+  },
+  'Permissions & Access': (s) => _settingsRow(s, 'Permissions & Access'),
+  'App Lock': (s) => _settingsRow(s, 'App Lock'),
+  'About & Privacy': (s) => _settingsRow(s, 'About & Privacy'),
+  'Storage Manager': (s) => _settingsRow(s, 'Storage'),
+  'Templates': (s) async {
+    await s.tab('Tools');
+    await s.tester.tap(find.bySemanticsLabel(RegExp('^Templates')).first);
+    await s.h.settle(s.tester, 10);
   },
   'Status maker': (s) async {
-    await s.tab('Create');
-    await s.tester.scrollUntilVisible(find.text('Text status'), 200,
-        scrollable: find.descendant(of: find.byType(CreateScreen), matching: find.byType(Scrollable)).first);
-    await s.tester.tap(find.text('Text status'));
+    await s.tab('Tools');
+    await s.tester.tap(find.bySemanticsLabel(RegExp('^Status Maker')).first);
     await s.h.settle(s.tester, 15);
   },
   'Status maker (scrolled to styling controls)': (s) async {
     await screens['Status maker']!(s);
-    await s.tester.scrollUntilVisible(find.text('Modern'), 150,
-        scrollable: find.descendant(of: find.byType(StatusMakerScreen), matching: find.byType(Scrollable)).first);
+    // Scroll the controls list by its position: at large text sizes the message field fills the viewport,
+    // so a simulated drag would land inside the field (which scrolls its own text, not the list).
+    final list = s.tester.state<ScrollableState>(find
+        .descendant(
+          of: find.byType(StatusMakerScreen),
+          matching: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down),
+        )
+        .first);
+    for (var i = 0; i < 30 && find.text('Modern').evaluate().isEmpty; i++) {
+      list.position.jumpTo((list.position.pixels + 120).clamp(0, list.position.maxScrollExtent));
+      await s.tester.pump(const Duration(milliseconds: 50));
+    }
     await s.tester.ensureVisible(find.text('Modern'));
     await s.h.settle(s.tester, 6);
   },
 };
+
+Future<void> _settingsRow(Scenario s, String title) async {
+  await s.tab('Settings');
+  await s.tester.scrollUntilVisible(find.text(title), 200,
+      scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first);
+  await s.tester.ensureVisible(find.text(title));
+  await s.tester.pump(const Duration(milliseconds: 100));
+  await s.tester.tap(find.text(title));
+  await s.h.settle(s.tester, 15);
+}
 
 void main() {
   for (final entry in screens.entries) {

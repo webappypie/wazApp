@@ -8,13 +8,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wap_notifications_sdk/wap_notifications.dart';
 
+import '../../../core/design/tokens.dart';
+import '../../../core/widgets/waz_components.dart';
 import 'notifications_controller.dart';
+
+/// Feed filter (design: All / Updates / Promotions), based on the notification type WAPCentral sends.
+enum _Feed { all, updates, promotions }
+
+bool _matches(_Feed f, WapNotification n) => switch (f) {
+  _Feed.all => true,
+  _Feed.promotions => n.type == NotificationType.promotion,
+  _Feed.updates => n.type != NotificationType.promotion,
+};
 
 /// App-bar bell. Shows the real unread count; hidden entirely when notifications are not configured.
 class NotificationBellButton extends ConsumerWidget {
-  const NotificationBellButton({super.key, required this.onPressed});
+  const NotificationBellButton({super.key, required this.onPressed, this.color});
 
   final VoidCallback onPressed;
+
+  /// Icon colour (white on the Home hero).
+  final Color? color;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,6 +40,7 @@ class NotificationBellButton extends ConsumerWidget {
     return IconButton(
       tooltip: unread > 0 ? 'Notifications, $unread unread' : 'Notifications',
       onPressed: onPressed,
+      color: color,
       icon: Badge(
         isLabelVisible: unread > 0,
         label: Text(unread > 99 ? '99+' : '$unread'),
@@ -47,6 +62,8 @@ class NotificationsScreen extends ConsumerStatefulWidget {
 }
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
+  _Feed _feed = _Feed.all;
+
   @override
   void initState() {
     super.initState();
@@ -114,35 +131,70 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         if (state.items.isEmpty) {
           return RefreshIndicator(
             onRefresh: controller.refresh,
-            child: ListView(children: const [
-              SizedBox(
-                height: 420,
-                child: _Message(
-                  icon: Icons.notifications_none,
-                  title: 'No notifications yet',
-                  body: 'Announcements from the WazApp team will appear here.',
+            child: ListView(
+              children: const [
+                SizedBox(
+                  height: 420,
+                  child: _Message(
+                    icon: Icons.notifications_none,
+                    title: 'No notifications yet',
+                    body: 'Announcements from the WazApp team will appear here.',
+                  ),
                 ),
-              ),
-            ]),
+              ],
+            ),
           );
         }
-        return RefreshIndicator(
-          onRefresh: controller.refresh,
-          child: ListView.separated(
-            itemCount: state.items.length + (state.isStale ? 1 : 0),
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, i) {
-              if (state.isStale && i == 0) {
-                return const ListTile(
-                  leading: Icon(Icons.cloud_off_outlined),
-                  title: Text('Showing earlier notifications'),
-                  subtitle: Text('Could not refresh. Pull down to try again.'),
-                );
-              }
-              final n = state.items[i - (state.isStale ? 1 : 0)];
-              return _NotificationTile(n: n);
-            },
-          ),
+        final shown = [
+          for (final n in state.items)
+            if (_matches(_feed, n)) n,
+        ];
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SegmentTabs<_Feed>(
+                  tabs: const [
+                    SegmentTab(_Feed.all, 'All'),
+                    SegmentTab(_Feed.updates, 'Updates'),
+                    SegmentTab(_Feed.promotions, 'Promotions'),
+                  ],
+                  selected: _feed,
+                  onChanged: (f) => setState(() => _feed = f),
+                ),
+              ),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: controller.refresh,
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  children: [
+                    if (state.isStale)
+                      const ListTile(
+                        leading: Icon(Icons.cloud_off_outlined),
+                        title: Text('Showing earlier notifications'),
+                        subtitle: Text('Could not refresh. Pull down to try again.'),
+                      ),
+                    if (shown.isEmpty)
+                      const SizedBox(
+                        height: 320,
+                        child: _Message(
+                          icon: Icons.notifications_none,
+                          title: 'Nothing here',
+                          body: 'No notifications of this kind yet.',
+                        ),
+                      )
+                    else
+                      RowGroup(children: [for (final n in shown) _NotificationTile(n: n)]),
+                  ],
+                ),
+              ),
+            ),
+          ],
         );
     }
   }
@@ -152,20 +204,86 @@ class _NotificationTile extends ConsumerWidget {
   const _NotificationTile({required this.n});
   final WapNotification n;
 
+  static IconData _icon(NotificationType t) => switch (t) {
+    NotificationType.promotion => Icons.local_offer_outlined,
+    NotificationType.update => Icons.system_update_alt_rounded,
+    NotificationType.maintenance => Icons.build_circle_outlined,
+    NotificationType.important => Icons.priority_high_rounded,
+    NotificationType.announcement => Icons.campaign_outlined,
+    _ => Icons.notifications_none_rounded,
+  };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
-    return ListTile(
-      leading: Icon(n.isRead ? Icons.notifications_none : Icons.notifications_active, color: n.isRead ? null : scheme.primary),
-      title: Text(n.title, style: TextStyle(fontWeight: n.isRead ? FontWeight.normal : FontWeight.w700)),
-      subtitle: Text(n.message, maxLines: 3, overflow: TextOverflow.ellipsis),
-      trailing: NotificationsController.linkFor(n) != null ? const Icon(Icons.open_in_new, size: 18) : null,
-      onTap: () => showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        isScrollControlled: true,
-        builder: (_) => _NotificationDetail(n: n),
-      ).whenComplete(() => ref.read(notificationsControllerProvider.notifier).markRead(n.id)),
+    final created = n.createdAt;
+    final hasLink = NotificationsController.linkFor(n) != null;
+    return Semantics(
+      button: true,
+      label: '${n.isRead ? '' : 'Unread. '}${n.title}. ${n.message}',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () => showModalBottomSheet<void>(
+    useRootNavigator: true, // above the tab bar, not inside the tab
+          context: context,
+          showDragHandle: true,
+          isScrollControlled: true,
+          builder: (_) => _NotificationDetail(n: n),
+        ).whenComplete(() => ref.read(notificationsControllerProvider.notifier).markRead(n.id)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm + 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconTile(icon: _icon(n.type), size: 40),
+              const SizedBox(width: AppSpacing.sm + 4),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      n.title,
+                      style: AppTextStyles.titleSmall.copyWith(
+                        fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      n.message,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.bodySmall.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                    if (created != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        relativeTime(created.toLocal(), DateTime.now()),
+                        style: AppTextStyles.labelSmall.copyWith(color: scheme.outline),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Column(
+                children: [
+                  if (!n.isRead)
+                    Container(
+                      width: 10,
+                      height: 10,
+                      margin: const EdgeInsets.only(top: 4),
+                      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+                    ),
+                  if (hasLink) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Icon(Icons.open_in_new, size: 18, color: scheme.onSurfaceVariant),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -236,9 +354,11 @@ class _Message extends StatelessWidget {
             const SizedBox(height: 12),
             Text(title, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            Text(body,
-                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                textAlign: TextAlign.center),
+            Text(
+              body,
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              textAlign: TextAlign.center,
+            ),
             if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
@@ -292,9 +412,8 @@ class _NotificationPreferencesScreenState extends ConsumerState<NotificationPref
       if (!ok) _prefs = previous;
     });
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not save. Check your connection and try again.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Could not save. Check your connection and try again.')));
     }
   }
 
@@ -307,42 +426,42 @@ class _NotificationPreferencesScreenState extends ConsumerState<NotificationPref
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : p == null
-              ? _Message(
-                  icon: Icons.cloud_off_outlined,
-                  title: 'Preferences are not available',
-                  body: controller.isNotConfigured
-                      ? 'This build is not connected to WAPCentral.'
-                      : 'Could not reach WAPCentral. Try again when you are online.',
-                  action: controller.isNotConfigured
-                      ? null
-                      : FilledButton.tonal(onPressed: _load, child: const Text('Retry')),
-                )
-              : ListView(
-                  children: [
-                    if (_saving) const LinearProgressIndicator(),
-                    SwitchListTile(
-                      title: const Text('Notifications'),
-                      subtitle: const Text('Turn all optional WazApp notifications on or off.'),
-                      value: p.notificationsEnabled,
-                      onChanged: (v) => _update(p.copyWith(notificationsEnabled: v)),
-                    ),
-                    SwitchListTile(
-                      title: const Text('Promotions and offers'),
-                      value: p.promotionalEnabled,
-                      onChanged: p.notificationsEnabled ? (v) => _update(p.copyWith(promotionalEnabled: v)) : null,
-                    ),
-                    const Divider(),
-                    for (final c in _categories(controller))
-                      SwitchListTile(
-                        title: Text(c.label),
-                        subtitle: c.cat.isMandatory ? const Text('Always on: important service messages') : null,
-                        value: p.isCategoryEnabled(c.cat),
-                        onChanged: c.cat.isMandatory || !p.notificationsEnabled
-                            ? null
-                            : (v) => _update(p.copyWith(categories: {...p.categories, c.cat.code: v})),
-                      ),
-                  ],
+          ? _Message(
+              icon: Icons.cloud_off_outlined,
+              title: 'Preferences are not available',
+              body: controller.isNotConfigured
+                  ? 'This build is not connected to WAPCentral.'
+                  : 'Could not reach WAPCentral. Try again when you are online.',
+              action: controller.isNotConfigured
+                  ? null
+                  : FilledButton.tonal(onPressed: _load, child: const Text('Retry')),
+            )
+          : ListView(
+              children: [
+                if (_saving) const LinearProgressIndicator(),
+                SwitchListTile(
+                  title: const Text('Notifications'),
+                  subtitle: const Text('Turn all optional WazApp notifications on or off.'),
+                  value: p.notificationsEnabled,
+                  onChanged: (v) => _update(p.copyWith(notificationsEnabled: v)),
                 ),
+                SwitchListTile(
+                  title: const Text('Promotions and offers'),
+                  value: p.promotionalEnabled,
+                  onChanged: p.notificationsEnabled ? (v) => _update(p.copyWith(promotionalEnabled: v)) : null,
+                ),
+                const Divider(),
+                for (final c in _categories(controller))
+                  SwitchListTile(
+                    title: Text(c.label),
+                    subtitle: c.cat.isMandatory ? const Text('Always on: important service messages') : null,
+                    value: p.isCategoryEnabled(c.cat),
+                    onChanged: c.cat.isMandatory || !p.notificationsEnabled
+                        ? null
+                        : (v) => _update(p.copyWith(categories: {...p.categories, c.cat.code: v})),
+                  ),
+              ],
+            ),
     );
   }
 

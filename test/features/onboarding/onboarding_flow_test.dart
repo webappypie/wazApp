@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wazapp/app.dart';
 import 'package:wazapp/core/di/providers.dart';
+import 'package:wazapp/features/settings/presentation/settings_pages.dart';
 
 import '../../support/harness.dart';
 
@@ -18,22 +19,24 @@ void main() {
     await tester.pumpWidget(app(h));
     await h.settle(tester);
 
-    expect(find.text('Save'), findsOneWidget);
+    expect(find.text('Save WhatsApp\nStatuses Easily'), findsOneWidget);
     expect(h.onboarding.completed, isFalse);
     // No permission is requested during onboarding.
     expect(find.textContaining('Allow'), findsNothing);
 
     await tester.tap(find.text('Next'));
     await h.settle(tester);
-    expect(find.text('Style'), findsOneWidget);
+    expect(find.text('Edit & Customize\nYour Media'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await h.settle(tester);
-    expect(find.text('Share'), findsOneWidget);
-    await tester.tap(find.text('Get started'));
+    expect(find.text('Keep Your\nMedia Private'), findsOneWidget);
+    // Honest about the lock: device authentication, never an app PIN or encryption claim.
+    expect(find.textContaining('fingerprint, face or screen lock'), findsOneWidget);
+    await tester.tap(find.text('Get Started'));
     await h.settle(tester);
 
     // The intro leads to the guided permission setup; it counts as done only once that is finished.
-    expect(find.text('Set up WazApp'), findsOneWidget);
+    expect(find.text('Set Up Access'), findsOneWidget);
     expect(h.onboarding.completed, isFalse);
     await tester.tap(find.text('Continue'));
     await h.settle(tester);
@@ -49,7 +52,7 @@ void main() {
     await h.settle(tester);
     await tester.tap(find.text('Skip'));
     await h.settle(tester);
-    expect(find.text('Set up WazApp'), findsOneWidget);
+    expect(find.text('Set Up Access'), findsOneWidget);
     expect(h.onboarding.completed, isFalse);
     await tester.tap(find.text('Skip for now'));
     await h.settle(tester);
@@ -63,8 +66,8 @@ void main() {
     await tester.pumpWidget(app(h));
     await h.settle(tester);
 
-    expect(find.text('Get started'), findsNothing);
-    for (final label in ['Home', 'Saved', 'Create', 'Private', 'Settings']) {
+    expect(find.text('Get Started'), findsNothing);
+    for (final label in ['Home', 'Statuses', 'Saved', 'Tools', 'Settings']) {
       expect(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)), findsOneWidget);
     }
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Saved')));
@@ -74,6 +77,10 @@ void main() {
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')));
     await h.settle(tester);
     expect(find.text('Appearance'), findsOneWidget);
+
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Tools')));
+    await h.settle(tester);
+    expect(find.text('Status Maker'), findsOneWidget);
     await h.dispose(tester);
   });
 
@@ -86,6 +93,9 @@ void main() {
 
     final container = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
     expect(container.read(themeModeProvider), ThemeMode.system);
+    expect(find.text('System default'), findsOneWidget);
+    await tester.tap(find.text('Appearance'));
+    await h.settle(tester);
     await tester.tap(find.text('Dark'));
     await h.settle(tester);
     expect(container.read(themeModeProvider), ThemeMode.dark);
@@ -99,13 +109,21 @@ void main() {
     await h.settle(tester);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')));
     await h.settle(tester);
+    await tester.scrollUntilVisible(find.textContaining('not affiliated with'), 200,
+        scrollable: find.byType(Scrollable).last);
+    expect(find.textContaining('not affiliated with'), findsOneWidget, reason: 'disclaimer on the Settings tab');
+    await tester.scrollUntilVisible(find.text('About & Privacy'), -200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('About & Privacy'));
+    await h.settle(tester);
     final scroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(find.textContaining('never uploads your photos or videos'), 200, scrollable: scroll);
     expect(find.textContaining('never uploads your photos or videos'), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('No photos, videos, file names or personal data are sent'), 200, scrollable: scroll);
     expect(find.textContaining('wapcentral.webappypie.com'), findsOneWidget, reason: 'the network use is disclosed');
-    await tester.scrollUntilVisible(find.textContaining('not affiliated with'), 200, scrollable: scroll);
-    expect(find.textContaining('not affiliated with'), findsOneWidget);
+    final aboutPage = find.byType(AboutPage);
+    final disclaimer = find.descendant(of: aboutPage, matching: find.textContaining('not affiliated with'));
+    await tester.scrollUntilVisible(disclaimer, 200, scrollable: scroll);
+    expect(disclaimer, findsOneWidget);
     // Any mention of encryption must be a denial ("not encrypted"); never a claim.
     expect(find.textContaining(RegExp(r'(?<!not )(encrypted|encryption|AES)')), findsNothing);
     await h.dispose(tester);

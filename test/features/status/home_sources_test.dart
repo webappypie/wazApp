@@ -69,7 +69,7 @@ void main() {
     final h = await pumpHome(tester, FakeStatusAccess(installed: {StatusApp.whatsapp: false, StatusApp.business: false}));
     expect(find.text('No WhatsApp app found'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('^WhatsApp(, | Business,)')), findsNothing);
-    expect(find.text('Make a status'), findsOneWidget);
+    expect(find.text('Status Maker'), findsOneWidget);
     expect(find.text('Import from device'), findsOneWidget);
     await h.dispose(tester);
   });
@@ -78,25 +78,24 @@ void main() {
       (tester) async {
     final access = only(StatusApp.business, granted: false);
     final h = await pumpHome(tester, access);
-    expect(find.text('Not set up'), findsOneWidget);
-    expect(find.text('Allow access'), findsOneWidget);
+    expect(find.text('Tap to allow access'), findsOneWidget);
     expect(access.requestCount, 0); // detection alone never opens a picker
-    await tester.tap(find.text('Allow access'));
+    await tester.tap(find.text('Tap to allow access'));
     await h.settle(tester);
     expect(access.requestCount, 1);
-    expect(find.text('Connected'), findsOneWidget);
+    expect(find.text('0 Statuses'), findsOneWidget);
     await h.dispose(tester);
   });
 
   testWidgets('revoked access is shown as lost, and recovers after choosing the folder again', (tester) async {
     final access = only(StatusApp.whatsapp, granted: false)..folderStates[StatusApp.whatsapp] = StatusFolderState.revoked;
     final h = await pumpHome(tester, access);
-    expect(find.text('Access lost'), findsOneWidget);
-    expect(find.text('Choose folder again'), findsOneWidget);
+    expect(find.text('Access lost · tap to fix'), findsOneWidget);
     access.folderStates.clear();
-    await tester.tap(find.text('Choose folder again'));
+    await tester.tap(find.text('Access lost · tap to fix'));
     await h.settle(tester);
-    expect(find.text('Connected'), findsOneWidget);
+    expect(access.requestCount, 1);
+    expect(find.text('0 Statuses'), findsOneWidget);
     await h.dispose(tester);
   });
 
@@ -116,13 +115,13 @@ void main() {
   testWidgets('returning to the app (resume) re-detects installs and access', (tester) async {
     final access = only(StatusApp.whatsapp);
     final h = await pumpHome(tester, access);
-    expect(find.text('Connected'), findsOneWidget);
+    expect(find.text('0 Statuses'), findsOneWidget);
     access.access[StatusApp.whatsapp] = false; // revoked while in the background
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await h.settle(tester);
-    expect(find.text('Connected'), findsNothing);
-    expect(find.text('Allow access'), findsOneWidget);
+    expect(find.text('0 Statuses'), findsNothing);
+    expect(find.text('Tap to allow access'), findsOneWidget);
     await h.dispose(tester);
   });
 
@@ -130,7 +129,7 @@ void main() {
     final h = await pumpHome(tester, FakeStatusAccess(supported: false));
     expect(find.text('Import from Photos'), findsOneWidget);
     expect(find.textContaining('cannot look inside WhatsApp'), findsOneWidget);
-    expect(find.text('Allow access'), findsNothing);
+    expect(find.text('Tap to allow access'), findsNothing);
     await h.dispose(tester);
   });
 }

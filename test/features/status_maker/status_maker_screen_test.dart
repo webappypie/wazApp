@@ -14,6 +14,7 @@ import 'package:wazapp/features/status_maker/data/status_export_service.dart';
 import 'package:wazapp/features/status_maker/domain/status_renderer.dart';
 import 'package:wazapp/features/status_maker/domain/status_templates.dart';
 import 'package:wazapp/features/status_maker/presentation/status_maker_screen.dart';
+import 'package:wazapp/features/status_maker/presentation/templates_screen.dart';
 
 import '../../support/fakes.dart';
 import '../../support/fonts.dart';
@@ -46,12 +47,12 @@ void main() {
     await tester.pumpWidget(host(h));
     await h.settle(tester, 3);
 
-    expect(find.text('Edit a photo'), findsOneWidget);
-    expect(find.text('Text status'), findsOneWidget);
-    expect(find.textContaining('${kStatusTemplates.length} designs'), findsOneWidget);
+    expect(find.text('Photo Editor'), findsOneWidget);
+    expect(find.text('Status Maker'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('${kStatusTemplates.length} status designs')), findsOneWidget);
     expect(find.textContaining('Video'), findsNothing, reason: 'no control for features that do not exist');
 
-    await tester.tap(find.text('Text status'));
+    await tester.tap(find.text('Status Maker'));
     await h.settle(tester, 3);
     expect(find.text('Your message'), findsOneWidget);
     await h.dispose(tester);
@@ -82,12 +83,57 @@ void main() {
     await tester.pumpWidget(h.wrap(const StatusMakerScreen()));
     await h.settle(tester, 3);
 
+    await tester.tap(find.text('Template'));
+    await h.settle(tester, 3);
     final target = kStatusTemplates.firstWhere((t) => t.sample != kStatusTemplates.first.sample);
     final tile = find.bySemanticsLabel('${target.name} template');
     await tester.scrollUntilVisible(tile, 120, scrollable: find.byType(Scrollable).at(1));
     await tester.tap(tile);
     await h.settle(tester, 3);
+    await tester.tap(find.text('Text'));
+    await h.settle(tester, 3);
     expect(fieldText(tester), sampleFor(target, StatusLanguage.english));
+    await h.dispose(tester);
+  });
+
+  testWidgets('Quotes tab puts the chosen quote into the message', (tester) async {
+    tester.view.physicalSize = const Size(900, 3200); // tall: every quote card is built
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final h = await Harness.create(tester);
+    await tester.pumpWidget(h.wrap(const StatusMakerScreen()));
+    await h.settle(tester, 3);
+    final quote = kSampleTexts[StatusLanguage.english]![2];
+    expect(fieldText(tester), isNot(quote));
+    await tester.tap(find.text('Quotes'));
+    await h.settle(tester, 3);
+    await tester.ensureVisible(find.text(quote));
+    await tester.tap(find.text(quote));
+    await h.settle(tester, 3);
+    await tester.tap(find.text('Text'));
+    await h.settle(tester, 3);
+    expect(fieldText(tester), quote);
+    await h.dispose(tester);
+  });
+
+  testWidgets('Templates screen filters by real category and opens the maker with the chosen template',
+      (tester) async {
+    final h = await Harness.create(tester);
+    await tester.pumpWidget(h.wrapRouter([
+      GoRoute(path: '/', builder: (_, _) => const TemplatesScreen()),
+      GoRoute(
+        path: '/status-maker',
+        builder: (_, s) => Scaffold(body: Text('MAKER ${s.extra}')),
+      ),
+    ]));
+    await h.settle(tester, 3);
+    final love = kStatusTemplates.where((t) => t.category == 'Love').toList();
+    await tester.tap(find.text('Love'));
+    await h.settle(tester, 3);
+    expect(find.bySemanticsLabel(RegExp(r' template, ')), findsNWidgets(love.length));
+    await tester.tap(find.bySemanticsLabel('${love.first.name} template, Love'));
+    await h.settle(tester, 3);
+    expect(find.text('MAKER ${love.first.id}'), findsOneWidget);
     await h.dispose(tester);
   });
 

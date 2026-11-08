@@ -42,7 +42,9 @@ class _MissingStatusHelpState extends State<MissingStatusHelp> {
           InkWell(
             borderRadius: BorderRadius.circular(AppRadius.xl - 2),
             onTap: () => setState(() => _open = !_open),
-            child: Padding(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm + 2),
               child: Row(
                 children: [
@@ -52,6 +54,7 @@ class _MissingStatusHelpState extends State<MissingStatusHelp> {
                   Icon(_open ? Icons.expand_less : Icons.expand_more, color: scheme.onSurfaceVariant),
                 ],
               ),
+            ),
             ),
           ),
           AnimatedSize(

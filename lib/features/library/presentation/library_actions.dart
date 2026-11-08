@@ -62,12 +62,7 @@ Future<T> _withProgressDialog<T>(
             );
           },
         ),
-        actions: [
-          TextButton(
-            onPressed: () => progress.cancelled = true,
-            child: const Text('Cancel'),
-          ),
-        ],
+        actions: [TextButton(onPressed: () => progress.cancelled = true, child: const Text('Cancel'))],
       ),
     ),
   );
@@ -82,10 +77,14 @@ void _snack(BuildContext context, String message, {String? actionLabel, VoidCall
   if (!context.mounted) return;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(message),
-      action: actionLabel == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
-    ));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        action: actionLabel == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
+        // Snackbars with an action persist by default; these are confirmations, so they auto-hide.
+        persist: false,
+      ),
+    );
 }
 
 Future<void> _showFailures(
@@ -181,14 +180,17 @@ Future<SaveBatchResult?> saveStatusesFlow(
       context,
       title: 'Some items could not be saved',
       messages: result.failed.map((f) => _messageOf(f.error)).toList(),
-      onRetry: () => saveStatusesFlow(context, ref, result.failed.map((f) => f.item).toList(), onViewSaved: onViewSaved),
+      onRetry: () =>
+          saveStatusesFlow(context, ref, result.failed.map((f) => f.item).toList(), onViewSaved: onViewSaved),
     );
   }
   // A natural break after a successful save (never on failure/cancel); the ad layer applies its own caps.
   if (savedCount > 0 && context.mounted) {
-    unawaited(Future<void>.delayed(const Duration(milliseconds: 900), () {
-      if (context.mounted) ref.read(fullScreenAdsProvider).afterStatusSave(context, savedCount);
-    }));
+    unawaited(
+      Future<void>.delayed(const Duration(milliseconds: 900), () {
+        if (context.mounted) ref.read(fullScreenAdsProvider).afterStatusSave(context, savedCount);
+      }),
+    );
   }
   return result;
 }
@@ -204,16 +206,13 @@ Future<ImportBatchResult?> importFlow(BuildContext context, WidgetRef ref, Impor
   try {
     picked = switch (source) {
       ImportSource.photos => [
-          for (final x in await ImagePicker().pickMultipleMedia())
-            ImportCandidate(path: x.path, name: x.name, mimeType: x.mimeType),
-        ],
+        for (final x in await ImagePicker().pickMultipleMedia())
+          ImportCandidate(path: x.path, name: x.name, mimeType: x.mimeType),
+      ],
       ImportSource.files => [
-          for (final f in await FilePicker.pickFiles(
-            type: FileType.custom,
-            allowedExtensions: _filesExtensions,
-          ))
-            if (f.path != null) ImportCandidate(path: f.path!, name: f.name),
-        ],
+        for (final f in await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: _filesExtensions))
+          if (f.path != null) ImportCandidate(path: f.path!, name: f.name),
+      ],
     };
   } catch (e) {
     if (context.mounted) _snack(context, 'The picker could not be opened. Please try again.');
@@ -262,6 +261,7 @@ Future<ImportBatchResult?> importFlow(BuildContext context, WidgetRef ref, Impor
 
 Future<void> showImportSheet(BuildContext context, WidgetRef ref) {
   return showModalBottomSheet<void>(
+    useRootNavigator: true, // above the tab bar, not inside the tab
     context: context,
     showDragHandle: true,
     builder: (ctx) => SafeArea(
@@ -359,16 +359,21 @@ Future<PrivacyMoveResult?> restoreFromPrivateFlow(BuildContext context, WidgetRe
 }
 
 Future<void> shareMedia(BuildContext context, List<SavedMedia> items) async {
-  final existing = [for (final m in items) if (await File(m.path).exists()) m];
+  final existing = [
+    for (final m in items)
+      if (await File(m.path).exists()) m,
+  ];
   if (!context.mounted) return;
   if (existing.isEmpty) {
     _snack(context, 'These files are no longer available.');
     return;
   }
   try {
-    await SharePlus.instance.share(ShareParams(
-      files: [for (final m in existing) XFile(m.path, mimeType: m.mimeType, name: m.fileName)],
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [for (final m in existing) XFile(m.path, mimeType: m.mimeType, name: m.fileName)],
+      ),
+    );
   } catch (e) {
     if (context.mounted) _snack(context, 'Sharing is not available right now.');
   }
@@ -391,5 +396,47 @@ Future<void> exportFlow(BuildContext context, WidgetRef ref, List<SavedMedia> it
     _snack(context, ok == 1 ? 'Saved to your gallery (WazApp folder)' : 'Saved $ok items to your gallery');
   } else {
     _snack(context, ok == 0 ? errors.first : 'Saved $ok; ${errors.length} failed');
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Status viewer actions (share / favourite an unsaved status)
+// -----------------------------------------------------------------------------
+
+/// Shares a status without adding it to the library: the file is copied from the authorised folder to
+/// a scratch file (deleted on the next share) and handed to the system share sheet.
+Future<void> shareStatusFlow(BuildContext context, WidgetRef ref, StatusItem item) async {
+  final dir = Directory('${ref.read(exportTempDirProvider).path}/share');
+  try {
+    if (await dir.exists()) await dir.delete(recursive: true);
+    await dir.create(recursive: true);
+    final dest = '${dir.path}/status_${DateTime.now().millisecondsSinceEpoch}.${item.extension}';
+    await ref.read(statusAccessServiceProvider).copyToFile(item, dest);
+    await SharePlus.instance.share(ShareParams(files: [XFile(dest, mimeType: item.mimeType)]));
+  } on AppError catch (e) {
+    if (context.mounted) _snack(context, e.message);
+  } catch (_) {
+    if (context.mounted) _snack(context, 'Sharing is not available right now.');
+  }
+}
+
+/// Saves a status (if it is not saved yet) and marks it as a favourite in the library.
+Future<bool> favouriteStatusFlow(BuildContext context, WidgetRef ref, StatusItem item) async {
+  try {
+    final service = ref.read(libraryServiceProvider);
+    final r = await service.saveStatus(item);
+    await service.setFavourite([r.media.id], true);
+    if (context.mounted) {
+      _snack(
+        context,
+        r.created ? 'Saved to your favourites' : 'Added to your favourites',
+        actionLabel: 'View',
+        onAction: () => GoRouter.of(context).go(AppRoutes.saved),
+      );
+    }
+    return true;
+  } on AppError catch (e) {
+    if (context.mounted) _snack(context, e.message);
+    return false;
   }
 }

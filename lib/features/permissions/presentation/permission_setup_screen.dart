@@ -12,6 +12,7 @@ import '../../../core/design/tokens.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/state_widgets.dart';
+import '../../../core/widgets/waz_components.dart';
 import '../domain/access_models.dart';
 import 'access_controller.dart';
 import 'widgets/access_card.dart';
@@ -20,8 +21,7 @@ class PermissionSetupScreen extends ConsumerStatefulWidget {
   const PermissionSetupScreen({super.key});
 
   @override
-  ConsumerState<PermissionSetupScreen> createState() =>
-      _PermissionSetupScreenState();
+  ConsumerState<PermissionSetupScreen> createState() => _PermissionSetupScreenState();
 }
 
 class _PermissionSetupScreenState extends ConsumerState<PermissionSetupScreen> {
@@ -43,23 +43,43 @@ class _PermissionSetupScreenState extends ConsumerState<PermissionSetupScreen> {
     final overview = ref.watch(accessOverviewProvider);
     final scheme = Theme.of(context).colorScheme;
     final supported = ref.watch(statusAccessServiceProvider).isSupported;
+    final canGoBack = GoRouter.of(context).canPop();
 
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Set up WazApp'),
+        leading: canGoBack ? const BackButton() : null,
         actions: [
           IconButton(
             tooltip: 'Check again',
             icon: const Icon(Icons.refresh),
-            onPressed: () =>
-                ref.read(accessOverviewProvider.notifier).refresh(),
+            onPressed: () => ref.read(accessOverviewProvider.notifier).refresh(),
           ),
         ],
       ),
       body: SafeArea(
         child: Column(
           children: [
+            Semantics(
+              header: true,
+              child: Text(
+                'Set Up Access',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.headlineSmall.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.sm, AppSpacing.xl, AppSpacing.lg),
+              child: Text(
+                supported
+                    ? 'Allow the required access for a smooth experience. Tap an item to set it up; '
+                          'nothing is requested until you do, and you can change everything later in Settings.'
+                    : 'WazApp cannot look inside WhatsApp on this device. Import photos and videos from '
+                          'Photos or Files instead, and choose the optional extras below.',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyMedium.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ),
             Expanded(
               child: overview.when(
                 loading: () => const SkeletonListLoader(),
@@ -73,66 +93,25 @@ class _PermissionSetupScreenState extends ConsumerState<PermissionSetupScreen> {
                   const order = [
                     AccessItem.whatsapp,
                     AccessItem.whatsappBusiness,
+                    AccessItem.media,
                     AccessItem.notifications,
                     AccessItem.locker,
-                    AccessItem.media,
                   ];
-                  items.sort(
-                    (a, b) =>
-                        order.indexOf(a.item).compareTo(order.indexOf(b.item)),
-                  );
+                  items.sort((a, b) => order.indexOf(a.item).compareTo(order.indexOf(b.item)));
                   return ListView(
                     padding: const EdgeInsets.only(bottom: AppSpacing.md),
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppSpacing.md,
-                          AppSpacing.sm,
-                          AppSpacing.md,
-                          AppSpacing.sm,
-                        ),
-                        child: Text(
-                          supported
-                              ? 'Connect each WhatsApp app separately, then choose the optional extras. '
-                                    'Nothing happens until you tap a button, and you can change everything later in '
-                                    'Settings › Permissions & Access.'
-                              : 'WazApp cannot look inside WhatsApp on this device. You can import photos and videos '
-                                    'from Photos or Files, then edit and share them. Choose the optional extras below.',
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                      for (final s in items) AccessCard(snapshot: s),
+                      RowGroup(children: [for (final s in items) AccessRow(snapshot: s)]),
                     ],
                   );
                 },
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.sm,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: _finishing ? null : _finish,
-                      child: const Text('Continue'),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: _finishing ? null : _finish,
-                    child: const Text('Skip for now'),
-                  ),
-                ],
-              ),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xs),
+              child: GradientButton(label: 'Continue', loading: _finishing, onPressed: _finishing ? null : _finish),
             ),
+            TextButton(onPressed: _finishing ? null : _finish, child: const Text('Skip for now')),
           ],
         ),
       ),

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../design/tokens.dart';
+import 'waz_components.dart';
 import '../format.dart';
 
 class MediaTile extends StatelessWidget {
@@ -21,7 +22,12 @@ class MediaTile extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.trailingAction,
+    this.onToggleSelect,
   });
+
+  /// When set, a round check is always shown top-right and toggles selection on its own, while a tap
+  /// on the rest of the tile still opens the item (status gallery design).
+  final VoidCallback? onToggleSelect;
 
   /// The thumbnail content (already cropped to cover the tile).
   final Widget child;
@@ -48,7 +54,7 @@ class MediaTile extends StatelessWidget {
       button: true,
       selected: selected,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: BorderRadius.circular(AppRadius.md + 2),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -78,9 +84,12 @@ class MediaTile extends StatelessWidget {
                       const Positioned(
                         right: AppSpacing.xs,
                         top: AppSpacing.xs,
-                        child: Icon(Icons.favorite, size: 18, color: Colors.white, shadows: [
-                          Shadow(blurRadius: 4, color: Colors.black54),
-                        ]),
+                        child: Icon(
+                          Icons.favorite,
+                          size: 18,
+                          color: Colors.white,
+                          shadows: [Shadow(blurRadius: 4, color: Colors.black54)],
+                        ),
                       ),
                     if (saved && !selectionMode)
                       const Positioned(
@@ -91,20 +100,38 @@ class MediaTile extends StatelessWidget {
                     if (selected) ColoredBox(color: scheme.primary.withValues(alpha: 0.25)),
                     if (selectionMode)
                       Positioned(
-                        right: AppSpacing.xs,
-                        top: AppSpacing.xs,
-                        child: Icon(
-                          selected ? Icons.check_circle : Icons.radio_button_unchecked,
-                          color: selected ? scheme.primary : Colors.white,
-                          shadows: const [Shadow(blurRadius: 4, color: Colors.black54)],
-                        ),
+                        right: AppSpacing.xs + 2,
+                        top: AppSpacing.xs + 2,
+                        child: CircleCheck(checked: selected),
                       ),
                   ],
                 ),
               ),
             ),
-            if (trailingAction != null && !selectionMode)
-              Positioned(right: 2, bottom: 2, child: trailingAction!),
+            if (trailingAction != null && !selectionMode) Positioned(right: 2, bottom: 2, child: trailingAction!),
+            if (onToggleSelect != null)
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Semantics(
+                  button: true,
+                  selected: selected,
+                  label: selected ? 'Deselect' : 'Select',
+                  excludeSemantics: true,
+                  child: InkResponse(
+                    onTap: onToggleSelect,
+                    radius: 24,
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Align(
+                        alignment: const Alignment(0.4, -0.4),
+                        child: CircleCheck(checked: selected),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

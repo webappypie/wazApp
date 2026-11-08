@@ -42,10 +42,10 @@ void main() {
     access.addStatus(h.sourceDir, 'b.jpg');
     access.addStatus(h.sourceDir, 'v.mp4', kind: MediaKind.video);
     await show(tester, h);
-    expect(find.text('All · 3'), findsOneWidget);
-    expect(find.text('Photos · 2'), findsOneWidget);
-    expect(find.text('Videos · 1'), findsOneWidget);
-    await tester.tap(find.text('Videos · 1'));
+    expect(find.text('All (3)'), findsOneWidget);
+    expect(find.text('Photos (2)'), findsOneWidget);
+    expect(find.text('Videos (1)'), findsOneWidget);
+    await tester.tap(find.text('Videos (1)'));
     await h.settle(tester);
     expect(find.bySemanticsLabel(RegExp('video status')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('image status')), findsNothing);
@@ -139,12 +139,14 @@ void main() {
     final h = await pump(tester, access);
     access.addStatus(h.sourceDir, 'one.jpg');
     await show(tester, h);
-    await tester.tap(find.byTooltip('Save'));
+    await tester.tap(find.text('Save All (1)'));
     await h.pumpUntil(tester, () => find.textContaining('Saved 1').evaluate().isNotEmpty);
     final rows = await tester.runAsync(() => h.db.select(h.db.savedMediaTable).get());
     expect(rows, hasLength(1));
     expect(rows!.single.sourceType, 'status');
-    expect(find.byTooltip('Save'), findsNothing);
+    await h.settle(tester);
+    expect(find.text('All saved'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('already saved')), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     await h.dispose(tester);
   });
@@ -155,7 +157,7 @@ void main() {
     access.addStatus(h.sourceDir, 'one.jpg');
     await show(tester, h);
     access.folderStates[StatusApp.whatsapp] = StatusFolderState.revoked; // revoked after the list was shown
-    await tester.tap(find.byTooltip('Save'));
+    await tester.tap(find.text('Save All (1)'));
     await h.settle(tester);
     expect(find.textContaining('Access to WhatsApp statuses was lost'), findsOneWidget);
     final rows = await tester.runAsync(() => h.db.select(h.db.savedMediaTable).get());
@@ -190,13 +192,47 @@ void main() {
     final bad = access.addStatus(h.sourceDir, 'bad.jpg');
     access.copyFailures[bad.uri] = MediaFailure.lowStorage;
     await show(tester, h);
-    await tester.tap(find.byTooltip('Save'));
+    await tester.tap(find.text('Save All (1)'));
     await h.pumpUntil(tester, () => find.text('Some items could not be saved').evaluate().isNotEmpty);
     expect(find.text('Retry'), findsOneWidget);
     final rows = await tester.runAsync(() => h.db.select(h.db.savedMediaTable).get());
     expect(rows, isEmpty);
     await tester.tap(find.text('Close'));
     await tester.pump(const Duration(seconds: 5));
+    await h.dispose(tester);
+  });
+
+  testWidgets('the round check selects without opening, and the bar saves only the selection', (tester) async {
+    final access = FakeStatusAccess();
+    final h = await pump(tester, access);
+    access.addStatus(h.sourceDir, 'a.jpg', modified: DateTime.now());
+    access.addStatus(h.sourceDir, 'b.jpg', modified: DateTime.now());
+    await show(tester, h);
+    expect(find.text('Save All (2)'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Select').first);
+    await tester.pump();
+    expect(find.text('1 selected'), findsOneWidget);
+    expect(find.text('Save (1)'), findsOneWidget);
+    await tester.tap(find.text('Save (1)'));
+    await h.pumpUntil(tester, () => find.textContaining('Saved 1').evaluate().isNotEmpty);
+    final rows = await tester.runAsync(() => h.db.select(h.db.savedMediaTable).get());
+    expect(rows, hasLength(1));
+    await tester.pump(const Duration(seconds: 5));
+    await h.dispose(tester);
+  });
+
+  testWidgets('a day group shows only the statuses that arrived that day', (tester) async {
+    final access = FakeStatusAccess();
+    final h = await pump(tester, access);
+    final now = DateTime.now();
+    access.addStatus(h.sourceDir, 'today.jpg', modified: now);
+    access.addStatus(h.sourceDir, 'old1.jpg', modified: now.subtract(const Duration(days: 1)));
+    access.addStatus(h.sourceDir, 'old2.mp4', kind: MediaKind.video, modified: now.subtract(const Duration(days: 1)));
+    await tester.pumpWidget(h.wrap(SourceScreen(app: StatusApp.whatsapp, day: now.subtract(const Duration(days: 1)))));
+    await h.settle(tester);
+    expect(find.text('Yesterday'), findsOneWidget);
+    expect(find.text('All (2)'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('status, not saved')), findsNWidgets(2));
     await h.dispose(tester);
   });
 }

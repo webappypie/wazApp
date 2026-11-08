@@ -91,7 +91,7 @@ void main() {
     await seedVideo(tester, h);
     await openEditor(tester, h);
 
-    expect(find.text('Edit video'), findsOneWidget);
+    expect(find.text('Video Editor'), findsOneWidget);
     expect(canSave(tester), isFalse);
     for (final t in ['Trim', 'Crop', 'Text', 'Stickers', 'Output']) {
       expect(find.text(t), findsWidgets);
@@ -267,18 +267,19 @@ void main() {
     await h.dispose(tester);
   });
 
-  testWidgets('Create shows "Edit a video" only where an encoder exists', (tester) async {
+  testWidgets('Tools shows the Video Editor only where an encoder exists', (tester) async {
     h = await Harness.create(tester, encoder: const UnsupportedVideoEncoder());
     await tester.pumpWidget(h.wrapRouter([GoRoute(path: '/', builder: (_, _) => const CreateScreen())]));
     await h.settle(tester, 3);
-    expect(find.text('Edit a video'), findsNothing);
-    expect(find.text('Edit a photo'), findsOneWidget);
+    expect(find.text('Video Editor'), findsNothing);
+    expect(find.text('Trim Video'), findsNothing);
+    expect(find.text('Photo Editor'), findsOneWidget);
     await h.dispose(tester);
 
     h = await Harness.create(tester, encoder: FakeEncoder());
     await tester.pumpWidget(h.wrapRouter([GoRoute(path: '/', builder: (_, _) => const CreateScreen())]));
     await h.settle(tester, 3);
-    expect(find.text('Edit a video'), findsOneWidget);
+    expect(find.text('Video Editor'), findsOneWidget);
     await h.dispose(tester);
   });
 }

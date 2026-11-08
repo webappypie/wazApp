@@ -14,6 +14,7 @@ import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/media_tile.dart';
 import '../../../core/widgets/state_widgets.dart';
+import '../../../core/widgets/waz_components.dart';
 import '../../../integrations/wapcentral/ads/ad_slot.dart';
 import '../domain/library_models.dart';
 import 'library_actions.dart';
@@ -59,22 +60,16 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         appBar: _selecting ? _selectionBar() : _normalBar(),
         body: Column(
           children: [
-            // Intrinsic height (not a fixed-height ListView) so large system text never clips the chips.
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-              child: Row(
-                children: [
-                  for (final f in LibraryFilter.values)
-                    Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.sm),
-                      child: ChoiceChip(
-                        label: Text(f.label),
-                        selected: filter == f,
-                        onSelected: (_) => ref.read(libraryFilterProvider.notifier).set(f),
-                      ),
-                    ),
-                ],
+            // Pill filters (scroll sideways, so large system text never clips them).
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: SegmentTabs<LibraryFilter>(
+                  tabs: [for (final f in LibraryFilter.values) SegmentTab(f, f.label)],
+                  selected: filter,
+                  onChanged: (f) => ref.read(libraryFilterProvider.notifier).set(f),
+                ),
               ),
             ),
             Expanded(
@@ -87,7 +82,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 data: (items) {
                   if (items.isEmpty) return _empty(all.isEmpty, filter);
                   return GridView.builder(
-                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
                     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent: 140,
                       mainAxisSpacing: AppSpacing.sm,
@@ -118,10 +113,15 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           ? TextField(
               controller: _search,
               autofocus: true,
-              decoration: const InputDecoration(hintText: 'Search saved items', border: InputBorder.none, filled: false),
+              decoration: const InputDecoration(
+                hintText: 'Search saved items',
+                border: InputBorder.none,
+                filled: false,
+              ),
               onChanged: (q) => ref.read(libraryQueryProvider.notifier).set(q),
             )
           : const Text('Saved'),
+      titleSpacing: _searching ? null : AppSpacing.md + 4,
       actions: [
         IconButton(
           tooltip: _searching ? 'Close search' : 'Search',
@@ -213,7 +213,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         if (selecting) {
           setState(() => _selected.contains(m.id) ? _selected.remove(m.id) : _selected.add(m.id));
         } else {
-          context.push(AppRoutes.viewer, extra: ViewerArgs(ids: [for (final x in items) x.id], index: i));
+          context.push(
+            AppRoutes.viewer,
+            extra: ViewerArgs(ids: [for (final x in items) x.id], index: i),
+          );
         }
       },
       onLongPress: () => setState(() => _selected.add(m.id)),
@@ -237,9 +240,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     return EmptyState(
       icon: Icons.search_off,
       title: 'No matches',
-      body: filter == LibraryFilter.all
-          ? 'Nothing matches your search.'
-          : 'Nothing in "${filter.label}" matches yet.',
+      body: filter == LibraryFilter.all ? 'Nothing matches your search.' : 'Nothing in "${filter.label}" matches yet.',
     );
   }
 }
@@ -263,10 +264,20 @@ class SavedThumb extends StatelessWidget {
     if (media.isVideo) {
       final t = media.thumbnailPath;
       if (t == null) return Center(child: Icon(Icons.videocam_outlined, color: scheme.onSurfaceVariant));
-      return Image.file(File(t),
-          fit: BoxFit.cover, cacheWidth: 360, excludeFromSemantics: true, errorBuilder: (_, _, _) => broken());
+      return Image.file(
+        File(t),
+        fit: BoxFit.cover,
+        cacheWidth: 360,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => broken(),
+      );
     }
-    return Image.file(File(media.path),
-        fit: BoxFit.cover, cacheWidth: 360, excludeFromSemantics: true, errorBuilder: (_, _, _) => broken());
+    return Image.file(
+      File(media.path),
+      fit: BoxFit.cover,
+      cacheWidth: 360,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => broken(),
+    );
   }
 }

@@ -59,14 +59,19 @@ void main() {
     expect(find.text('6.0 MB'), findsWidgets); // total = 2 + 3 + 1.000005 MB ~ 6.0 MB
     expect(find.textContaining('used by WazApp on this device'), findsOneWidget);
     expect(find.textContaining('Only files WazApp keeps itself are counted'), findsOneWidget);
-    expect(find.textContaining('Private Folder: 1 item (details stay hidden here)'), findsOneWidget);
+    expect(find.text('1 item (details stay hidden here)'), findsOneWidget);
     expect(find.text('secret_photo.png'), findsNothing);
+    await scrollTo(tester, find.text('holiday.png'));
     expect(find.text('holiday.png'), findsOneWidget);
     expect(find.text('clip.mp4'), findsOneWidget);
+    expect(find.text('secret_photo.png'), findsNothing);
     await h.dispose(tester);
   });
 
   testWidgets('duplicate scan explains why items match, selects extras only on request, and deletion needs confirmation', (tester) async {
+    tester.view.physicalSize = const Size(900, 3200); // tall: the results below the summary are built
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final h = await Harness.create(tester);
     final bytes = List.filled(400000, 7);
     // Videos: their tiles open no image file, so Windows cannot hold a lock that would block deleting.
@@ -202,5 +207,34 @@ void main() {
     await scrollTo(tester, find.textContaining('Nothing to clean up'));
     expect(find.textContaining('No file in your library is larger than 1 MB.'), findsOneWidget);
     await h.dispose(tester);
+  });
+
+  testWidgets('Clean Now removes only scratch space and never library media, after confirmation', (tester) async {
+    final h = await Harness.create(tester);
+    await addRow(tester, h, 'holiday.png', List.filled(2 * mb, 1));
+    await open(tester, h);
+    await scrollTo(tester, find.text('Nothing to clean'));
+    expect(find.text('Nothing to clean'), findsOneWidget, reason: 'no fake cleanable amount');
+    await h.dispose(tester);
+
+    // Leave a real scratch file from an interrupted export, then clean it.
+    final h2 = await Harness.create(tester);
+    final kept = await addRow(tester, h2, 'holiday.png', List.filled(2 * mb, 1));
+    final scratch = File('${h2.tmp.path}/export_tmp/leftover.tmp');
+    await tester.runAsync(() async {
+      await scratch.parent.create(recursive: true);
+      await scratch.writeAsBytes(List.filled(300 * 1024, 9));
+    });
+    await open(tester, h2);
+    await scrollTo(tester, find.text('Clean Now (300 KB)'));
+    await tester.tap(find.text('Clean Now (300 KB)'));
+    await h2.settle(tester, 6);
+    expect(find.textContaining('saved photos and videos and the Private Folder are not touched'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Clean'));
+    await h2.pumpUntil(tester, () => find.textContaining('Freed').evaluate().isNotEmpty);
+    expect(await tester.runAsync(() => scratch.exists()), isFalse);
+    expect(await tester.runAsync(() => h2.db.findById(kept)), isNotNull, reason: 'library media is never cleaned');
+    await tester.pump(const Duration(seconds: 5));
+    await h2.dispose(tester);
   });
 }

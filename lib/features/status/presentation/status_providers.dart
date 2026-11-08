@@ -27,7 +27,10 @@ final statusFolderStateProvider = FutureProvider.family<StatusFolderState, Statu
 /// Installed WhatsApp variants only, in display order. Empty when neither is installed.
 final availableSourcesProvider = FutureProvider<List<StatusApp>>((ref) async {
   final apps = await ref.watch(installedAppsProvider.future);
-  return [for (final a in StatusApp.values) if (apps[a] == true) a];
+  return [
+    for (final a in StatusApp.values)
+      if (apps[a] == true) a,
+  ];
 });
 
 /// Media-type filter on the source screen (null = all).
@@ -40,13 +43,11 @@ class _KindFilter extends Notifier<MediaKind?> {
 }
 
 /// Current statuses for [app]. Invalidate to rescan.
-final statusListProvider = FutureProvider.autoDispose
-    .family<List<StatusItem>, StatusApp>(
-      (ref, app) => ref.watch(statusAccessServiceProvider).listStatuses(app),
-    );
+final statusListProvider = FutureProvider.autoDispose.family<List<StatusItem>, StatusApp>(
+  (ref, app) => ref.watch(statusAccessServiceProvider).listStatuses(app),
+);
 
-final selectedStatusAppProvider =
-    NotifierProvider<_SelectedAppNotifier, StatusApp>(_SelectedAppNotifier.new);
+final selectedStatusAppProvider = NotifierProvider<_SelectedAppNotifier, StatusApp>(_SelectedAppNotifier.new);
 
 class _SelectedAppNotifier extends Notifier<StatusApp> {
   @override
@@ -55,8 +56,19 @@ class _SelectedAppNotifier extends Notifier<StatusApp> {
 }
 
 /// Source keys of statuses that are already in the library.
-final savedSourceKeysProvider = StreamProvider<Set<String>>(
-  (ref) => ref.watch(appDatabaseProvider).watchSourceKeys(),
+final savedSourceKeysProvider = StreamProvider<Set<String>>((ref) => ref.watch(appDatabaseProvider).watchSourceKeys());
+
+/// Source keys of saved statuses that are marked as favourites (library and Private Folder).
+final favouriteSourceKeysProvider = StreamProvider<Set<String>>(
+  (ref) => ref
+      .watch(appDatabaseProvider)
+      .watchAll()
+      .map(
+        (rows) => {
+          for (final m in rows)
+            if (m.isFavourite && m.sourceKey != null) m.sourceKey!,
+        },
+      ),
 );
 
 /// Bounded in-memory cache so scrolling a status grid does not re-decode.
@@ -82,18 +94,13 @@ class ThumbnailCache {
   int get length => _map.length;
 }
 
-final thumbnailCacheProvider = Provider<ThumbnailCache>(
-  (ref) => ThumbnailCache(),
-);
+final thumbnailCacheProvider = Provider<ThumbnailCache>((ref) => ThumbnailCache());
 
-final statusThumbnailProvider = FutureProvider.autoDispose
-    .family<Uint8List?, StatusItem>((ref, item) async {
-      final cache = ref.watch(thumbnailCacheProvider);
-      final cached = cache.get(item.uri);
-      if (cached != null) return cached;
-      final bytes = await ref
-          .watch(mediaToolsProvider)
-          .thumbnail(item.uri, item.kind);
-      if (bytes != null) cache.put(item.uri, bytes);
-      return bytes;
-    });
+final statusThumbnailProvider = FutureProvider.autoDispose.family<Uint8List?, StatusItem>((ref, item) async {
+  final cache = ref.watch(thumbnailCacheProvider);
+  final cached = cache.get(item.uri);
+  if (cached != null) return cached;
+  final bytes = await ref.watch(mediaToolsProvider).thumbnail(item.uri, item.kind);
+  if (bytes != null) cache.put(item.uri, bytes);
+  return bytes;
+});

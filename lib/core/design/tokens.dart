@@ -14,14 +14,23 @@ import 'waz_theme.dart';
 // Colour palette
 // ---------------------------------------------------------------------------
 
-const kBrandDeepTeal = Color(0xFF075E54);
-const kBrandGreen = Color(0xFF128C7E);
-const kBrandAccent = Color(0xFF25D366);
+// Palette from the WazApp design reference: deep forest green, brand green, bright accent green,
+// white and a teal highlight.
+const kBrandDeepTeal = Color(0xFF0B4D2C); // deep forest green (splash, hero backgrounds)
+const kBrandGreen = Color(0xFF0E8540); // primary brand green (buttons, selected states)
+const kBrandAccent = Color(0xFF25D366); // bright accent (rings, checks, highlights)
+const kBrandMint = Color(0xFF12A884); // teal highlight
+const kBrandGreenLight = Color(0xFF22B455); // light end of the primary gradient
 
-const _kSurfaceLight = Color(0xFFF7FAF8);
-const _kSurfaceDark = Color(0xFF0E1412);
+/// Premium (gold) accent used only by the Premium surfaces.
+const kPremiumGold = Color(0xFFF2A900);
+const kPremiumSurface = Color(0xFFFFF4D6);
+const kPremiumOnSurface = Color(0xFF5A3D00);
+
+const _kSurfaceLight = Color(0xFFF3F7F4);
+const _kSurfaceDark = Color(0xFF0C1410);
 const _kCardLight = Color(0xFFFFFFFF);
-const _kCardDark = Color(0xFF18211E);
+const _kCardDark = Color(0xFF16211B);
 
 /// Semantic colours - same in both themes.
 const kColorSuccess = Color(0xFF1E8A4C);
@@ -34,14 +43,14 @@ class AppColors {
 
   static const ColorScheme light = ColorScheme(
     brightness: Brightness.light,
-    primary: kBrandDeepTeal,
+    primary: kBrandGreen,
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFCDEFE5),
-    onPrimaryContainer: Color(0xFF00201B),
-    secondary: kBrandGreen,
+    primaryContainer: Color(0xFFD7F5E2),
+    onPrimaryContainer: Color(0xFF00210E),
+    secondary: kBrandMint,
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFD5F0EA),
-    onSecondaryContainer: Color(0xFF00201C),
+    secondaryContainer: Color(0xFFD3F3EA),
+    onSecondaryContainer: Color(0xFF00201A),
     tertiary: Color(0xFF0B7A4B),
     onTertiary: Color(0xFFFFFFFF),
     tertiaryContainer: Color(0xFFC4F5DA),
@@ -51,28 +60,32 @@ class AppColors {
     errorContainer: Color(0xFFFFDAD6),
     onErrorContainer: Color(0xFF410002),
     surface: _kSurfaceLight,
-    onSurface: Color(0xFF17211F),
-    surfaceContainerHighest: Color(0xFFE0E8E5),
-    onSurfaceVariant: Color(0xFF52605C),
-    outline: Color(0xFF6F7C78),
-    outlineVariant: Color(0xFFC2CDC9),
+    onSurface: Color(0xFF14201A),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFFFFFFF),
+    surfaceContainer: Color(0xFFEDF3EF),
+    surfaceContainerHigh: Color(0xFFE6EEE9),
+    surfaceContainerHighest: Color(0xFFDFE8E2),
+    onSurfaceVariant: Color(0xFF55635B),
+    outline: Color(0xFF6F7D75),
+    outlineVariant: Color(0xFFD3DDD7),
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
     inverseSurface: Color(0xFF2C3532),
     onInverseSurface: Color(0xFFEDF3F0),
-    inversePrimary: Color(0xFF5CD6BC),
+    inversePrimary: Color(0xFF5BD98A),
   );
 
   static const ColorScheme dark = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFF5CD6BC),
-    onPrimary: Color(0xFF00382F),
-    primaryContainer: kBrandDeepTeal,
-    onPrimaryContainer: Color(0xFFB7F2E4),
-    secondary: Color(0xFF7FD6C9),
-    onSecondary: Color(0xFF003730),
-    secondaryContainer: Color(0xFF0B4F47),
-    onSecondaryContainer: Color(0xFFD5F0EA),
+    primary: Color(0xFF5BD98A),
+    onPrimary: Color(0xFF00391A),
+    primaryContainer: Color(0xFF0E5A30),
+    onPrimaryContainer: Color(0xFFC2F5D4),
+    secondary: Color(0xFF6FDCC0),
+    onSecondary: Color(0xFF00382C),
+    secondaryContainer: Color(0xFF0B4F40),
+    onSecondaryContainer: Color(0xFFD3F3EA),
     tertiary: kBrandAccent,
     onTertiary: Color(0xFF00391A),
     tertiaryContainer: Color(0xFF00522B),
@@ -82,16 +95,20 @@ class AppColors {
     errorContainer: Color(0xFF93000A),
     onErrorContainer: Color(0xFFFFDAD6),
     surface: _kSurfaceDark,
-    onSurface: Color(0xFFDDE5E1),
-    surfaceContainerHighest: Color(0xFF3B4743),
-    onSurfaceVariant: Color(0xFFBCC9C4),
-    outline: Color(0xFF86938F),
-    outlineVariant: Color(0xFF3F4A46),
+    onSurface: Color(0xFFDCE6E0),
+    surfaceContainerLowest: Color(0xFF08100C),
+    surfaceContainerLow: Color(0xFF16211B),
+    surfaceContainer: Color(0xFF1B2721),
+    surfaceContainerHigh: Color(0xFF223029),
+    surfaceContainerHighest: Color(0xFF2E3D35),
+    onSurfaceVariant: Color(0xFFBAC8C0),
+    outline: Color(0xFF85948B),
+    outlineVariant: Color(0xFF34423A),
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
-    inverseSurface: Color(0xFFDDE5E1),
-    onInverseSurface: Color(0xFF2C3532),
-    inversePrimary: kBrandDeepTeal,
+    inverseSurface: Color(0xFFDCE6E0),
+    onInverseSurface: Color(0xFF26312B),
+    inversePrimary: kBrandGreen,
   );
 
   /// Card surface colour - use instead of colorScheme.surface for cards.
@@ -117,13 +134,39 @@ class AppTextStyles {
   static const displaySmall = TextStyle(fontSize: 36, height: 1.22, fontWeight: FontWeight.w400);
 
   // Headline
-  static const headlineLarge = TextStyle(fontFamily: kDisplayFont, fontSize: 32, height: 1.25, fontWeight: FontWeight.w600);
-  static const headlineMedium = TextStyle(fontFamily: kDisplayFont, fontSize: 28, height: 1.29, fontWeight: FontWeight.w600);
-  static const headlineSmall = TextStyle(fontFamily: kDisplayFont, fontSize: 24, height: 1.33, fontWeight: FontWeight.w600);
+  static const headlineLarge = TextStyle(
+    fontFamily: kDisplayFont,
+    fontSize: 32,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+  );
+  static const headlineMedium = TextStyle(
+    fontFamily: kDisplayFont,
+    fontSize: 28,
+    height: 1.29,
+    fontWeight: FontWeight.w600,
+  );
+  static const headlineSmall = TextStyle(
+    fontFamily: kDisplayFont,
+    fontSize: 24,
+    height: 1.33,
+    fontWeight: FontWeight.w600,
+  );
 
   // Title
-  static const titleLarge = TextStyle(fontFamily: kDisplayFont, fontSize: 22, height: 1.27, fontWeight: FontWeight.w600);
-  static const titleMedium = TextStyle(fontFamily: kDisplayFont, fontSize: 16, height: 1.50, letterSpacing: 0.15, fontWeight: FontWeight.w600);
+  static const titleLarge = TextStyle(
+    fontFamily: kDisplayFont,
+    fontSize: 22,
+    height: 1.27,
+    fontWeight: FontWeight.w600,
+  );
+  static const titleMedium = TextStyle(
+    fontFamily: kDisplayFont,
+    fontSize: 16,
+    height: 1.50,
+    letterSpacing: 0.15,
+    fontWeight: FontWeight.w600,
+  );
   static const titleSmall = TextStyle(fontSize: 14, height: 1.43, letterSpacing: 0.1, fontWeight: FontWeight.w600);
 
   // Body
@@ -137,22 +180,22 @@ class AppTextStyles {
   static const labelSmall = TextStyle(fontSize: 11, height: 1.45, letterSpacing: 0.5, fontWeight: FontWeight.w600);
 
   static TextTheme get textTheme => const TextTheme(
-        displayLarge: displayLarge,
-        displayMedium: displayMedium,
-        displaySmall: displaySmall,
-        headlineLarge: headlineLarge,
-        headlineMedium: headlineMedium,
-        headlineSmall: headlineSmall,
-        titleLarge: titleLarge,
-        titleMedium: titleMedium,
-        titleSmall: titleSmall,
-        bodyLarge: bodyLarge,
-        bodyMedium: bodyMedium,
-        bodySmall: bodySmall,
-        labelLarge: labelLarge,
-        labelMedium: labelMedium,
-        labelSmall: labelSmall,
-      );
+    displayLarge: displayLarge,
+    displayMedium: displayMedium,
+    displaySmall: displaySmall,
+    headlineLarge: headlineLarge,
+    headlineMedium: headlineMedium,
+    headlineSmall: headlineSmall,
+    titleLarge: titleLarge,
+    titleMedium: titleMedium,
+    titleSmall: titleSmall,
+    bodyLarge: bodyLarge,
+    bodyMedium: bodyMedium,
+    bodySmall: bodySmall,
+    labelLarge: labelLarge,
+    labelMedium: labelMedium,
+    labelSmall: labelSmall,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -242,6 +285,52 @@ class AppTheme {
         color: scheme.brightness == Brightness.light ? _kCardLight : _kCardDark,
         margin: EdgeInsets.zero,
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          shape: const StadiumBorder(),
+          textStyle: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.w700),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg - 4, vertical: AppSpacing.sm + 4),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: AppTextStyles.labelLarge),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: scheme.primaryContainer,
+          selectedForegroundColor: scheme.onPrimaryContainer,
+          foregroundColor: scheme.onSurface,
+          backgroundColor: scheme.brightness == Brightness.light ? _kCardLight : _kCardDark,
+          textStyle: AppTextStyles.labelMedium,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.onPrimary : null),
+        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.primary : null),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: scheme.primary,
+        thumbColor: scheme.primary,
+        inactiveTrackColor: scheme.primary.withValues(alpha: 0.18),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        shape: const CircleBorder(),
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.md))),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.bottomSheetRadius),
+        showDragHandle: true,
+      ),
+      dialogTheme: const DialogThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppRadius.xl))),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(double.infinity, 52), // ≥ 48dp tap target (REQ-SET-03)
@@ -259,23 +348,36 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.chipRadius),
+        selectedColor: scheme.primary,
+        secondarySelectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
+        showCheckmark: false,
         // Explicit colour: a colour-less themed labelStyle replaces the chip's own and leaves the label unpainted-white.
-        labelStyle: AppTextStyles.labelMedium.copyWith(color: scheme.onSurface),
+        // A state colour (resolved by the chip) so the selected label is readable on the green fill.
+        labelStyle: AppTextStyles.labelMedium.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface,
+          ),
+        ),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
         side: BorderSide(color: scheme.outlineVariant),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        type: BottomNavigationBarType.fixed,
-      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(type: BottomNavigationBarType.fixed),
       navigationBarTheme: NavigationBarThemeData(
         height: 72,
         elevation: 0,
-        backgroundColor: scheme.surface,
+        backgroundColor: scheme.brightness == Brightness.light ? _kCardLight : _kCardDark,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: scheme.primaryContainer,
+        indicatorColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (s) => IconThemeData(
+            size: 24,
+            color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+        ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => AppTextStyles.labelSmall.copyWith(
-            color: s.contains(WidgetState.selected) ? scheme.onSurface : scheme.onSurfaceVariant,
+            color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w600,
           ),
         ),
@@ -283,18 +385,19 @@ class AppTheme {
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleSpacing: AppSpacing.xs,
+        // No titleTextStyle here: a themed style with a colour would override the white titles of the
+        // dark viewer bars (their foregroundColor). The default (textTheme.titleLarge) takes foregroundColor.
       ),
-      pageTransitionsTheme: const PageTransitionsTheme(builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-      }),
-      dividerTheme: DividerThemeData(
-        color: scheme.outlineVariant,
-        thickness: 1,
-        space: 1,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
       ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
@@ -302,10 +405,7 @@ class AppTheme {
           borderRadius: const BorderRadius.all(Radius.circular(AppRadius.md)),
           borderSide: BorderSide.none,
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm + AppSpacing.xs,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm + AppSpacing.xs),
       ),
     );
   }

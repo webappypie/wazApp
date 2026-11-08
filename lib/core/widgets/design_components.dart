@@ -51,7 +51,6 @@ class _AppCardState extends State<AppCard> {
         gradient: widget.gradient,
         borderRadius: radius,
         border: hero ? null : Border.all(color: scheme.outlineVariant.withValues(alpha: 0.55)),
-        boxShadow: widget.elevated ? context.waz.cardShadow : null,
       ),
       child: InkWell(
         borderRadius: radius,
@@ -69,7 +68,12 @@ class _AppCardState extends State<AppCard> {
         scale: _pressed && !AppMotion.reduced(context) ? 0.98 : 1,
         duration: AppMotion.fast,
         curve: AppMotion.standard,
-        child: Material(color: Colors.transparent, borderRadius: radius, child: surface),
+        // The shadow sits outside the Material: ink decorations are clipped to the Material's
+        // rectangle, which cut the shadow off square below rounded cards.
+        child: DecoratedBox(
+          decoration: BoxDecoration(borderRadius: radius, boxShadow: widget.elevated ? context.waz.cardShadow : null),
+          child: Material(color: Colors.transparent, borderRadius: radius, child: surface),
+        ),
       ),
     );
   }
