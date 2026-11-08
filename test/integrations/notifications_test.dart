@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wap_notifications_sdk/wap_notifications.dart';
 import 'package:wazapp/integrations/wapcentral/notifications/notification_backend.dart';
 import 'package:wazapp/integrations/wapcentral/notifications/notifications_controller.dart';
+import 'package:wazapp/integrations/wapcentral/notifications/notification_cards.dart';
 import 'package:wazapp/integrations/wapcentral/notifications/notifications_ui.dart';
 import 'package:wazapp/integrations/wapcentral/notifications/push_gateway.dart';
 import 'package:wazapp/integrations/wapcentral/notifications/wap_notification_api.dart';
@@ -298,6 +299,71 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Could not save. Check your connection and try again.'), findsOneWidget);
       expect(tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, 'Updates')).value, isFalse);
+    });
+
+    testWidgets('cards have the same height whatever the message length, and show the type', (tester) async {
+      final long = 'A very long announcement. ' * 30;
+      final b = _FakeBackend()
+        ..feed = [
+          WapNotification(id: 's', title: 'Short', message: 'Hi', type: NotificationType.update, createdAt: DateTime(2026, 10, 25, 10)),
+          WapNotification(id: 'l', title: 'Long', message: long, type: NotificationType.promotion, createdAt: DateTime(2026, 10, 25, 9)),
+        ];
+      final c = _make(b, _FakePush());
+      await pump(tester, c, const NotificationsScreen());
+      await tester.pumpAndSettle();
+      final cards = find.byType(NotificationCard);
+      expect(cards, findsNWidgets(2));
+      expect(tester.getSize(cards.at(0)).height, tester.getSize(cards.at(1)).height);
+      expect(tester.getSize(cards.at(0)).height, NotificationCard.baseHeight);
+      expect(find.text('UPDATE'), findsOneWidget);
+      expect(find.text('OFFER'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'no overflow');
+    });
+
+    testWidgets('Unread filter, and tapping a card opens the full view and marks it read', (tester) async {
+      final b = _FakeBackend()
+        ..feed = [
+          WapNotification(
+            id: '1',
+            title: 'Big update',
+            message: 'Line one. Line two with details.',
+            type: NotificationType.important,
+            priority: NotificationPriority.high,
+            externalUrl: 'https://webappypie.com/news',
+            createdAt: DateTime(2026, 10, 25, 19, 30),
+          ),
+          _n('2', read: true),
+        ];
+      final c = _make(b, _FakePush());
+      await pump(tester, c, const NotificationsScreen());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Unread (1)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Big update'), findsOneWidget);
+      expect(find.text('Title 2'), findsNothing);
+
+      await tester.tap(find.text('Big update'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notification'), findsOneWidget, reason: 'full-screen view');
+      expect(find.text('IMPORTANT'), findsOneWidget);
+      expect(find.text('HIGH PRIORITY'), findsOneWidget);
+      expect(find.text('25 Oct 2026, 7:30 PM'), findsOneWidget);
+      expect(find.textContaining('Line two with details.'), findsOneWidget);
+      expect(find.text('webappypie.com'), findsOneWidget);
+      expect(b.readCalls, ['1']);
+      expect(c.read(notificationsControllerProvider).unreadCount, 0);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('All caught up'), findsOneWidget);
+    });
+
+    testWidgets('detail for a missing notification says so', (tester) async {
+      final c = _make(_FakeBackend(), _FakePush());
+      await pump(tester, c, const NotificationDetailScreen(notificationId: 'gone'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notification not available'), findsOneWidget);
     });
   });
 }

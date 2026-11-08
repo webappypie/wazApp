@@ -129,6 +129,7 @@ Future<SaveBatchResult?> saveStatusesFlow(
   WidgetRef ref,
   List<StatusItem> items, {
   VoidCallback? onViewSaved,
+  bool allowInterstitial = true,
 }) async {
   if (items.isEmpty) return null;
   // Re-check each source's real access first: it can be revoked while WazApp is in the background.
@@ -142,7 +143,7 @@ Future<SaveBatchResult?> saveStatusesFlow(
         context,
         'Access to ${app.label} statuses was lost. Choose its folder again in Settings.',
         actionLabel: 'Settings',
-        onAction: () => GoRouter.of(context).go(AppRoutes.settings),
+        onAction: () => GoRouter.of(context).push(AppRoutes.settings),
       );
     }
     return null;
@@ -181,11 +182,18 @@ Future<SaveBatchResult?> saveStatusesFlow(
       title: 'Some items could not be saved',
       messages: result.failed.map((f) => _messageOf(f.error)).toList(),
       onRetry: () =>
-          saveStatusesFlow(context, ref, result.failed.map((f) => f.item).toList(), onViewSaved: onViewSaved),
+          saveStatusesFlow(
+            context,
+            ref,
+            result.failed.map((f) => f.item).toList(),
+            onViewSaved: onViewSaved,
+            allowInterstitial: allowInterstitial,
+          ),
     );
   }
-  // A natural break after a successful save (never on failure/cancel); the ad layer applies its own caps.
-  if (savedCount > 0 && context.mounted) {
+  // A natural break after a successful save (never on failure/cancel, never from the status preview where a video
+  // may be playing); the central frequency manager applies the daily cap, cooldown and grace periods.
+  if (allowInterstitial && savedCount > 0 && context.mounted) {
     unawaited(
       Future<void>.delayed(const Duration(milliseconds: 900), () {
         if (context.mounted) ref.read(fullScreenAdsProvider).afterStatusSave(context, savedCount);

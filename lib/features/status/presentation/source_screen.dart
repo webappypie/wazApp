@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../settings/domain/app_preferences.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/waz_theme.dart';
 import '../../../core/di/providers.dart';
@@ -281,8 +282,8 @@ class _SourceScreenState extends ConsumerState<SourceScreen> with WidgetsBinding
                       SliverPadding(
                         padding: EdgeInsets.fromLTRB(AppSpacing.md, sectioned ? 0 : AppSpacing.xs, AppSpacing.md, 0),
                         sliver: SliverGrid.builder(
-                          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 140,
+                          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: ref.watch(mediaGridSizeProvider).maxTileExtent,
                             mainAxisSpacing: AppSpacing.sm,
                             crossAxisSpacing: AppSpacing.sm,
                             childAspectRatio: 0.82,

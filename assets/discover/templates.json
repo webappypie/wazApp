@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "note": "One row per design. Colours are hex RRGGBB or AARRGGBB, comma separated. (group, motif, layout) must be unique so no two designs in a group look alike; tests enforce this and text contrast.",
+  "fields": ["id","name","group","bg","bgColors","motif","motifColors","layout","headingFont","bodyFont","headingColor","bodyColor","panelColor"],
+  "rows": [
+    ["diwali_diya_glow","Diya Glow","diwali","radial","8C4A00,4A1500,1A0800","diya","FFC107,FFE082,8D3B12","centerStack","rozha","hind","FFE9A8","FFF3D6",""],
+    ["diwali_diya_row","Row of Lamps","diwali","linear","2B0A3D,120318","diyaRow","FFB300,FFE082,B5651D","topHeading","tiro","hind","FFD36A","F8E9FF",""],
+    ["diwali_rangoli","Rangoli","diwali","solid","3D0C11","rangoli","FF6F00,FFC400,D81B60","bottomCard","rozha","hind","FFE082","FFFFFF","B3200508"],
+    ["diwali_fireworks","Night Sky Crackers","diwali","linear","0A0F2C,1B1464","fireworks","FFD54F,FF4081,64FFDA,FF9100","framed","poppins","hind","FFFFFF","FFFFFF",""],
+    ["diwali_lanterns","Akash Kandil","diwali","linear","4A0D67,8E1652","lanterns","FFB300,FF7043,FFD54F,F06292","leftAligned","rozha","kalam","FFE082","FFFFFF",""],
+    ["diwali_toran","Marigold Toran","diwali","solid","FFF4E0","marigoldToran","FF8F00,FFC107,E65100","bottomCard","rozha","tiro","FFE082","FFFFFF","D98E1B1B"],
+
+    ["dhanteras_gold_diya","Golden Diya","dhanteras","radial","8C6A00,3E2700,1A1000","diya","FFF59D,FFF8E1,6D4C00","framed","rozha","tiro","FFF8E1","FFF3D6",""],
+    ["dhanteras_sparkles","Gold Sparkle","dhanteras","linear","1A1A2E,3A2C00","sparkles","FFD700,FFF8DC","centerStack","poppins","hind","FFD700","FFFFFF",""],
+    ["dhanteras_rangoli","Emerald Rangoli","dhanteras","solid","0D3B2E","rangoli","FFD54F,FF8A65,4DB6AC","topHeading","tiro","hind","FFE082","E0F2F1",""],
+
+    ["govardhan_mountains","Govardhan Hill","govardhan_puja","linear","2E5A1C,12260A","mountains","8BC34A,33691E","topHeading","rozha","hind","FFF8E1","FFFFFF",""],
+    ["govardhan_toran","Annakut Toran","govardhan_puja","solid","FFF8E1","marigoldToran","FB8C00,FDD835,E65100","bottomCard","kalam","hind","FFE0B2","FFFFFF","CC6D2C00"],
+
+    ["bhaidooj_diya","Tilak Thali","bhai_dooj","linear","880E4F,311B92","diya","FFCA28,FFE082,6D4C41","bottomCard","rozha","hind","FFE082","FFFFFF","80000000"],
+    ["bhaidooj_flowers","Sibling Blossoms","bhai_dooj","solid","FFF0F5","flowerBloom","F06292,FFB300,BA68C8","framed","kalam","hind","880E4F","4A148C",""],
+    ["bhaidooj_sparkles","Teal Sparkle","bhai_dooj","linear","00695C,004D40","sparkles","FFD54F,FFFFFF","leftAligned","poppins","hind","FFD54F","FFFFFF",""],
+
+    ["chhath_sunwater","Arghya at the Ghat","chhath_puja","linear","BF360C,4A148C","sunWater","FFD54F,FFE082,1A237E","topHeading","rozha","hind","FFF8E1","FFFFFF",""],
+    ["chhath_sunrise","Usha Arghya","chhath_puja","linear","FFB74D,E65100","sunrise","FFF176,FFE0B2,BF360C","bottomCard","tiro","hind","FFF8E1","FFFFFF","66000000"],
+    ["chhath_diyarow","Ghat Lamps","chhath_puja","solid","1A0F2E","diyaRow","FFB300,FFE082,8D6E63","centerStack","rozha","hind","FFCC80","FFF3E0",""],
+    ["chhath_lotus","Pink Lotus","chhath_puja","linear","FCE4EC,F8BBD0","lotus","EC407A,F48FB1,AD1457","framed","tiro","hind","880E4F","4A148C",""],
+
+    ["holi_splash","Gulal Splash","holi","solid","FFFFFF","colorSplash","E91E63,FFEB3B,00BCD4,8BC34A,9C27B0,FF5722","bottomCard","rozha","hind","FFEB3B","FFFFFF","B3000000"],
+    ["holi_petals","Flower Holi","holi","linear","D81B60,EF6C00","petals","FFFFFF,FFEB3B,7E57C2","topHeading","kalam","hind","FFFFFF","FFFFFF",""],
+    ["holi_confetti","Colour Party","holi","linear","7B1FA2,1976D2","confetti","FFEB3B,FF4081,69F0AE,FF9100","leftAligned","poppins","hind","FFFFFF","FFFFFF",""],
+    ["holi_rangoli","Holi Rangoli","holi","solid","FFF8E1","rangoli","E91E63,00ACC1,FDD835","framed","rozha","kalam","AD1457","4A148C",""],
+    ["holi_waves","Colour Waves","holi","linear","00838F,AD1457","waves","FFEB3B,FFFFFF,7C4DFF,76FF03","centerStack","rozha","hind","FFFFFF","FFFFFF",""],
+
+    ["eid_crescent_night","Crescent Night","eid_al_fitr","linear","0B3D2E,02110C","crescent","FFE082,FFF8E1","centerStack","rozha","hind","FFE082","FFF8E1",""],
+    ["eid_domes","Mosque at Dusk","eid_al_fitr","linear","1A237E,0D47A1","domes","FFD54F,FFF59D,0A1440","topHeading","tiro","hind","FFE082","E3F2FD",""],
+    ["eid_lanterns","Fanoos","eid_al_fitr","solid","102A43","lanterns","FFC107,FF8F00,FFD54F,FFB300","leftAligned","rozha","hind","FFE082","FFFFFF",""],
+    ["eid_starry","Starlit Eid","eid_al_fitr","linear","311B92,000000","starryNight","FFF8E1","framed","rozha","hind","FFD54F","FFFFFF",""],
+    ["eid_geometric","Geometric Gold","eid_al_fitr","solid","004D40","rangoli","FFD54F,26A69A,FFFFFF","bottomCard","rozha","hind","FFD54F","FFFFFF","99001A14"],
+
+    ["adha_crescent","Emerald Crescent","eid_al_adha","radial","00695C,002B24","crescent","FFD54F,FFFFFF","bottomCard","rozha","hind","FFD54F","FFFFFF","66000000"],
+    ["adha_domes","Sunset Minarets","eid_al_adha","linear","E65100,3E2723","domes","FFF8E1,FFE0B2,2A1A14","topHeading","rozha","hind","FFFFFF","FFF8E1",""],
+    ["adha_lanterns","Teal Lanterns","eid_al_adha","solid","1B2631","lanterns","26A69A,FFD54F,80CBC4,FFB300","centerStack","tiro","hind","FFD54F","E0F2F1",""],
+
+    ["ramadan_lanterns","Ramadan Lanterns","ramadan","linear","0D1B2A,1B263B","lanterns","FFB703,FB8500,FFD166,FFB703","centerStack","rozha","hind","FFD166","FFFFFF",""],
+    ["ramadan_crescent","Parchment Crescent","ramadan","solid","F5EFE0","crescent","B8860B,8D6E63","framed","tiro","hind","5D4037","3E2723",""],
+    ["ramadan_starry","Suhoor Sky","ramadan","linear","1A1040,3B1F6B","starryNight","FFE082","leftAligned","rozha","hind","FFE082","FFFFFF",""],
+
+    ["milad_domes","Green Domes","milad_un_nabi","linear","004D40,00251A","domes","A5D6A7,E8F5E9,00140E","topHeading","tiro","hind","E8F5E9","FFFFFF",""],
+    ["milad_starry","Peaceful Night","milad_un_nabi","solid","0B2545","starryNight","FFFFFF","centerStack","rozha","hind","C8E6C9","FFFFFF",""],
+
+    ["xmas_tree","Christmas Tree","christmas","linear","0B3D1E,021A0C","xmasTree","66BB6A,FFD54F,E53935","centerStack","rozha","poppins","FFFFFF","FFFFFF",""],
+    ["xmas_snow","Snowfall","christmas","linear","0D47A1,1A237E","snowflakes","FFFFFF","topHeading","pacifico","poppins","FFFFFF","E3F2FD",""],
+    ["xmas_bells","Jingle Bells","christmas","solid","B71C1C","bells","FFD54F,FFCA28,2E7D32","framed","rozha","poppins","FFF8E1","FFFFFF",""],
+    ["xmas_star","Star of Wonder","christmas","solid","FFF8F0","starBadge","C62828,FFFFFF","leftAligned","rozha","poppins","B71C1C","1B5E20",""],
+    ["xmas_sparkles","Festive Glow","christmas","linear","4A0E0E,1B0000","sparkles","FFD54F,FFFFFF,EF9A9A","bottomCard","pacifico","hind","FFD54F","FFFFFF","66000000"],
+
+    ["ny_fireworks","Midnight Fireworks","new_year","linear","000428,004E92","fireworks","FFD54F,FF4081,40C4FF,B2FF59","centerStack","poppins","hind","FFFFFF","E3F2FD",""],
+    ["ny_confetti","Gold Confetti","new_year","solid","111111","confetti","FFD700,FF6F61,6EC6FF,FFFFFF","topHeading","rozha","poppins","FFD700","FFFFFF",""],
+    ["ny_sparkles","Sunset Sparkle","new_year","linear","3A1C71,8E3B5A","sparkles","FFFFFF,FFF59D","framed","pacifico","poppins","FFFFFF","FFFFFF",""],
+    ["ny_balloons","Celebration Balloons","new_year","solid","FFF7E6","balloons","FF6F61,6A5ACD,20B2AA,FFB300","leftAligned","rozha","poppins","2D2D2D","444444",""],
+
+    ["iday_tricolor","Waving Tiranga","independence_day","solid","FFFFFF","tricolor","","bottomCard","rozha","hind","FFFFFF","FFFFFF","E6000080"],
+    ["iday_chakra","Ashoka Chakra","independence_day","solid","FFFDF7","chakra","000080","centerStack","rozha","hind","BF4A00","1B5E20",""],
+    ["iday_kites","Freedom Kites","independence_day","linear","BF360C,E65100","kites","138808,000080,FFFFFF","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+    ["iday_confetti","Tricolour Confetti","independence_day","solid","0A1F44","confetti","FF9933,FFFFFF,138808","leftAligned","rozha","hind","FF9933","FFFFFF",""],
+
+    ["rday_tricolor","Republic Tiranga","republic_day","linear","0A1F44,06132B","tricolor","","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+    ["rday_chakra","Constitution Wheel","republic_day","solid","FFF8EE","chakra","000080","framed","tiro","hind","0F6B06","1A237E",""],
+    ["rday_sparkles","Parade Sparkle","republic_day","solid","102A43","sparkles","FF9933,FFFFFF,138808","centerStack","rozha","hind","FF9933","FFFFFF",""],
+
+    ["rakhi_thread","Rakhi Thread","raksha_bandhan","solid","FFF3E0","rakhi","E53935,FFB300,8E24AA","centerStack","rozha","kalam","B71C1C","4A148C",""],
+    ["rakhi_flowers","Rakhi Blossoms","raksha_bandhan","linear","F8BBD0,E1BEE7","flowerBloom","EC407A,FFF176,AB47BC","leftAligned","kalam","hind","880E4F","4A148C",""],
+    ["rakhi_sparkles","Sibling Sparkle","raksha_bandhan","linear","6A1B9A,C2185B","sparkles","FFD54F,FFFFFF","topHeading","rozha","hind","FFE082","FFFFFF",""],
+    ["rakhi_card","Rakhi Card","raksha_bandhan","linear","FF7043,C2185B","rakhi","FFD54F,FFFFFF,1A237E","bottomCard","rozha","hind","FFE082","FFFFFF","66000000"],
+
+    ["jan_feather","Peacock Feather","janmashtami","linear","0D47A1,002171","peacockFeather","26C6DA,66BB6A,1B5E20","centerStack","rozha","hind","FFE082","E3F2FD",""],
+    ["jan_feather_light","Mor Pankh","janmashtami","solid","F1F8E9","peacockFeather","00ACC1,7CB342,33691E","leftAligned","tiro","hind","1A237E","33691E",""],
+    ["jan_starry","Midnight Birth","janmashtami","linear","0B1D51,3A1C71","starryNight","FFF59D","topHeading","rozha","hind","FFF59D","FFFFFF",""],
+    ["jan_music","Flute Melody","janmashtami","solid","FFF8E1","musicNotes","1565C0,00897B","framed","kalam","hind","0D47A1","004D40",""],
+
+    ["nav_dandiya","Dandiya Night","navratri","linear","B71C1C,E65100","dandiya","FFEB3B,00E676,1A237E","centerStack","rozha","hind","FFFFFF","FFF8E1",""],
+    ["nav_rangoli","Garba Rangoli","navratri","solid","2A0A2E","rangoli","FF4081,FFD740,18FFFF","bottomCard","rozha","hind","FFD740","FFFFFF","80000000"],
+    ["nav_diya","Akhand Jyoti","navratri","linear","880E4F,4A0072","diya","FFCA28,FFE082,BF360C","topHeading","tiro","hind","FFE082","FFFFFF",""],
+    ["nav_confetti","Nine Colours","navratri","solid","FFEB3B","confetti","E91E63,2196F3,4CAF50,FF5722","leftAligned","rozha","hind","B71C1C","311B92",""],
+
+    ["durga_lotus","Red & White Lotus","durga_puja","solid","B71C1C","lotus","FFFFFF,FFCDD2,FFD54F","framed","rozha","tiro","FFF8E1","FFFFFF",""],
+    ["durga_toran","Pandal Toran","durga_puja","solid","FFF8E1","marigoldToran","D32F2F,FFB300,F57C00","centerStack","rozha","hind","B71C1C","4E342E",""],
+    ["durga_diyarow","Sandhi Puja Lamps","durga_puja","linear","4A0000,1A0000","diyaRow","FFB300,FFE082,8D6E63","topHeading","rozha","hind","FFE082","FFFFFF",""],
+
+    ["dus_bow","Bow of Victory","dussehra","linear","E65100,BF360C","bowArrow","FFD54F,FFF8E1,3E2723","centerStack","rozha","hind","FFF8E1","FFFFFF",""],
+    ["dus_fireworks","Victory Fireworks","dussehra","linear","1A0033,4A148C","fireworks","FF6D00,FFD600,FF1744","topHeading","rozha","hind","FFD600","FFFFFF",""],
+    ["dus_toran","Vijaya Toran","dussehra","solid","FFF3E0","marigoldToran","FF6F00,FFC107,D84315","bottomCard","rozha","hind","FFF3E0","FFFFFF","CC4E1A00"],
+
+    ["gan_toran","Mandap Toran","ganesh_chaturthi","solid","FFF8E1","marigoldToran","FF8F00,FFD600,E65100","bottomCard","rozha","hind","FFE082","FFFFFF","CCB71C1C"],
+    ["gan_lotus","Saffron Lotus","ganesh_chaturthi","linear","E65100,B71C1C","lotus","FFF8E1,FFCCBC,FFD54F","centerStack","rozha","hind","FFF8E1","FFFFFF",""],
+    ["gan_diya","Aarti Diya","ganesh_chaturthi","solid","3E0A0A","diya","FFB300,FFE082,A1887F","framed","tiro","hind","FFD54F","FFF8E1",""],
+    ["gan_confetti","Visarjan Joy","ganesh_chaturthi","linear","E65100,BF360C","confetti","FFFFFF,FFD54F,2E7D32","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+
+    ["onam_pookalam","Pookalam","onam","solid","FFFDE7","pookalam","FF6F00,FFD600,D50000,FFFFFF,2E7D32","centerStack","rozha","hind","1B5E20","33691E",""],
+    ["onam_waves","Backwaters","onam","linear","00695C,004D40","waves","80CBC4,B2DFDB,4DB6AC,E0F2F1","topHeading","rozha","hind","FFD54F","FFFFFF",""],
+    ["onam_flowers","Thumba Flowers","onam","linear","FFF59D,FFCC80","flowerBloom","F57C00,D50000,FFD600","leftAligned","kalam","hind","3E2723","4E342E",""],
+
+    ["pongal_pot","Pongal Pot","pongal","linear","FFD54F,FF8F00","claypot","8D3B12,FFCA28,FFF8E1","centerStack","rozha","hind","3E2723","3E2723",""],
+    ["pongal_sunrise","Thai Sunrise","pongal","linear","D84315,EF6C00","sunrise","FFF59D,FFFDE7,558B2F","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+    ["pongal_kolam","Kolam","pongal","solid","FFF8E1","rangoli","E53935,43A047,FFB300","framed","tiro","hind","B71C1C","33691E",""],
+
+    ["mks_kites","Sky of Kites","makar_sankranti","linear","4FC3F7,E1F5FE","kites","E53935,FFB300,7B1FA2","centerStack","rozha","hind","0D47A1","1A237E",""],
+    ["mks_sunrise","Uttarayan Sun","makar_sankranti","linear","FF8A65,FFD54F","sunrise","FFF9C4,FFFDE7,E65100","bottomCard","rozha","hind","FFF9C4","FFFFFF","66000000"],
+    ["mks_kites_sky","Kite Race","makar_sankranti","solid","0277BD","kites","FFEB3B,FF5252,69F0AE","leftAligned","rozha","hind","FFFFFF","E1F5FE",""],
+    ["mks_sunrays","Til-Gud Sun","makar_sankranti","solid","FFF3E0","sunRays","FF6F00,FFB300","framed","rozha","hind","BF360C","4E342E",""],
+
+    ["lohri_sparkles","Bonfire Sparks","lohri","linear","3E0A00,BF360C","sparkles","FFD54F,FF7043","centerStack","rozha","hind","FFE082","FFFFFF",""],
+    ["lohri_wheat","Rabi Harvest","lohri","solid","FFF8E1","wheat","C49000,E0A800","topHeading","rozha","hind","6D4C41","4E342E",""],
+
+    ["bai_wheat","Golden Wheat","baisakhi","linear","FBC02D,F9A825","wheat","FFF59D,FFE082","centerStack","rozha","hind","3E2723","3E2723",""],
+    ["bai_wheat_field","Harvest Field","baisakhi","solid","1B5E20","wheat","FFD54F,FFCA28","leftAligned","rozha","hind","FFD54F","FFFFFF",""],
+    ["bai_sunrise","Vaisakhi Morning","baisakhi","linear","E65100,D84315","sunrise","FFF59D,FFF8E1,8BC34A","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+
+    ["gudi_toran","Gudi Toran","gudi_padwa","solid","FFF8E1","marigoldToran","FF6F00,FFD600,C62828","bottomCard","rozha","hind","FFD54F","FFFFFF","CC1B5E20"],
+    ["gudi_rangoli","New Year Rangoli","gudi_padwa","linear","7B1FA2,C2185B","rangoli","FFD54F,FFFFFF,4DD0E1","centerStack","rozha","hind","FFE082","FFFFFF",""],
+
+    ["shiv_crescent","Moon on the Night","maha_shivaratri","linear","0D1B2A,1B263B","crescent","E0E0E0,90CAF9","centerStack","rozha","hind","E3F2FD","FFFFFF",""],
+    ["shiv_starry","Night of Devotion","maha_shivaratri","solid","0A0F1E","starryNight","BBDEFB","topHeading","tiro","hind","90CAF9","FFFFFF",""],
+    ["shiv_diya","Jagran Diya","maha_shivaratri","linear","263238,000000","diya","FFB300,FFE082,5D4037","framed","rozha","hind","FFE082","ECEFF1",""],
+
+    ["ram_sunrays","Suryavanshi Sun","ram_navami","linear","E65100,BF360C","sunRays","FFF59D,FFE082","centerStack","rozha","hind","FFFFFF","FFF8E1",""],
+    ["ram_bow","Kodanda Bow","ram_navami","solid","FFF3E0","bowArrow","E65100,5D4037,BF360C","framed","rozha","tiro","BF360C","4E342E",""],
+
+    ["han_sunrays","Bal Surya","hanuman_jayanti","linear","E65100,BF360C","sunRays","FFEB3B,FFF59D","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+    ["han_diya","Saffron Diya","hanuman_jayanti","solid","4E0D00","diya","FFB300,FFE082,8D6E63","centerStack","rozha","hind","FFAB40","FFF3E0",""],
+
+    ["mahavir_lotus","Ahimsa Lotus","mahavir_jayanti","solid","FFFDF5","lotus","F9A825,FFE082,FF8F00","centerStack","tiro","hind","6D4C41","5D4037",""],
+    ["mahavir_sunrays","Light of Truth","mahavir_jayanti","solid","FFF8E1","sunRays","FFB300,FFD54F","framed","tiro","hind","6D4C41","4E342E",""],
+
+    ["easter_flowers","Spring Flowers","easter","linear","E1F5FE,F3E5F5","flowerBloom","F48FB1,FFF59D,81D4FA","centerStack","pacifico","hind","6A1B9A","4A148C",""],
+    ["easter_sunrise","Easter Dawn","easter","linear","8E24AA,EC407A","sunrise","FFF59D,FFFDE7,AED581","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+
+    ["ambed_chakra","Blue Chakra","ambedkar_jayanti","solid","0D47A1","chakra","FFFFFF","centerStack","rozha","hind","FFFFFF","E3F2FD",""],
+    ["ambed_sunrays","Dawn of Equality","ambedkar_jayanti","solid","FFFFFF","sunRays","1565C0,64B5F6","leftAligned","rozha","hind","0D47A1","1A237E",""],
+
+    ["bud_moon","Full Moon","buddha_purnima","linear","0B132B,1C2541","fullMoon","FFF8E1,BCAAA4","centerStack","tiro","hind","FFF8E1","E8EAF6",""],
+    ["bud_leaf","Bodhi Leaf","buddha_purnima","solid","F1F8E9","bodhiLeaf","558B2F,C5E1A5","leftAligned","tiro","hind","33691E","1B5E20",""],
+    ["bud_lotus","Lotus of Peace","buddha_purnima","linear","FCE4EC,E1BEE7","lotus","EC407A,F8BBD0,7B1FA2","framed","tiro","hind","880E4F","4A148C",""],
+    ["bud_diya","Vesak Lamps","buddha_purnima","solid","1A1A2E","diyaRow","FFD54F,FFF8E1,8D6E63","topHeading","tiro","hind","FFE082","FFFFFF",""],
+
+    ["mom_flowers","Bouquet for Maa","mothers_day","linear","FCE4EC,F8BBD0","flowerBloom","EC407A,FFF59D,AB47BC","centerStack","pacifico","hind","880E4F","4A148C",""],
+    ["mom_heart","Heart of Home","mothers_day","solid","880E4F","bigHeart","F48FB1,FFFFFF","topHeading","rozha","kalam","FFFFFF","FCE4EC",""],
+    ["mom_petals","Petal Shower","mothers_day","linear","FFF3E0,FFE0B2","petals","F06292,FFB74D,BA68C8","framed","kalam","hind","AD1457","4E342E",""],
+    ["mom_lotus","Violet Lotus","mothers_day","solid","4A148C","lotus","F8BBD0,CE93D8,FFD54F","leftAligned","rozha","hind","F8BBD0","FFFFFF",""],
+
+    ["dad_badge","Superhero Badge","fathers_day","solid","0D2A4A","starBadge","FFC107,1565C0","centerStack","rozha","poppins","FFC107","FFFFFF",""],
+    ["dad_mountains","Strong as a Mountain","fathers_day","linear","90CAF9,E3F2FD","mountains","1565C0,64B5F6","topHeading","rozha","poppins","0D47A1","102A43",""],
+    ["dad_teacup","Chai with Papa","fathers_day","solid","3E2723","teaCup","D7CCC8,FFFFFF,A1887F","framed","rozha","hind","FFE0B2","FFFFFF",""],
+    ["dad_sparkles","Slate Sparkle","fathers_day","linear","263238,37474F","sparkles","FFC107,FFFFFF","leftAligned","poppins","hind","FFC107","ECEFF1",""],
+
+    ["rath_toran","Chariot Toran","rath_yatra","solid","FFF8E1","marigoldToran","D50000,FFD600,FF6D00","bottomCard","rozha","hind","FFD54F","FFFFFF","CC0D47A1"],
+    ["rath_sunrays","Puri Sun","rath_yatra","linear","FFD54F,FF8F00","sunRays","FFFFFF,FFF8E1","centerStack","rozha","hind","8E0000","3E2723",""],
+
+    ["gurup_moon","Purnima Moon","guru_purnima","linear","1A237E,000051","fullMoon","FFFDE7,B0BEC5","centerStack","tiro","hind","FFFDE7","E8EAF6",""],
+    ["gurup_diya","Lamp of Learning","guru_purnima","solid","FFF8E1","diya","FF8F00,FFE0B2,6D4C41","framed","tiro","hind","6D4C41","4E342E",""],
+
+    ["fr_band","Friendship Band","friendship_day","linear","00838F,303F9F","friendshipBand","FFEB3B,FF4081,FFFFFF,69F0AE","centerStack","rozha","poppins","FFFFFF","FFFFFF",""],
+    ["fr_balloons","Best Friends","friendship_day","solid","FFF8E1","balloons","FF7043,42A5F5,66BB6A,AB47BC","leftAligned","kalam","poppins","BF360C","37474F",""],
+    ["fr_confetti","Squad Goals","friendship_day","linear","C2185B,E64A19","confetti","FFFFFF,FFD54F,00E5FF","topHeading","pacifico","poppins","FFFFFF","FFFFFF",""],
+    ["fr_hearts","Dosti Hearts","friendship_day","solid","311B92","heartsRain","FF80AB,FFD54F,80DEEA","framed","kalam","poppins","FFD54F","FFFFFF",""],
+
+    ["teach_badge","Chalkboard Star","teachers_day","solid","1B5E20","starBadge","FFD54F,2E7D32","centerStack","rozha","hind","FFD54F","FFFFFF",""],
+    ["teach_sunrays","Bright Minds","teachers_day","solid","FFF8E1","sunRays","F57C00,FFB300","leftAligned","kalam","hind","BF360C","3E2723",""],
+
+    ["child_balloons","Balloon Day","childrens_day","linear","81D4FA,E1F5FE","balloons","FF5252,FFD740,69F0AE,7C4DFF","topHeading","kalam","poppins","0D47A1","1A237E",""],
+    ["child_confetti","Playtime","childrens_day","solid","FFEB3B","confetti","E91E63,2196F3,4CAF50","centerStack","kalam","poppins","B71C1C","1A237E",""],
+    ["child_kites","Flying High","childrens_day","linear","4DD0E1,B2EBF2","kites","FF4081,FFEB3B,7C4DFF","leftAligned","kalam","hind","01579B","01579B",""],
+
+    ["gandhi_chakra","Charkha Wheel","gandhi_jayanti","solid","FFF8EE","chakra","5D4037","centerStack","tiro","hind","3E2723","4E342E",""],
+    ["gandhi_sunrise","Quiet Dawn","gandhi_jayanti","linear","ECEFF1,CFD8DC","sunrise","FFB74D,FFE0B2,78909C","topHeading","tiro","hind","263238","37474F",""],
+
+    ["val_heart","Big Red Heart","valentines_day","solid","B71C1C","bigHeart","FF5252,FFCDD2","centerStack","pacifico","hind","FFFFFF","FFEBEE",""],
+    ["val_hearts_rain","Raining Hearts","valentines_day","linear","D81B60,C2185B","heartsRain","FFFFFF,FFCDD2","topHeading","pacifico","kalam","FFFFFF","FFFFFF",""],
+    ["val_rings","Two Rings","valentines_day","solid","FFF0F3","rings","E91E63,AD1457,90CAF9","framed","rozha","kalam","AD1457","4A148C",""],
+    ["val_petals","Rose Petals","valentines_day","linear","2C0A1E,6A0F3C","petals","FF4081,F48FB1","leftAligned","pacifico","hind","FF80AB","FFFFFF",""],
+
+    ["kc_moon","Moonrise Wait","karva_chauth","linear","1A0033,4A0072","fullMoon","FFF8E1,D7CCC8","centerStack","rozha","hind","FFE082","FFFFFF",""],
+    ["kc_diya","Karva Diya","karva_chauth","solid","6A0D2C","diya","FFCA28,FFE082,D7CCC8","framed","rozha","hind","FFE082","FFFFFF",""],
+    ["kc_starry","Starry Vow","karva_chauth","linear","0D0D2B,26004D","starryNight","FFFDE7","topHeading","tiro","hind","FFD54F","FFFFFF",""],
+
+    ["gnj_diyarow","Prakash Purab Lamps","guru_nanak_jayanti","linear","1A1A40,0B0B20","diyaRow","FFB300,FFE082,8D6E63","topHeading","tiro","hind","FFD54F","FFFFFF",""],
+    ["gnj_sunrays","Ik Onkar Light","guru_nanak_jayanti","solid","FFF8E1","sunRays","FF8F00,FFC107","centerStack","tiro","hind","BF360C","3E2723",""],
+    ["gnj_lanterns","Gurpurab Lights","guru_nanak_jayanti","linear","0D47A1,002171","lanterns","FFC107,FFB300,FFE082,FF8F00","leftAligned","rozha","hind","FFE082","FFFFFF",""],
+    ["gnj_sparkles","Golden Glow","guru_nanak_jayanti","solid","3E2723","sparkles","FFD54F,FFF8E1","framed","tiro","hind","FFD54F","FFF8E1",""],
+
+    ["vp_flowers","Mustard Bloom","vasant_panchami","solid","FFF9C4","flowerBloom","FBC02D,FFFFFF,F57F17","centerStack","tiro","hind","BF360C","5D4037",""],
+    ["vp_lotus","White Lotus","vasant_panchami","linear","FFEB3B,FBC02D","lotus","FFFFFF,FFF8E1,F57F17","topHeading","rozha","hind","5D4037","4E342E",""],
+
+    ["bd_cake","Birthday Cake","birthday","linear","FF9A9E,FAD0C4","cake","F06292,BA68C8,FFFFFF","centerStack","pacifico","poppins","880E4F","4A148C",""],
+    ["bd_balloons","Party Balloons","birthday","solid","1E1E3F","balloons","FF5252,FFD740,40C4FF,69F0AE","topHeading","pacifico","poppins","FFD740","FFFFFF",""],
+    ["bd_confetti","Confetti Pop","birthday","solid","FFFFFF","confetti","FF4081,7C4DFF,00BFA5,FFC400","framed","rozha","poppins","6200EA","37474F",""],
+    ["bd_sparkles","Purple Sparkle","birthday","linear","7F00FF,B000C8","sparkles","FFFFFF,FFEB3B","leftAligned","pacifico","poppins","FFFFFF","FFFFFF",""],
+    ["bd_cake_card","Chocolate Cake Card","birthday","solid","FFF3E0","cake","8D6E63,F48FB1,FFFFFF","bottomCard","rozha","poppins","FFE0B2","FFFFFF","CC4E342E"],
+
+    ["ann_rings","Golden Rings","anniversary","linear","3E1F47,1A0B1F","rings","FFD54F,FFFFFF,80DEEA","centerStack","pacifico","hind","FFD54F","FFFFFF",""],
+    ["ann_heart","Forever Heart","anniversary","solid","FFEBEE","bigHeart","E53935,F8BBD0","topHeading","pacifico","kalam","B71C1C","4A148C",""],
+    ["ann_petals","Rose Shower","anniversary","linear","A13C3C,4B134F","petals","FFCDD2,FFFFFF","framed","rozha","hind","FFE0E0","FFFFFF",""],
+    ["ann_flowers","Anniversary Bouquet","anniversary","solid","FDF6EC","flowerBloom","E57373,FFD54F,BA68C8","leftAligned","pacifico","hind","880E4F","4E342E",""],
+
+    ["gm_teacup","Morning Chai","good_morning","solid","FFF8E1","teaCup","8D6E63,BCAAA4,D7CCC8","centerStack","kalam","hind","BF360C","4E342E",""],
+    ["gm_sunrise","Golden Sunrise","good_morning","linear","E65100,EF6C00","sunrise","FFF59D,FFFDE7,8BC34A","topHeading","rozha","hind","FFFFFF","FFFFFF",""],
+    ["gm_sunrays","Fresh Sunshine","good_morning","linear","E0F7FA,B2EBF2","sunRays","FFB300,FFD54F","leftAligned","poppins","hind","006064","004D40",""],
+
+    ["night_moon","Moonlight","good_night","linear","0F2027,203A43,2C5364","fullMoon","FFFDE7,CFD8DC","centerStack","pacifico","hind","FFFDE7","E0F7FA",""],
+    ["night_starry","Starry Night","good_night","solid","0B0C2A","starryNight","FFFFFF","topHeading","kalam","hind","B39DDB","FFFFFF",""],
+    ["night_crescent","Sweet Dreams","good_night","linear","2E1A47,0D0221","crescent","FFF59D,FFFFFF","framed","tiro","hind","FFF59D","EDE7F6",""],
+
+    ["mot_mountains","Climb Higher","motivation","linear","C62828,AD1457","mountains","4A0E2E,7B1E4A","topHeading","rozha","poppins","FFFFFF","FFFFFF",""],
+    ["mot_badge","Gold Standard","motivation","solid","111827","starBadge","F59E0B,1F2937","leftAligned","poppins","hind","F59E0B","F9FAFB",""],
+    ["mot_sunrays","Rise Up","motivation","solid","FFFBEB","sunRays","F97316,FBBF24","centerStack","rozha","hind","9A3412","1F2937",""],
+
+    ["lf_heart","Soft Heart","love_friendship","linear","EE9CA7,FFDDE1","bigHeart","E91E63,FFFFFF","centerStack","pacifico","kalam","880E4F","4A148C",""],
+    ["lf_band","Together","love_friendship","solid","263238","friendshipBand","FFD54F,4DD0E1,FF8A80","leftAligned","kalam","hind","FFD54F","FFFFFF",""],
+    ["lf_hearts","Little Hearts","love_friendship","solid","FFF0F5","heartsRain","F06292,BA68C8","framed","kalam","hind","AD1457","4A148C",""],
+
+    ["life_waves","Ocean Calm","life","linear","1B7F6A,185A9D","waves","FFFFFF,B2EBF2,E0F7FA,80DEEA","topHeading","tiro","hind","FFFFFF","FFFFFF",""],
+    ["life_leaf","Simple Leaf","life","solid","F5F5F0","bodhiLeaf","2E7D32,A5D6A7","leftAligned","tiro","hind","1B5E20","263238",""],
+
+    ["att_bold","Black & Bold","attitude","solid","000000","sparkles","FFFFFF,9E9E9E","leftAligned","rozha","poppins","FFFFFF","BDBDBD",""],
+    ["att_neon","Neon Badge","attitude","linear","8E2DE2,4A00E0","starBadge","00E5FF,311B92","centerStack","poppins","hind","00E5FF","FFFFFF",""],
+
+    ["fun_confetti","Silly Confetti","funny","solid","FFE66D","confetti","FF6B6B,4ECDC4,1A535C","centerStack","kalam","hind","1A535C","1A535C",""],
+    ["fun_teacup","Chai Break","funny","linear","2E7D32,1B5E20","teaCup","FFFFFF,F1F8E9,A5D6A7","topHeading","kalam","hind","FFFFFF","FFFFFF",""],
+
+    ["pos_flowers","Bloom","positive","linear","FDFCFB,E2D1C3","flowerBloom","FFB74D,FFF176,AED581","centerStack","kalam","hind","5D4037","3E2723",""],
+    ["pos_sunrise","Blue Sky Hope","positive","linear","56CCF2,2F80ED","sunrise","FFF59D,FFFFFF,1565C0","bottomCard","poppins","hind","FFFFFF","FFFFFF","4D000000"],
+
+    ["wk_balloons","Weekend Party","weekend","solid","0F172A","balloons","F472B6,60A5FA,34D399,FBBF24","leftAligned","pacifico","poppins","FBBF24","F8FAFC",""],
+    ["wk_teacup","Lazy Sunday","weekend","solid","FDF2E9","teaCup","D35400,E59866,A04000","framed","kalam","hind","873600","4E342E",""],
+
+    ["sp_badge","Congrats Badge","special_day","linear","0B6E4F,11998E","starBadge","FFFFFF,0B6E4F","centerStack","rozha","poppins","FFFFFF","FFFFFF",""],
+    ["sp_confetti","Big News","special_day","solid","FFFFFF","confetti","FF6F00,00897B,5E35B1","topHeading","rozha","poppins","4527A0","263238",""],
+    ["sp_flowers","Warm Wishes","special_day","linear","F3E7E9,E3EEFF","flowerBloom","7986CB,FFD54F,F06292","leftAligned","kalam","hind","283593","37474F",""],
+
+    ["weather_sunny","Sunny Day","weather","linear","BF360C,E65100","sunRays","FFF59D,FFFFFF","centerStack","poppins","hind","FFFFFF","FFFFFF",""],
+    ["weather_morning","Good Morning Weather","weather","linear","FFE29F,FFA99F","sunrise","FFF59D,FFFFFF,E57373","topHeading","poppins","hind","4E342E","3E2723",""],
+    ["weather_cloudy","Cloudy Weather","weather","linear","37474F,607D8B","clouds","FFFFFF,ECEFF1","framed","poppins","hind","FFFFFF","FFFFFF",""],
+    ["weather_rainy","Rainy Day","weather","linear","263845,1C6EA4","rain","E1F5FE","leftAligned","poppins","hind","FFFFFF","E1F5FE",""],
+    ["weather_cold","Cold Weather","weather","linear","1E3C72,2A5298","snowflakes","FFFFFF","bottomCard","poppins","hind","FFFFFF","E3F2FD","4D000000"],
+    ["weather_hot","Hot Weather","weather","radial","FF512F,B0144B","sunrise","FFEB3B,FFF59D,7A0A2A","framed","poppins","hind","FFFFFF","FFFFFF",""],
+    ["weather_night","Clear Night","weather","solid","0B1026","fullMoon","FFFDE7,B0BEC5","centerStack","poppins","hind","FFFDE7","CFD8DC",""],
+    ["weather_weekend","Weekend Weather","weather","linear","0B6E4F,1E8449","mountains","0B3D2E,145A32","topHeading","poppins","hind","FFFFFF","FFFFFF",""],
+
+    ["event_pin","City Spotlight","event","linear","4568DC,7B4397","mapPin","FFFFFF,4568DC,1A237E","centerStack","poppins","hind","FFFFFF","FFFFFF",""],
+    ["event_music","Live Music","event","solid","121212","musicNotes","1DB954,FFFFFF","leftAligned","poppins","hind","1DB954","FFFFFF",""],
+    ["event_confetti","Celebration","event","solid","FFF8E1","confetti","E65100,00897B,5E35B1","framed","rozha","hind","BF360C","263238",""],
+    ["event_toran","Mela","event","linear","F7971E,FFD200","marigoldToran","D50000,FFFFFF,2E7D32","bottomCard","rozha","hind","FFE082","FFFFFF","CC3E2723"]
+  ]
+}

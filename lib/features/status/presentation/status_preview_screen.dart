@@ -217,7 +217,14 @@ class _StatusPreviewScreenState extends ConsumerState<StatusPreviewScreen> {
                   onTap: saved || _busy
                       ? null
                       : () => _run(() async {
-                          await saveStatusesFlow(context, ref, [item], onViewSaved: () => context.go(AppRoutes.saved));
+                          // No interstitial here: the preview may be playing a video.
+                          await saveStatusesFlow(
+                            context,
+                            ref,
+                            [item],
+                            onViewSaved: () => context.go(AppRoutes.saved),
+                            allowInterstitial: false,
+                          );
                         }),
                 ),
               ],

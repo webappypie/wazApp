@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../settings/domain/app_preferences.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/waz_theme.dart';
@@ -214,8 +215,8 @@ class _PrivateScreenState extends ConsumerState<PrivateScreen> {
                   }
                   return GridView.builder(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, 96),
-                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 140,
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: ref.watch(mediaGridSizeProvider).maxTileExtent,
                       mainAxisSpacing: AppSpacing.sm,
                       crossAxisSpacing: AppSpacing.sm,
                     ),

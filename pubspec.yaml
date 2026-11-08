@@ -54,6 +54,8 @@ dependencies:
     path: ../WAPCentral/sdks/wap_notifications_sdk
   wap_promo_sdk:
     path: ../WAPCentral/sdks/wap_promo_sdk
+  geolocator: ^14.0.1
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
@@ -76,6 +78,7 @@ flutter:
 
   assets:
     - assets/licenses/
+    - assets/discover/
 
   # Bundled OFL fonts. Every family covers Devanagari (Hindi) and Latin, except Pacifico
   # (Latin only; Hindi text falls back to Hind). See assets/fonts/README.md.

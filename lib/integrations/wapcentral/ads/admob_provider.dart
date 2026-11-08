@@ -158,6 +158,7 @@ class PluginFullScreenAdsApi implements FullScreenAdsApi {
               ad.fullScreenContentCallback = gma.FullScreenContentCallback(
                 onAdDismissedFullScreenContent: (a) {
                   a.dispose();
+                  debugPrint('[AdMob] rewarded dismissed (earned=$earned)');
                   if (!done.isCompleted) done.complete(RewardOutcome(shown: true, earned: earned));
                 },
                 onAdFailedToShowFullScreenContent: (a, e) {
@@ -165,7 +166,11 @@ class PluginFullScreenAdsApi implements FullScreenAdsApi {
                   if (!done.isCompleted) done.complete(const RewardOutcome(shown: false, earned: false));
                 },
               );
-              ad.show(onUserEarnedReward: (_, _) => earned = true);
+              // Only the network's reward callback marks the ad as completed.
+              ad.show(onUserEarnedReward: (_, _) {
+                debugPrint('[AdMob] rewarded: reward earned');
+                earned = true;
+              });
             },
             onAdFailedToLoad: (e) {
               debugPrint('[AdMob] rewarded failed ${e.code} ${e.message}');

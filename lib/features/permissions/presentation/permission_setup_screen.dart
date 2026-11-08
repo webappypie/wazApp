@@ -13,6 +13,7 @@ import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/state_widgets.dart';
 import '../../../core/widgets/waz_components.dart';
+import '../../ads/application/ad_frequency_manager.dart';
 import '../domain/access_models.dart';
 import 'access_controller.dart';
 import 'widgets/access_card.dart';
@@ -26,6 +27,20 @@ class PermissionSetupScreen extends ConsumerStatefulWidget {
 
 class _PermissionSetupScreenState extends ConsumerState<PermissionSetupScreen> {
   bool _finishing = false;
+  late final AdFrequencyManager _adFrequency;
+
+  @override
+  void initState() {
+    super.initState();
+    _adFrequency = ref.read(adFrequencyManagerProvider);
+  }
+
+  /// However setup is left (Continue, back, system back), full-screen ads are held for a while afterwards.
+  @override
+  void dispose() {
+    _adFrequency.markSetupCompleted();
+    super.dispose();
+  }
 
   Future<void> _finish() async {
     if (_finishing) return;

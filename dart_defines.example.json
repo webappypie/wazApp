@@ -1,3 +1,4 @@
 {
-  "WAP_APP_KEY": "paste-the-key-from-the-WAPCentral-dashboard-here"
+  "WAP_APP_KEY": "paste-the-key-from-the-WAPCentral-dashboard-here",
+  "WEATHERAPI_KEY": ""
 }

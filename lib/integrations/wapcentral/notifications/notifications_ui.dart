@@ -1,6 +1,7 @@
 // lib/integrations/wapcentral/notifications/notifications_ui.dart
 //
 // WAPCentral notification surfaces: the bell with unread badge, the feed screen and the preferences screen.
+// Cards and the single-notification view live in notification_cards.dart.
 // Real data only: a build without the platform key shows "not available" instead of sample items.
 
 import 'package:flutter/material.dart';
@@ -10,16 +11,30 @@ import 'package:wap_notifications_sdk/wap_notifications.dart';
 
 import '../../../core/design/tokens.dart';
 import '../../../core/widgets/waz_components.dart';
+import 'notification_cards.dart';
 import 'notifications_controller.dart';
 
-/// Feed filter (design: All / Updates / Promotions), based on the notification type WAPCentral sends.
-enum _Feed { all, updates, promotions }
+/// Feed filter: All / Unread / Updates / Offers, based on the read state and the type WAPCentral sends.
+enum _Feed { all, unread, updates, promotions }
 
 bool _matches(_Feed f, WapNotification n) => switch (f) {
   _Feed.all => true,
+  _Feed.unread => !n.isRead,
   _Feed.promotions => n.type == NotificationType.promotion,
   _Feed.updates => n.type != NotificationType.promotion,
 };
+
+/// Date sections for the feed.
+String _section(DateTime? t, DateTime now) {
+  if (t == null) return 'Earlier';
+  final day = DateTime(t.year, t.month, t.day);
+  final today = DateTime(now.year, now.month, now.day);
+  final diff = today.difference(day).inDays;
+  if (diff <= 0) return 'Today';
+  if (diff == 1) return 'Yesterday';
+  if (diff < 7) return 'This week';
+  return 'Earlier';
+}
 
 /// App-bar bell. Shows the real unread count; hidden entirely when notifications are not configured.
 class NotificationBellButton extends ConsumerWidget {
@@ -69,9 +84,47 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     super.initState();
     Future.microtask(() async {
       final c = ref.read(notificationsControllerProvider.notifier);
+      c.openRequests.addListener(_onOpenRequest);
+      _onOpenRequest(); // a push tapped before this screen existed
       await c.start();
       await c.refresh();
     });
+  }
+
+  NotificationsController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller ??= ref.read(notificationsControllerProvider.notifier);
+  }
+
+  @override
+  void dispose() {
+    _controller?.openRequests.removeListener(_onOpenRequest);
+    super.dispose();
+  }
+
+  /// A tapped push notification opens its full view.
+  void _onOpenRequest() {
+    final c = ref.read(notificationsControllerProvider.notifier);
+    final id = c.openRequests.value;
+    if (id == null || !mounted) return;
+    c.consumeOpenRequest();
+    openNotificationDetail(context, id);
+  }
+
+  Future<void> _openLink(WapNotification n, Uri link) async {
+    ref.read(notificationsControllerProvider.notifier).markRead(n.id);
+    var ok = false;
+    try {
+      ok = await launchUrl(link, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open this link.')));
+    }
   }
 
   @override
@@ -149,6 +202,39 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           for (final n in state.items)
             if (_matches(_feed, n)) n,
         ];
+        final now = DateTime.now();
+        final rows = <Widget>[];
+        String? lastSection;
+        for (final n in shown) {
+          final section = _section(n.createdAt?.toLocal(), now);
+          if (section != lastSection) {
+            lastSection = section;
+            rows.add(Padding(
+              padding: EdgeInsets.fromLTRB(4, rows.isEmpty ? 0 : AppSpacing.md, 4, AppSpacing.sm),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  section.toUpperCase(),
+                  style: AppTextStyles.labelMedium.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+            ));
+          }
+          final link = NotificationsController.linkFor(n);
+          rows.add(Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm + 2),
+            child: NotificationCard(
+              n: n,
+              now: now,
+              onTap: () => openNotificationDetail(context, n.id),
+              onOpenLink: link == null ? null : () => _openLink(n, link),
+            ),
+          ));
+        }
         return Column(
           children: [
             Padding(
@@ -156,10 +242,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: SegmentTabs<_Feed>(
-                  tabs: const [
-                    SegmentTab(_Feed.all, 'All'),
-                    SegmentTab(_Feed.updates, 'Updates'),
-                    SegmentTab(_Feed.promotions, 'Promotions'),
+                  tabs: [
+                    const SegmentTab(_Feed.all, 'All'),
+                    SegmentTab(_Feed.unread, state.unreadCount > 0 ? 'Unread (${state.unreadCount})' : 'Unread'),
+                    const SegmentTab(_Feed.updates, 'Updates'),
+                    const SegmentTab(_Feed.promotions, 'Offers'),
                   ],
                   selected: _feed,
                   onChanged: (f) => setState(() => _feed = f),
@@ -171,7 +258,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 onRefresh: controller.refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.lg),
                   children: [
                     if (state.isStale)
                       const ListTile(
@@ -180,16 +267,18 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         subtitle: Text('Could not refresh. Pull down to try again.'),
                       ),
                     if (shown.isEmpty)
-                      const SizedBox(
+                      SizedBox(
                         height: 320,
                         child: _Message(
-                          icon: Icons.notifications_none,
-                          title: 'Nothing here',
-                          body: 'No notifications of this kind yet.',
+                          icon: _feed == _Feed.unread ? Icons.mark_email_read_outlined : Icons.notifications_none,
+                          title: _feed == _Feed.unread ? 'All caught up' : 'Nothing here',
+                          body: _feed == _Feed.unread
+                              ? 'You have read every notification.'
+                              : 'No notifications of this kind yet.',
                         ),
                       )
                     else
-                      RowGroup(children: [for (final n in shown) _NotificationTile(n: n)]),
+                      ...rows,
                   ],
                 ),
               ),
@@ -197,140 +286,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ],
         );
     }
-  }
-}
-
-class _NotificationTile extends ConsumerWidget {
-  const _NotificationTile({required this.n});
-  final WapNotification n;
-
-  static IconData _icon(NotificationType t) => switch (t) {
-    NotificationType.promotion => Icons.local_offer_outlined,
-    NotificationType.update => Icons.system_update_alt_rounded,
-    NotificationType.maintenance => Icons.build_circle_outlined,
-    NotificationType.important => Icons.priority_high_rounded,
-    NotificationType.announcement => Icons.campaign_outlined,
-    _ => Icons.notifications_none_rounded,
-  };
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final scheme = Theme.of(context).colorScheme;
-    final created = n.createdAt;
-    final hasLink = NotificationsController.linkFor(n) != null;
-    return Semantics(
-      button: true,
-      label: '${n.isRead ? '' : 'Unread. '}${n.title}. ${n.message}',
-      excludeSemantics: true,
-      child: InkWell(
-        onTap: () => showModalBottomSheet<void>(
-    useRootNavigator: true, // above the tab bar, not inside the tab
-          context: context,
-          showDragHandle: true,
-          isScrollControlled: true,
-          builder: (_) => _NotificationDetail(n: n),
-        ).whenComplete(() => ref.read(notificationsControllerProvider.notifier).markRead(n.id)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm + 4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              IconTile(icon: _icon(n.type), size: 40),
-              const SizedBox(width: AppSpacing.sm + 4),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      n.title,
-                      style: AppTextStyles.titleSmall.copyWith(
-                        fontWeight: n.isRead ? FontWeight.w500 : FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      n.message,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.bodySmall.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                    if (created != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        relativeTime(created.toLocal(), DateTime.now()),
-                        style: AppTextStyles.labelSmall.copyWith(color: scheme.outline),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Column(
-                children: [
-                  if (!n.isRead)
-                    Container(
-                      width: 10,
-                      height: 10,
-                      margin: const EdgeInsets.only(top: 4),
-                      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
-                    ),
-                  if (hasLink) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Icon(Icons.open_in_new, size: 18, color: scheme.onSurfaceVariant),
-                  ],
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NotificationDetail extends StatelessWidget {
-  const _NotificationDetail({required this.n});
-  final WapNotification n;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final link = NotificationsController.linkFor(n);
-    final image = NotificationsController.imageFor(n);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(n.title, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            if (image != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.network(image.toString(), errorBuilder: (_, _, _) => const SizedBox.shrink()),
-                ),
-              ),
-            Text(n.message, style: theme.textTheme.bodyLarge),
-            if (link != null) ...[
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                icon: const Icon(Icons.open_in_new),
-                label: const Text('Open link'),
-                onPressed: () async {
-                  try {
-                    await launchUrl(link, mode: LaunchMode.externalApplication);
-                  } catch (_) {}
-                },
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
   }
 }
 

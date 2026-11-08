@@ -178,7 +178,12 @@ void main() {
     await seed(tester, h, 'secret.jpg', private: true);
     await tester.pumpWidget(ProviderScope(retry: (_, _) => null, overrides: h.overrides, child: const WazApp()));
     await h.settle(tester, 6);
-    await tester.tap(find.bySemanticsLabel('Private Folder').first); // Home tool tile
+    // Home tool tile (below the Daily Discover feed, so scroll to it first).
+    await tester.scrollUntilVisible(find.bySemanticsLabel('Private Folder'), 200, scrollable: find.byType(Scrollable).first);
+    // Centre it so it is clear of both the header and the bottom navigation bar.
+    await Scrollable.ensureVisible(tester.element(find.bySemanticsLabel('Private Folder').first), alignment: 0.5);
+    await h.settle(tester, 2);
+    await tester.tap(find.bySemanticsLabel('Private Folder').first);
 
     await h.settle(tester, 6);
     expect(find.bySemanticsLabel(RegExp('private image secret.jpg')), findsOneWidget);

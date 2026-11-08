@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wazapp/features/settings/presentation/settings_screen.dart';
 import 'package:wazapp/app.dart';
 import 'package:wazapp/core/di/providers.dart';
 import 'package:wazapp/features/settings/presentation/settings_pages.dart';
@@ -61,22 +62,28 @@ void main() {
     await h.dispose(tester);
   });
 
-  testWidgets('returning user goes straight to the home shell with five real tabs', (tester) async {
+  testWidgets('returning user goes straight to the home shell with four real tabs and a Settings header button', (tester) async {
     final h = await Harness.create(tester, onboarded: true);
     await tester.pumpWidget(app(h));
     await h.settle(tester);
 
     expect(find.text('Get Started'), findsNothing);
-    for (final label in ['Home', 'Statuses', 'Saved', 'Tools', 'Settings']) {
+    for (final label in ['Home', 'Statuses', 'Saved', 'Tools']) {
       expect(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)), findsOneWidget);
     }
+    expect(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')), findsNothing);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Saved')));
     await h.settle(tester);
     expect(find.text('Nothing saved yet'), findsOneWidget);
 
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Home')));
     await h.settle(tester);
+    await tester.tap(find.byTooltip('Settings'));
+    await h.settle(tester);
+    expect(find.text('Go Premium'), findsOneWidget, reason: 'Premium banner on top of Settings');
     expect(find.text('Appearance'), findsOneWidget);
+    await tester.pageBack();
+    await h.settle(tester, 30);
 
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Tools')));
     await h.settle(tester);
@@ -88,14 +95,18 @@ void main() {
     final h = await Harness.create(tester, onboarded: true);
     await tester.pumpWidget(app(h));
     await h.settle(tester);
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')));
+    await tester.tap(find.byTooltip('Settings'));
     await h.settle(tester);
 
     final container = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
     expect(container.read(themeModeProvider), ThemeMode.system);
-    expect(find.text('System default'), findsOneWidget);
-    await tester.tap(find.text('Appearance'));
-    await h.settle(tester);
+    await tester.scrollUntilVisible(find.text('Dark'), 200, scrollable: _settingsScroll);
+    expect(
+      tester.widget<SegmentedButton<ThemeMode>>(find.byType(SegmentedButton<ThemeMode>)).selected,
+      {ThemeMode.system},
+    );
+    await tester.ensureVisible(find.byType(SegmentedButton<ThemeMode>));
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('Dark'));
     await h.settle(tester);
     expect(container.read(themeModeProvider), ThemeMode.dark);
@@ -107,13 +118,12 @@ void main() {
     final h = await Harness.create(tester, onboarded: true);
     await tester.pumpWidget(app(h));
     await h.settle(tester);
-    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Settings')));
+    await tester.tap(find.byTooltip('Settings'));
     await h.settle(tester);
-    await tester.scrollUntilVisible(find.textContaining('not affiliated with'), 200,
-        scrollable: find.byType(Scrollable).last);
-    expect(find.textContaining('not affiliated with'), findsOneWidget, reason: 'disclaimer on the Settings tab');
-    await tester.scrollUntilVisible(find.text('About & Privacy'), -200, scrollable: find.byType(Scrollable).last);
-    await tester.tap(find.text('About & Privacy'));
+    await tester.scrollUntilVisible(find.textContaining('not affiliated with'), 200, scrollable: _settingsScroll);
+    expect(find.textContaining('not affiliated with'), findsOneWidget, reason: 'disclaimer on the Settings screen');
+    await tester.scrollUntilVisible(find.text('About WazApp'), -200, scrollable: _settingsScroll);
+    await tester.tap(find.text('About WazApp'));
     await h.settle(tester);
     final scroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(find.textContaining('never uploads your photos or videos'), 200, scrollable: scroll);
@@ -129,3 +139,5 @@ void main() {
     await h.dispose(tester);
   });
 }
+
+final _settingsScroll = find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first;

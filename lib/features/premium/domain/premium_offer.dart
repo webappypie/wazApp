@@ -19,13 +19,14 @@ class PremiumOffer {
 
   bool get canPurchase => false;
 
-  /// Premium is never active without a verified store entitlement.
+  /// Premium is never active without a verified store entitlement. Ad decisions read
+  /// premiumEntitlementProvider (premium_entitlement.dart), never this value.
   bool get isActive => false;
 
   /// The single real benefit: everything else in WazApp is free for everyone.
   static const benefits = [
-    'Remove all ads (Home and Saved)',
-    'Skip the occasional full-screen ad after saving',
+    'Remove all ads (Home, Saved and Daily Discover)',
+    'No full-screen ads, ever',
     'Support the development of WazApp',
   ];
 }

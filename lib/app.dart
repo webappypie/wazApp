@@ -9,10 +9,11 @@ import 'package:go_router/go_router.dart';
 import 'core/design/tokens.dart';
 import 'core/di/providers.dart';
 import 'core/router/app_router.dart';
+import 'features/ads/application/ad_frequency_manager.dart';
 import 'features/permissions/presentation/access_controller.dart';
 import 'features/private_folder/presentation/private_providers.dart';
 import 'integrations/wapcentral/presentation/service_gate.dart';
-import 'integrations/wapcentral/ads/ads_controller.dart';
+import 'features/ads/application/ad_placement_manager.dart';
 import 'integrations/wapcentral/ads/full_screen_ads.dart';
 import 'integrations/wapcentral/wap_startup.dart';
 
@@ -31,7 +32,11 @@ class _WazAppState extends ConsumerState<WazApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // WAPCentral modules (ads, notifications, promotions) start after the first frame and never block launch.
-    WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(wapStartupProvider).start());
+    // The ad frequency manager loads its persisted daily counters now, so the startup grace runs from launch.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(adFrequencyProvider);
+      ref.read(wapStartupProvider).start();
+    });
   }
 
   /// While WAPCentral has paused the service the notice cannot be dismissed, and Android back must neither close
@@ -60,7 +65,7 @@ class _WazAppState extends ConsumerState<WazApp> with WidgetsBindingObserver {
   /// App-open ad after a long absence (see FullScreenAds for every rule). Waits a moment so the config refresh
   /// that onResume starts, and the first frame, are done.
   Future<void> _maybeAppOpenAd() async {
-    if (!ref.read(adsControllerProvider)) return; // ads off or not started: no timer, no work
+    if (ref.read(adEligibilityProvider) != AdEligibility.allowed) return; // ads off/Premium/ad-free: no timer, no work
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (!mounted) return;
     final context = _router.routerDelegate.navigatorKey.currentContext;

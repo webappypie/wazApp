@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../settings/domain/app_preferences.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/di/providers.dart';
@@ -15,7 +16,8 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/media_tile.dart';
 import '../../../core/widgets/state_widgets.dart';
 import '../../../core/widgets/waz_components.dart';
-import '../../../integrations/wapcentral/ads/ad_slot.dart';
+import '../../ads/application/ad_placement_manager.dart';
+import '../../ads/presentation/ad_placements.dart';
 import '../domain/library_models.dart';
 import 'library_actions.dart';
 import 'library_providers.dart';
@@ -83,8 +85,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   if (items.isEmpty) return _empty(all.isEmpty, filter);
                   return GridView.builder(
                     padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
-                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 140,
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: ref.watch(mediaGridSizeProvider).maxTileExtent,
                       mainAxisSpacing: AppSpacing.sm,
                       crossAxisSpacing: AppSpacing.sm,
                     ),
@@ -94,11 +96,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 },
               ),
             ),
-            // WAPCentral banner placement; takes no space unless an ad actually loaded.
+            // Adaptive banner under the grid (never over the tab bar); takes no space unless an ad actually loaded.
             if (!_selecting)
-              const AdSlot(
-                placementKey: AdPlacements.savedBanner,
-                format: AdSlotFormat.banner,
+              const BannerAdPlacement(
+                placement: WazAdPlacements.savedBanner,
                 padding: EdgeInsets.symmetric(vertical: AppSpacing.xs),
               ),
           ],

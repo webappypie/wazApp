@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/create/presentation/create_screen.dart';
+import '../../features/daily_discover/daily_discover/discover_navigation.dart';
 import '../../features/premium/presentation/premium_screen.dart';
+import '../../features/settings/presentation/help_pages.dart';
 import '../../features/settings/presentation/settings_pages.dart';
 import '../../features/status/presentation/statuses_screen.dart';
 import '../../features/status_maker/presentation/templates_screen.dart';
@@ -49,6 +51,7 @@ class AppRoutes {
   static const accessSettings = '/settings-access';
   static const appLock = '/settings-lock';
   static const about = '/about';
+  static const help = '/help';
   static const settings = '/settings';
   static const viewer = '/viewer';
   static const statusPreview = '/status-preview';
@@ -130,6 +133,13 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(path: AppRoutes.accessSettings, builder: (_, _) => const AccessSettingsPage()),
     GoRoute(path: AppRoutes.appLock, builder: (_, _) => const AppLockPage()),
     GoRoute(path: AppRoutes.about, builder: (_, _) => const AboutPage()),
+    GoRoute(
+      path: AppRoutes.help,
+      builder: (_, state) =>
+          state.extra is HelpTopic ? HelpPage(topic: state.extra as HelpTopic) : const HelpCenterPage(),
+    ),
+    GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()),
+    ...discoverRoutes,
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _AppShell(shell: shell),
       branches: [
@@ -144,9 +154,6 @@ GoRouter buildRouter() => GoRouter(
         ),
         StatefulShellBranch(
           routes: [GoRoute(path: AppRoutes.tools, builder: (_, _) => const CreateScreen())],
-        ),
-        StatefulShellBranch(
-          routes: [GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen())],
         ),
       ],
     ),
@@ -202,11 +209,6 @@ class _AppShell extends StatelessWidget {
               icon: Icon(Icons.handyman_outlined),
               selectedIcon: Icon(Icons.handyman),
               label: 'Tools',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings),
-              label: 'Settings',
             ),
           ],
         ),

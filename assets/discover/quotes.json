@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "note": "Original WazApp copy, English/Hindi pairs. Daily featured picks rotate by date (see daily_quotes.dart).",
+  "categories": [
+    {"id":"good_morning","en":"Good Morning","hi":"सुप्रभात","items":[
+      {"en":"Good morning! A fresh day, a fresh start — make it count.","hi":"सुप्रभात! नया दिन, नई शुरुआत — इसे ख़ास बनाइए।"},
+      {"en":"Rise and shine. The sun didn't skip today, neither should you.","hi":"उठिए और चमकिए। सूरज ने आज छुट्टी नहीं ली, आप भी मत लीजिए।"},
+      {"en":"Chai in hand, hope in heart. Good morning!","hi":"हाथ में चाय, दिल में उम्मीद। सुप्रभात!"},
+      {"en":"May your morning be calm and your day be kind.","hi":"आपकी सुबह शांत हो और दिन मेहरबान।"},
+      {"en":"Every sunrise is a quiet invitation to try again.","hi":"हर सूर्योदय फिर से कोशिश करने का शांत न्योता है।"},
+      {"en":"Good morning! Smile first, the day will follow.","hi":"सुप्रभात! पहले मुस्कुराइए, दिन अपने आप अच्छा होगा।"},
+      {"en":"New morning, new blessings. Have a beautiful day.","hi":"नई सुबह, नई दुआएँ। आपका दिन शुभ हो।"},
+      {"en":"Wake up with determination, sleep with satisfaction.","hi":"संकल्प के साथ जागिए, संतोष के साथ सोइए।"},
+      {"en":"The birds are singing, the day is waiting. Good morning!","hi":"पंछी गा रहे हैं, दिन इंतज़ार कर रहा है। सुप्रभात!"},
+      {"en":"Sending you sunshine and a cup of good vibes.","hi":"आपको भेज रहा हूँ धूप और एक कप अच्छी ऊर्जा।"}
+    ]},
+    {"id":"good_night","en":"Good Night","hi":"शुभ रात्रि","items":[
+      {"en":"Good night! Let today's worries rest so tomorrow can shine.","hi":"शुभ रात्रि! आज की चिंताएँ सो जाएँ ताकि कल चमक सके।"},
+      {"en":"Stars are out, phones should be too. Sleep well!","hi":"तारे निकल आए, अब फ़ोन रखिए। अच्छी नींद लीजिए!"},
+      {"en":"May your dreams be sweet and your sleep be deep.","hi":"आपके सपने मीठे हों और नींद गहरी।"},
+      {"en":"The moon is keeping watch. Rest easy tonight.","hi":"चाँद पहरा दे रहा है। आज बेफ़िक्र सोइए।"},
+      {"en":"End the day with gratitude. Good night.","hi":"दिन का अंत आभार के साथ करें। शुभ रात्रि।"},
+      {"en":"Tomorrow is another chance. Sleep tight.","hi":"कल फिर एक मौका है। चैन से सोइए।"},
+      {"en":"Good night to the one who makes my days better.","hi":"शुभ रात्रि उसे, जो मेरे दिन बेहतर बनाता है।"},
+      {"en":"Switch off the lights, switch on the dreams.","hi":"बत्तियाँ बुझाइए, सपने जगाइए।"}
+    ]},
+    {"id":"motivation","en":"Daily Motivation","hi":"प्रेरणा","items":[
+      {"en":"Small steps every day add up to big results.","hi":"रोज़ के छोटे कदम बड़े नतीजे लाते हैं।"},
+      {"en":"Don't wait for the perfect moment. Start, and make it perfect.","hi":"सही वक़्त का इंतज़ार मत कीजिए। शुरू कीजिए, वक़्त सही बन जाएगा।"},
+      {"en":"Your only competition is who you were yesterday.","hi":"आपका मुक़ाबला सिर्फ़ कल वाले आप से है।"},
+      {"en":"Discipline beats motivation on the days motivation doesn't show up.","hi":"जिस दिन जोश न हो, उस दिन अनुशासन काम आता है।"},
+      {"en":"Fall seven times, stand up eight.","hi":"सात बार गिरो, आठवीं बार उठो।"},
+      {"en":"Dreams don't work unless you do.","hi":"सपने तभी सच होते हैं जब आप मेहनत करते हैं।"},
+      {"en":"Hard roads often lead to beautiful places.","hi":"कठिन रास्ते अक्सर खूबसूरत मंज़िलों तक ले जाते हैं।"},
+      {"en":"Focus on progress, not perfection.","hi":"परफ़ेक्शन नहीं, प्रगति पर ध्यान दीजिए।"},
+      {"en":"The best time to begin was yesterday. The next best is now.","hi":"शुरू करने का सबसे अच्छा समय कल था। अगला सबसे अच्छा समय अभी है।"},
+      {"en":"Believe in yourself a little more than your doubts.","hi":"अपने शक से थोड़ा ज़्यादा ख़ुद पर भरोसा कीजिए।"}
+    ]},
+    {"id":"love_friendship","en":"Love & Friendship","hi":"प्यार और दोस्ती","items":[
+      {"en":"With you, even silence feels like a conversation.","hi":"तुम्हारे साथ ख़ामोशी भी बातें करती है।"},
+      {"en":"A true friend knows the song in your heart and sings it when you forget.","hi":"सच्चा दोस्त दिल का गीत जानता है और भूलने पर गा देता है।"},
+      {"en":"Home is wherever you are.","hi":"घर वहीं है जहाँ तुम हो।"},
+      {"en":"Friends make the good times better and the hard times easier.","hi":"दोस्त अच्छे पलों को और अच्छा, मुश्किल पलों को आसान बनाते हैं।"},
+      {"en":"You are my favourite notification.","hi":"तुम मेरा सबसे पसंदीदा नोटिफ़िकेशन हो।"},
+      {"en":"Some people make the world special just by being in it.","hi":"कुछ लोग सिर्फ़ होने भर से दुनिया ख़ास बना देते हैं।"},
+      {"en":"Distance means nothing when someone means everything.","hi":"जब कोई सब कुछ हो, तो दूरी कुछ नहीं होती।"},
+      {"en":"Thank you for being my safe place.","hi":"मेरा सुकून बनने के लिए शुक्रिया।"}
+    ]},
+    {"id":"life","en":"Life Quotes","hi":"ज़िंदगी","items":[
+      {"en":"Life is short. Make the moments count, not the minutes.","hi":"ज़िंदगी छोटी है। मिनट नहीं, पल गिनिए।"},
+      {"en":"Be grateful for what you have while working for what you want.","hi":"जो चाहिए उसके लिए मेहनत करें, जो है उसका शुक्र मनाएँ।"},
+      {"en":"Not every day is good, but there is good in every day.","hi":"हर दिन अच्छा नहीं होता, पर हर दिन में कुछ अच्छा होता है।"},
+      {"en":"Simple living, high thinking.","hi":"सादा जीवन, उच्च विचार।"},
+      {"en":"What you give comes back — choose kindness.","hi":"जो देते हैं, वही लौटता है — दयालुता चुनिए।"},
+      {"en":"Let go of what you cannot change.","hi":"जो बदल नहीं सकते, उसे जाने दीजिए।"},
+      {"en":"The journey matters as much as the destination.","hi":"सफ़र भी उतना ही ज़रूरी है जितनी मंज़िल।"},
+      {"en":"Happiness is homemade.","hi":"खुशी घर पर बनती है।"}
+    ]},
+    {"id":"attitude","en":"Attitude Status","hi":"एटीट्यूड स्टेटस","items":[
+      {"en":"I'm not perfect, but I'm limited edition.","hi":"मैं परफ़ेक्ट नहीं, पर लिमिटेड एडिशन हूँ।"},
+      {"en":"Silence is my answer to many questions.","hi":"कई सवालों का जवाब मेरी ख़ामोशी है।"},
+      {"en":"Work hard in silence, let success make the noise.","hi":"चुपचाप मेहनत करो, शोर कामयाबी मचाएगी।"},
+      {"en":"My vibe, my rules.","hi":"मेरा अंदाज़, मेरे नियम।"},
+      {"en":"I don't compete. I improve.","hi":"मैं मुक़ाबला नहीं करता, ख़ुद को बेहतर बनाता हूँ।"},
+      {"en":"Be a voice, not an echo.","hi":"आवाज़ बनो, गूँज नहीं।"},
+      {"en":"Class is not what you wear, it's how you behave.","hi":"क्लास कपड़ों से नहीं, बर्ताव से दिखती है।"},
+      {"en":"Stay humble. Stay hungry.","hi":"विनम्र रहो, भूखे रहो।"}
+    ]},
+    {"id":"funny","en":"Funny Status","hi":"मज़ेदार स्टेटस","items":[
+      {"en":"I'm on a seafood diet. I see food and I eat it.","hi":"मेरी डाइट सिंपल है — खाना दिखा, खा लिया।"},
+      {"en":"Monday called. I declined.","hi":"सोमवार का फ़ोन आया था। मैंने काट दिया।"},
+      {"en":"My bed and I are in a very serious relationship.","hi":"मेरा और मेरे बिस्तर का रिश्ता बहुत गहरा है।"},
+      {"en":"Battery low, chai needed.","hi":"बैटरी लो, चाय चाहिए।"},
+      {"en":"I followed my heart. It led me to the fridge.","hi":"दिल की सुनी, वो फ़्रिज तक ले गया।"},
+      {"en":"Life update: still waiting for the weekend.","hi":"लाइफ़ अपडेट: अब भी वीकेंड का इंतज़ार।"},
+      {"en":"I'm not lazy, I'm in energy-saving mode.","hi":"मैं आलसी नहीं, एनर्जी सेविंग मोड में हूँ।"},
+      {"en":"Typing… deleting… sending a sticker instead.","hi":"टाइप किया… मिटाया… स्टिकर भेज दिया।"}
+    ]},
+    {"id":"positive","en":"Positive Thoughts","hi":"सकारात्मक विचार","items":[
+      {"en":"Good things are coming. Keep going.","hi":"अच्छा वक़्त आ रहा है। चलते रहिए।"},
+      {"en":"Choose peace over worry.","hi":"चिंता की जगह शांति चुनिए।"},
+      {"en":"Your smile can change someone's whole day.","hi":"आपकी मुस्कान किसी का पूरा दिन बदल सकती है।"},
+      {"en":"There is always something to be thankful for.","hi":"शुक्रिया कहने को हमेशा कुछ न कुछ होता है।"},
+      {"en":"Bloom where you are planted.","hi":"जहाँ हैं, वहीं खिलिए।"},
+      {"en":"Every storm runs out of rain.","hi":"हर तूफ़ान की बारिश एक दिन थमती है।"},
+      {"en":"Be the energy you want to attract.","hi":"जैसी ऊर्जा चाहिए, वैसे बनिए।"},
+      {"en":"Today, I choose joy.","hi":"आज मैं खुशी चुनता हूँ।"}
+    ]},
+    {"id":"weekend","en":"Weekend Wishes","hi":"वीकेंड","items":[
+      {"en":"Weekend mode: on. Worries: off.","hi":"वीकेंड मोड: ऑन। टेंशन: ऑफ़।"},
+      {"en":"Happy weekend! Rest, recharge, repeat.","hi":"हैप्पी वीकेंड! आराम करो, रिचार्ज करो, दोहराओ।"},
+      {"en":"Weekend plans: family, food and a long nap.","hi":"वीकेंड का प्लान: परिवार, खाना और लंबी नींद।"},
+      {"en":"May your weekend be as relaxing as a slow morning chai.","hi":"आपका वीकेंड सुबह की फ़ुर्सत वाली चाय जितना सुकूनभरा हो।"},
+      {"en":"The weekend is here! Time to smile a little wider.","hi":"वीकेंड आ गया! थोड़ा और खुलकर मुस्कुराइए।"},
+      {"en":"No alarms, only good vibes.","hi":"अलार्म नहीं, सिर्फ़ अच्छे वाइब्स।"}
+    ]},
+    {"id":"special_day","en":"Special Day Wishes","hi":"ख़ास दिन","items":[
+      {"en":"Congratulations! You earned every bit of this.","hi":"बधाई हो! आप इसके पूरे हक़दार हैं।"},
+      {"en":"Best of luck! You've got this.","hi":"शुभकामनाएँ! आप ज़रूर कर लेंगे।"},
+      {"en":"Get well soon. Sending healing thoughts your way.","hi":"जल्दी ठीक हो जाइए। आपके लिए ढेर सारी दुआएँ।"},
+      {"en":"Welcome to the world, little one!","hi":"दुनिया में स्वागत है, नन्हे मेहमान!"},
+      {"en":"Happy housewarming! May your new home be full of love.","hi":"गृहप्रवेश की बधाई! नया घर प्यार से भरा रहे।"},
+      {"en":"Thank you for everything. You are truly appreciated.","hi":"हर बात के लिए शुक्रिया। आपकी बहुत क़द्र है।"},
+      {"en":"Happy new job! Here's to great beginnings.","hi":"नई नौकरी मुबारक! शानदार शुरुआत के नाम।"},
+      {"en":"Congratulations on your wedding! Wishing you a lifetime of happiness.","hi":"शादी की बधाई! उम्र भर की खुशियों की दुआ।"}
+    ]}
+  ]
+}

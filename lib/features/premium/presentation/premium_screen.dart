@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/waz_theme.dart';
 import '../../../core/widgets/waz_components.dart';
+import '../domain/premium_entitlement.dart';
 import '../domain/premium_offer.dart';
 
 class PremiumScreen extends ConsumerWidget {
@@ -20,6 +21,9 @@ class PremiumScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final offer = ref.watch(premiumOfferProvider);
+    final entitlement = ref.watch(premiumEntitlementProvider).value;
+    final active = entitlement?.adFree ?? false;
+    final canRestore = entitlement?.purchasesAvailable ?? false;
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
@@ -81,7 +85,10 @@ class PremiumScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          GradientButton(label: offer.canPurchase ? 'Upgrade Now' : 'Not available yet', onPressed: null),
+          GradientButton(
+            label: active ? 'Premium is active' : (offer.canPurchase ? 'Upgrade Now' : 'Not available yet'),
+            onPressed: null,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'Purchases are not open in this version of WazApp. When they are, the price will come from Google Play, '
@@ -91,7 +98,27 @@ class PremiumScreen extends ConsumerWidget {
             style: AppTextStyles.bodySmall.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Center(child: TextButton(onPressed: null, child: Text('Restore purchase'))),
+          Center(
+            child: TextButton(
+              onPressed: canRestore
+                  ? () async {
+                      final r = await ref.read(premiumEntitlementProvider.notifier).restore();
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(switch (r) {
+                            RestoreOutcome.restored => 'Purchase restored. Ads are removed.',
+                            RestoreOutcome.nothingToRestore => 'No purchase was found for this Google account.',
+                            RestoreOutcome.unavailable => 'Purchases are not available in this version.',
+                            RestoreOutcome.failed => 'Could not reach Google Play. Please try again.',
+                          }),
+                        ),
+                      );
+                    }
+                  : null,
+              child: const Text('Restore purchase'),
+            ),
+          ),
         ],
       ),
     );

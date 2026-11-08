@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "note": "Original WazApp copy. Each entry is an English/Hindi pair. k = greeting | blessing | quote | short.",
+  "wishes": {
+    "diwali": [
+      {"k":"greeting","en":"May the glow of a thousand diyas fill your home with joy, health and prosperity.","hi":"हज़ारों दीयों की रौशनी आपके घर को खुशियों, सेहत और समृद्धि से भर दे।"},
+      {"k":"blessing","en":"May Goddess Lakshmi bless your family with abundance this Diwali and always.","hi":"माँ लक्ष्मी की कृपा से आपका घर सदा धन-धान्य से भरा रहे।"},
+      {"k":"quote","en":"One small lamp can chase away the darkest night. Be that light.","hi":"एक छोटा सा दीया भी गहरी रात का अंधेरा मिटा देता है। वही रौशनी बनिए।"},
+      {"k":"short","en":"Light up, smile bright, celebrate together!","hi":"दीप जलाएँ, मुस्कुराएँ, साथ मिलकर मनाएँ!"},
+      {"k":"greeting","en":"Sweets, lights and the people you love — wishing you the happiest Diwali.","hi":"मिठाई, रौशनी और अपनों का साथ — आपको दीपावली की ढेरों शुभकामनाएँ।"}
+    ],
+    "dhanteras": [
+      {"k":"blessing","en":"May this Dhanteras bring good health and lasting wealth to your home.","hi":"धनतेरस आपके घर में अच्छी सेहत और स्थायी समृद्धि लाए।"},
+      {"k":"short","en":"Health is the first wealth. Happy Dhanteras!","hi":"पहला सुख निरोगी काया। शुभ धनतेरस!"},
+      {"k":"greeting","en":"Wishing you a golden start to the festival of lights.","hi":"दीपोत्सव की सुनहरी शुरुआत की शुभकामनाएँ।"}
+    ],
+    "govardhan_puja": [
+      {"k":"blessing","en":"May the blessings of Govardhan Puja keep your family safe and well-fed all year.","hi":"गोवर्धन पूजा का आशीर्वाद आपके परिवार को सदा सुरक्षित और खुशहाल रखे।"},
+      {"k":"short","en":"Gratitude for nature, joy for all. Happy Govardhan Puja!","hi":"प्रकृति का आभार, सबको प्यार। गोवर्धन पूजा की शुभकामनाएँ!"},
+      {"k":"greeting","en":"May your home overflow like the Annakut offering — with food, love and laughter.","hi":"अन्नकूट की तरह आपका घर अन्न, प्रेम और हँसी से भरा रहे।"}
+    ],
+    "bhai_dooj": [
+      {"k":"greeting","en":"To my sibling, my forever friend — Happy Bhai Dooj!","hi":"मेरे भाई/बहन, मेरे सबसे पक्के दोस्त — भाई दूज की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May the tilak of love protect you and bring you a long, happy life.","hi":"प्यार का यह तिलक आपको लंबी और खुशहाल उम्र दे।"},
+      {"k":"short","en":"Fights forgotten, love forever. Happy Bhai Dooj!","hi":"झगड़े भूलें, प्यार सदा रहे। हैप्पी भाई दूज!"}
+    ],
+    "chhath_puja": [
+      {"k":"blessing","en":"May Chhathi Maiya and the setting sun bless your family with health and happiness.","hi":"छठी मइया और सूर्य देव आपके परिवार को सुख और आरोग्य दें।"},
+      {"k":"greeting","en":"Faith at the ghat, gratitude to the sun — Happy Chhath Puja.","hi":"घाट पर आस्था, सूर्य को अर्घ्य — छठ पूजा की हार्दिक शुभकामनाएँ।"},
+      {"k":"short","en":"Jai Chhathi Maiya!","hi":"जय छठी मइया!"}
+    ],
+    "holi": [
+      {"k":"greeting","en":"May your life be as colourful as the gulal in the air today. Happy Holi!","hi":"आपकी ज़िंदगी आज के गुलाल जैसी रंग-बिरंगी हो। होली मुबारक!"},
+      {"k":"short","en":"Bura na mano, Holi hai!","hi":"बुरा न मानो, होली है!"},
+      {"k":"quote","en":"Colours fade from the face, but the memories stay in the heart.","hi":"रंग चेहरे से उतर जाते हैं, यादें दिल में रह जाती हैं।"},
+      {"k":"blessing","en":"Let old grudges melt in the colours and new friendships begin.","hi":"पुराने गिले-शिकवे रंगों में घुल जाएँ, नई दोस्तियाँ शुरू हों।"},
+      {"k":"greeting","en":"Gujiya, gulal and good friends — have a joyful Holi!","hi":"गुजिया, गुलाल और अच्छे दोस्त — होली की ढेरों शुभकामनाएँ!"}
+    ],
+    "eid_al_fitr": [
+      {"k":"greeting","en":"May this Eid bring peace to your heart and happiness to your home. Eid Mubarak!","hi":"यह ईद आपके दिल को सुकून और घर को खुशियाँ दे। ईद मुबारक!"},
+      {"k":"blessing","en":"May Allah accept your fasts and prayers and bless you with endless joy.","hi":"अल्लाह आपके रोज़े और दुआएँ क़बूल करे और ढेर सारी खुशियाँ दे।"},
+      {"k":"short","en":"Sheer khurma, hugs and smiles — Eid Mubarak!","hi":"शीर खुरमा, गले मिलना और मुस्कान — ईद मुबारक!"},
+      {"k":"quote","en":"Eid is the joy of sharing — a meal, a smile, a moment.","hi":"ईद बाँटने की खुशी है — खाना, मुस्कान और साथ।"}
+    ],
+    "eid_al_adha": [
+      {"k":"greeting","en":"Wishing you and your family a blessed Eid al-Adha full of faith and togetherness.","hi":"आपको और आपके परिवार को ईद-उल-अज़हा की मुबारकबाद — ईमान और साथ से भरी।"},
+      {"k":"blessing","en":"May your sacrifices be accepted and your home be filled with barakah.","hi":"आपकी क़ुर्बानी क़बूल हो और घर में बरकत बनी रहे।"},
+      {"k":"short","en":"Bakrid Mubarak to you and yours!","hi":"आपको और आपके अपनों को बकरीद मुबारक!"}
+    ],
+    "ramadan": [
+      {"k":"greeting","en":"May this holy month bring you peace, patience and countless blessings. Ramadan Mubarak!","hi":"यह पाक महीना आपको सुकून, सब्र और बेशुमार बरकतें दे। रमज़ान मुबारक!"},
+      {"k":"blessing","en":"May every roza bring you closer to light and every prayer be answered.","hi":"हर रोज़ा आपको रौशनी के क़रीब ले जाए और हर दुआ क़बूल हो।"},
+      {"k":"short","en":"Ramadan Kareem!","hi":"रमज़ान करीम!"}
+    ],
+    "milad_un_nabi": [
+      {"k":"greeting","en":"Wishing you peace, mercy and kindness on Milad-un-Nabi.","hi":"मिलाद-उन-नबी पर आपको अमन, रहमत और नेकी की शुभकामनाएँ।"},
+      {"k":"short","en":"Eid Milad-un-Nabi Mubarak!","hi":"ईद मिलाद-उन-नबी मुबारक!"}
+    ],
+    "christmas": [
+      {"k":"greeting","en":"Wishing you warm hugs, twinkling lights and a very Merry Christmas.","hi":"गर्मजोशी भरे गले, टिमटिमाती रौशनी और मेरी क्रिसमस की शुभकामनाएँ।"},
+      {"k":"blessing","en":"May the joy of Christmas fill your heart with hope and your home with peace.","hi":"क्रिसमस की खुशी आपके दिल में उम्मीद और घर में शांति भर दे।"},
+      {"k":"short","en":"Jingle all the way — Merry Christmas!","hi":"खुशियों की घंटियाँ बजें — मेरी क्रिसमस!"},
+      {"k":"quote","en":"The best gifts are not under the tree but around it.","hi":"सबसे अच्छे तोहफ़े पेड़ के नीचे नहीं, उसके चारों ओर बैठे अपने हैं।"}
+    ],
+    "new_year": [
+      {"k":"greeting","en":"New year, new dreams, same lovely you. Happy New Year!","hi":"नया साल, नए सपने, वही प्यारे आप। नववर्ष की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May the coming year bring you health, success and moments worth remembering.","hi":"आने वाला साल आपको सेहत, सफलता और यादगार पल दे।"},
+      {"k":"quote","en":"365 blank pages. Write a beautiful story.","hi":"365 कोरे पन्ने। एक खूबसूरत कहानी लिखिए।"},
+      {"k":"short","en":"Cheers to a fresh start!","hi":"नई शुरुआत के नाम!"}
+    ],
+    "independence_day": [
+      {"k":"greeting","en":"Proud to be Indian. Happy Independence Day!","hi":"गर्व है कि हम भारतीय हैं। स्वतंत्रता दिवस की शुभकामनाएँ!"},
+      {"k":"quote","en":"Freedom was earned with courage. Let us honour it with responsibility.","hi":"आज़ादी साहस से मिली है, इसे ज़िम्मेदारी से सँभालें।"},
+      {"k":"short","en":"Jai Hind!","hi":"जय हिंद!"},
+      {"k":"blessing","en":"May the tricolour always fly high and our nation keep growing stronger.","hi":"तिरंगा सदा ऊँचा लहराए और देश हमेशा आगे बढ़े।"}
+    ],
+    "republic_day": [
+      {"k":"greeting","en":"Celebrating the spirit of our Constitution. Happy Republic Day!","hi":"हमारे संविधान की भावना को सलाम। गणतंत्र दिवस की शुभकामनाएँ!"},
+      {"k":"quote","en":"Unity in diversity is not a slogan — it is who we are.","hi":"अनेकता में एकता नारा नहीं, हमारी पहचान है।"},
+      {"k":"short","en":"Vande Mataram!","hi":"वंदे मातरम्!"}
+    ],
+    "raksha_bandhan": [
+      {"k":"greeting","en":"A thread of love, a promise for life. Happy Raksha Bandhan!","hi":"प्यार का धागा, उम्र भर का वादा। रक्षाबंधन की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May the bond between us grow stronger with every Rakhi.","hi":"हर राखी के साथ हमारा रिश्ता और मज़बूत हो।"},
+      {"k":"short","en":"Best sibling ever — Happy Rakhi!","hi":"सबसे प्यारे भाई/बहन को हैप्पी राखी!"},
+      {"k":"quote","en":"Siblings: your first friends and forever partners in mischief.","hi":"भाई-बहन: पहले दोस्त और हमेशा के शरारती साथी।"}
+    ],
+    "janmashtami": [
+      {"k":"greeting","en":"May the flute of Krishna bring melody and joy to your life. Happy Janmashtami!","hi":"कान्हा की बाँसुरी आपके जीवन में मधुरता और आनंद भर दे। जन्माष्टमी की शुभकामनाएँ!"},
+      {"k":"short","en":"Nand ke anand bhayo, jai Kanhaiya lal ki!","hi":"नंद के आनंद भयो, जय कन्हैया लाल की!"},
+      {"k":"blessing","en":"May Lord Krishna guide you with wisdom and fill your home with love.","hi":"श्रीकृष्ण आपको ज्ञान दें और आपके घर को प्रेम से भर दें।"}
+    ],
+    "navratri": [
+      {"k":"greeting","en":"Nine nights of devotion, dance and joy. Happy Navratri!","hi":"भक्ति, गरबा और उल्लास की नौ रातें। शुभ नवरात्रि!"},
+      {"k":"blessing","en":"May Maa Durga bless you with strength, wisdom and happiness.","hi":"माँ दुर्गा आपको शक्ति, बुद्धि और सुख प्रदान करें।"},
+      {"k":"short","en":"Garba ready? Happy Navratri!","hi":"गरबे के लिए तैयार? शुभ नवरात्रि!"}
+    ],
+    "durga_puja": [
+      {"k":"greeting","en":"Shubho Durga Pujo! May the Goddess fill your days with courage and joy.","hi":"शुभो दुर्गा पूजो! माँ आपके दिनों को साहस और आनंद से भर दें।"},
+      {"k":"blessing","en":"May Maa Durga remove every obstacle from your path.","hi":"माँ दुर्गा आपके रास्ते की हर बाधा दूर करें।"},
+      {"k":"short","en":"Dhak, dhunuchi and pandal hopping — Happy Pujo!","hi":"ढाक, धुनुची और पंडाल — शुभो पूजो!"}
+    ],
+    "dussehra": [
+      {"k":"greeting","en":"May good always win over evil in your life. Happy Dussehra!","hi":"आपके जीवन में सदा अच्छाई की जीत हो। विजयादशमी की शुभकामनाएँ!"},
+      {"k":"quote","en":"Burn the Ravan within — anger, ego and fear.","hi":"अपने भीतर का रावण जलाइए — क्रोध, अहंकार और डर।"},
+      {"k":"short","en":"Victory of truth. Happy Vijayadashami!","hi":"सत्य की विजय। शुभ विजयादशमी!"}
+    ],
+    "ganesh_chaturthi": [
+      {"k":"greeting","en":"May Bappa remove every obstacle and bring you success. Happy Ganesh Chaturthi!","hi":"बप्पा आपके सारे विघ्न दूर करें और सफलता दें। गणेश चतुर्थी की शुभकामनाएँ!"},
+      {"k":"short","en":"Ganpati Bappa Morya!","hi":"गणपति बप्पा मोरया!"},
+      {"k":"blessing","en":"May your life be as sweet as modak and as joyful as the aarti.","hi":"आपका जीवन मोदक जैसा मीठा और आरती जैसा आनंदमय हो।"}
+    ],
+    "onam": [
+      {"k":"greeting","en":"Wishing you a feast of joy, a pookalam of colours and a Happy Onam!","hi":"खुशियों की दावत, पूकलम के रंग — ओणम की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May the spirit of Onam bring prosperity and togetherness to your home.","hi":"ओणम की भावना आपके घर में समृद्धि और एकता लाए।"},
+      {"k":"short","en":"Onashamsakal!","hi":"ओणाशंसकल!"}
+    ],
+    "pongal": [
+      {"k":"greeting","en":"May your home overflow with joy like the Pongal pot. Happy Pongal!","hi":"पोंगल के बर्तन की तरह आपका घर खुशियों से छलक उठे। पोंगल की शुभकामनाएँ!"},
+      {"k":"blessing","en":"Thankful for the harvest, hopeful for the year ahead.","hi":"फ़सल के लिए आभार, आने वाले साल के लिए उम्मीद।"},
+      {"k":"short","en":"Pongalo Pongal!","hi":"पोंगलो पोंगल!"}
+    ],
+    "makar_sankranti": [
+      {"k":"greeting","en":"Fly high like a kite and shine bright like the sun. Happy Makar Sankranti!","hi":"पतंग की तरह ऊँचा उड़ें, सूरज की तरह चमकें। मकर संक्रांति की शुभकामनाएँ!"},
+      {"k":"short","en":"Til-gud ghya, god god bola!","hi":"तिल-गुड़ घ्या, गोड गोड बोला!"},
+      {"k":"blessing","en":"May the sun's new journey bring warmth and new beginnings to your life.","hi":"सूर्य की नई यात्रा आपके जीवन में गर्माहट और नई शुरुआत लाए।"}
+    ],
+    "lohri": [
+      {"k":"greeting","en":"May the Lohri bonfire burn away sorrow and bring warmth to your home.","hi":"लोहड़ी की आग दुख जला दे और घर में गर्माहट भर दे।"},
+      {"k":"short","en":"Rewri, peanuts and bhangra — Happy Lohri!","hi":"रेवड़ी, मूँगफली और भंगड़ा — लोहड़ी दी लख-लख वधाइयाँ!"}
+    ],
+    "baisakhi": [
+      {"k":"greeting","en":"Golden fields, full hearts. Happy Baisakhi!","hi":"सुनहरे खेत, भरे दिल। बैसाखी की लख-लख बधाइयाँ!"},
+      {"k":"blessing","en":"May the new harvest bring prosperity and joy to every home.","hi":"नई फ़सल हर घर में समृद्धि और खुशी लाए।"},
+      {"k":"short","en":"Balle balle, it's Baisakhi!","hi":"बल्ले बल्ले, बैसाखी आई!"}
+    ],
+    "guru_nanak_jayanti": [
+      {"k":"greeting","en":"May the teachings of Guru Nanak Dev Ji light your path. Happy Gurpurab!","hi":"गुरु नानक देव जी की सीख आपकी राह रौशन करे। गुरपुरब की शुभकामनाएँ!"},
+      {"k":"quote","en":"Honest work, sharing with others and remembering the Divine — a simple path to peace.","hi":"किरत करो, वंड छको, नाम जपो — शांति का सरल मार्ग।"},
+      {"k":"short","en":"Waheguru ji ka Khalsa, Waheguru ji ki Fateh!","hi":"वाहेगुरु जी का खालसा, वाहेगुरु जी की फ़तह!"}
+    ],
+    "buddha_purnima": [
+      {"k":"greeting","en":"May peace, compassion and wisdom guide you. Happy Buddha Purnima.","hi":"शांति, करुणा और प्रज्ञा आपका मार्ग दिखाएँ। बुद्ध पूर्णिमा की शुभकामनाएँ।"},
+      {"k":"quote","en":"A calm mind sees clearly. Breathe, and begin again.","hi":"शांत मन सब साफ़ देखता है। साँस लीजिए और फिर से शुरू कीजिए।"},
+      {"k":"short","en":"Be kind. Be still. Be light.","hi":"दयालु बनें, स्थिर बनें, प्रकाश बनें।"}
+    ],
+    "maha_shivaratri": [
+      {"k":"greeting","en":"May Lord Shiva bless you with strength and peace. Happy Maha Shivaratri!","hi":"भोलेनाथ आपको शक्ति और शांति दें। महाशिवरात्रि की शुभकामनाएँ!"},
+      {"k":"short","en":"Har Har Mahadev!","hi":"हर हर महादेव!"},
+      {"k":"blessing","en":"May this sacred night bring calm to your mind and joy to your life.","hi":"यह पावन रात आपके मन को शांति और जीवन को आनंद दे।"}
+    ],
+    "ram_navami": [
+      {"k":"greeting","en":"May the ideals of Shri Ram inspire truth and kindness in all we do.","hi":"श्रीराम के आदर्श हमें सत्य और करुणा की राह दिखाएँ।"},
+      {"k":"short","en":"Jai Shri Ram! Happy Ram Navami.","hi":"जय श्रीराम! राम नवमी की शुभकामनाएँ।"}
+    ],
+    "hanuman_jayanti": [
+      {"k":"blessing","en":"May Bajrangbali give you strength, courage and devotion.","hi":"बजरंगबली आपको बल, साहस और भक्ति दें।"},
+      {"k":"short","en":"Jai Hanuman! Happy Hanuman Jayanti.","hi":"जय हनुमान! हनुमान जयंती की शुभकामनाएँ।"}
+    ],
+    "mahavir_jayanti": [
+      {"k":"quote","en":"Live and let live — the gentlest strength of all.","hi":"जियो और जीने दो — सबसे कोमल शक्ति।"},
+      {"k":"greeting","en":"Wishing you peace, non-violence and truth this Mahavir Jayanti.","hi":"महावीर जयंती पर आपको शांति, अहिंसा और सत्य की शुभकामनाएँ।"}
+    ],
+    "easter": [
+      {"k":"greeting","en":"Wishing you hope, renewal and joy this Easter.","hi":"इस ईस्टर पर आपको आशा, नवजीवन और आनंद की शुभकामनाएँ।"},
+      {"k":"short","en":"He is risen! Happy Easter.","hi":"हैप्पी ईस्टर!"}
+    ],
+    "gudi_padwa": [
+      {"k":"greeting","en":"A new year, a new hope. Happy Gudi Padwa and Ugadi!","hi":"नया साल, नई आशा। गुड़ी पड़वा और उगादी की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May the gudi of success rise high in your life this year.","hi":"इस साल आपके जीवन में सफलता की गुड़ी ऊँची लहराए।"}
+    ],
+    "vasant_panchami": [
+      {"k":"blessing","en":"May Maa Saraswati bless you with knowledge, music and creativity.","hi":"माँ सरस्वती आपको ज्ञान, संगीत और सृजनशीलता का वरदान दें।"},
+      {"k":"short","en":"Yellow skies, fresh spring. Happy Vasant Panchami!","hi":"पीली सरसों, नया वसंत। वसंत पंचमी की शुभकामनाएँ!"}
+    ],
+    "rath_yatra": [
+      {"k":"greeting","en":"May Lord Jagannath's chariot roll joy into your life. Happy Rath Yatra!","hi":"जगन्नाथ जी का रथ आपके जीवन में खुशियाँ लाए। रथ यात्रा की शुभकामनाएँ!"},
+      {"k":"short","en":"Jai Jagannath!","hi":"जय जगन्नाथ!"}
+    ],
+    "guru_purnima": [
+      {"k":"greeting","en":"To every teacher who lit a lamp in my mind — thank you. Happy Guru Purnima.","hi":"हर उस गुरु को नमन, जिसने मन में ज्ञान का दीप जलाया। गुरु पूर्णिमा की शुभकामनाएँ।"},
+      {"k":"quote","en":"A guru shows the door; we must walk through it.","hi":"गुरु राह दिखाते हैं, चलना हमें होता है।"}
+    ],
+    "karva_chauth": [
+      {"k":"greeting","en":"Under the same moon, a promise of forever. Happy Karva Chauth!","hi":"एक ही चाँद के नीचे, साथ उम्र भर का वादा। करवा चौथ की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May your bond grow stronger with every moonrise.","hi":"हर चाँद के साथ आपका रिश्ता और गहरा हो।"}
+    ],
+    "teachers_day": [
+      {"k":"greeting","en":"Thank you for teaching us more than lessons. Happy Teachers' Day!","hi":"किताबों से बढ़कर सिखाने के लिए धन्यवाद। शिक्षक दिवस की शुभकामनाएँ!"},
+      {"k":"quote","en":"Good teachers plant seeds that grow for a lifetime.","hi":"अच्छे शिक्षक ऐसे बीज बोते हैं जो उम्र भर फलते हैं।"}
+    ],
+    "childrens_day": [
+      {"k":"greeting","en":"Stay curious, stay playful. Happy Children's Day!","hi":"जिज्ञासु रहो, खिलखिलाते रहो। बाल दिवस की शुभकामनाएँ!"},
+      {"k":"quote","en":"Every adult was once a child. Some of us still are — and that's wonderful.","hi":"हर बड़ा कभी बच्चा था। कुछ आज भी हैं — और यही सबसे अच्छा है।"}
+    ],
+    "gandhi_jayanti": [
+      {"k":"quote","en":"Be the change you want to see — one small act at a time.","hi":"जो बदलाव चाहते हैं, वह खुद बनिए — एक छोटे कदम से।"},
+      {"k":"greeting","en":"Remembering Bapu's message of truth and non-violence.","hi":"बापू के सत्य और अहिंसा के संदेश को नमन।"}
+    ],
+    "ambedkar_jayanti": [
+      {"k":"quote","en":"Educate, agitate, organise — a call that still inspires.","hi":"शिक्षित बनो, संघर्ष करो, संगठित रहो — आज भी प्रेरणा देता संदेश।"},
+      {"k":"greeting","en":"Remembering Babasaheb Ambedkar, architect of our Constitution.","hi":"संविधान निर्माता बाबासाहेब आंबेडकर को नमन।"}
+    ],
+    "valentines_day": [
+      {"k":"greeting","en":"You make ordinary days feel special. Happy Valentine's Day!","hi":"तुम्हारे साथ हर आम दिन ख़ास लगता है। हैप्पी वैलेंटाइन डे!"},
+      {"k":"quote","en":"Love is in the little things — the chai, the call, the care.","hi":"प्यार छोटी बातों में है — चाय, फ़ोन और परवाह में।"},
+      {"k":"short","en":"Forever yours.","hi":"हमेशा तुम्हारा/तुम्हारी।"}
+    ],
+    "mothers_day": [
+      {"k":"greeting","en":"For every sacrifice and every smile — thank you, Maa. Happy Mother's Day!","hi":"हर त्याग और हर मुस्कान के लिए शुक्रिया माँ। मातृ दिवस की शुभकामनाएँ!"},
+      {"k":"quote","en":"A mother's love is the first home we ever know.","hi":"माँ का प्यार हमारा पहला घर होता है।"},
+      {"k":"short","en":"Maa, you are my world.","hi":"माँ, तुम ही मेरी दुनिया हो।"}
+    ],
+    "fathers_day": [
+      {"k":"greeting","en":"My first hero, my forever guide. Happy Father's Day, Papa!","hi":"मेरे पहले हीरो, हमेशा के मार्गदर्शक। हैप्पी फ़ादर्स डे पापा!"},
+      {"k":"quote","en":"Fathers speak less, but carry the most.","hi":"पापा कम बोलते हैं, पर सबसे ज़्यादा बोझ उठाते हैं।"},
+      {"k":"short","en":"Love you, Papa.","hi":"लव यू पापा।"}
+    ],
+    "friendship_day": [
+      {"k":"greeting","en":"Thanks for being my 3 a.m. call and my best laugh. Happy Friendship Day!","hi":"रात 3 बजे के फ़ोन और सबसे ज़ोरदार हँसी के लिए शुक्रिया। हैप्पी फ़्रेंडशिप डे!"},
+      {"k":"quote","en":"Good friends are the family we choose.","hi":"अच्छे दोस्त वो परिवार हैं जिसे हम खुद चुनते हैं।"},
+      {"k":"short","en":"Friends forever!","hi":"दोस्ती ज़िंदाबाद!"}
+    ],
+    "birthday": [
+      {"k":"greeting","en":"Wishing you a year full of laughter, love and big wins. Happy Birthday!","hi":"हँसी, प्यार और बड़ी जीतों से भरा साल मुबारक हो। जन्मदिन की शुभकामनाएँ!"},
+      {"k":"blessing","en":"May all your wishes come true, today and every day.","hi":"आपकी हर ख़्वाहिश पूरी हो, आज और हर दिन।"},
+      {"k":"short","en":"Cake, candles and you — Happy Birthday!","hi":"केक, मोमबत्तियाँ और आप — हैप्पी बर्थडे!"},
+      {"k":"quote","en":"Another year wiser, another year brighter.","hi":"एक साल और समझदार, एक साल और चमकदार।"}
+    ],
+    "anniversary": [
+      {"k":"greeting","en":"Here's to love that grows stronger every year. Happy Anniversary!","hi":"हर साल और गहरे होते प्यार के नाम। सालगिरह मुबारक!"},
+      {"k":"blessing","en":"May your journey together always be full of trust, laughter and care.","hi":"आपका साथ सदा भरोसे, हँसी और परवाह से भरा रहे।"},
+      {"k":"short","en":"Made for each other.","hi":"एक-दूजे के लिए।"}
+    ]
+  }
+}

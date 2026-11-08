@@ -81,18 +81,22 @@ final Map<String, Future<void> Function(Scenario)> screens = {
   'Saved': (s) => s.tab('Saved'),
   'Tools': (s) => s.tab('Tools'),
   'Private': (s) async {
+    // The tool grid sits below the Daily Discover feed: scroll to it first.
+    await s.tester.scrollUntilVisible(find.bySemanticsLabel(RegExp('^Private Folder')), 200,
+        scrollable: find.byType(Scrollable).first);
     await s.tester.tap(find.bySemanticsLabel(RegExp('^Private Folder')).first);
     await s.h.settle(s.tester, 8);
   },
-  'Settings': (s) => s.tab('Settings'),
+  'Settings': (s) => _openSettings(s),
   'Premium': (s) async {
-    await s.tester.tap(find.byTooltip('Premium'));
+    await s.tester.scrollUntilVisible(find.text('Go Premium'), 200, scrollable: find.byType(Scrollable).first);
+    await s.tester.tap(find.text('Go Premium'));
     await s.h.settle(s.tester, 8);
   },
   'Permissions & Access': (s) => _settingsRow(s, 'Permissions & Access'),
   'App Lock': (s) => _settingsRow(s, 'App Lock'),
-  'About & Privacy': (s) => _settingsRow(s, 'About & Privacy'),
-  'Storage Manager': (s) => _settingsRow(s, 'Storage'),
+  'About & Privacy': (s) => _settingsRow(s, 'About WazApp'),
+  'Storage Manager': (s) => _settingsRow(s, 'Storage Manager'),
   'Templates': (s) async {
     await s.tab('Tools');
     await s.tester.tap(find.bySemanticsLabel(RegExp('^Templates')).first);
@@ -122,8 +126,13 @@ final Map<String, Future<void> Function(Scenario)> screens = {
   },
 };
 
+Future<void> _openSettings(Scenario s) async {
+  await s.tester.tap(find.byTooltip('Settings'));
+  await s.h.settle(s.tester, 8);
+}
+
 Future<void> _settingsRow(Scenario s, String title) async {
-  await s.tab('Settings');
+  await _openSettings(s);
   await s.tester.scrollUntilVisible(find.text(title), 200,
       scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first);
   await s.tester.ensureVisible(find.text(title));

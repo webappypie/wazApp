@@ -1,7 +1,7 @@
 // lib/features/status/presentation/home_screen.dart
 //
 // Home (design reference: "Home - Both WhatsApp" / "Home - Single WhatsApp"): a green brand header,
-// one source card per INSTALLED WhatsApp app, the tool grid and the Premium banner.
+// one source card per INSTALLED WhatsApp app, the Daily Discover feed, the tool grid and the Premium banner.
 // Detection (is the app installed?) and access (may WazApp read its status folder?) are separate
 // states, each shown honestly:
 //   only WhatsApp installed          -> one full-width card
@@ -15,6 +15,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../ads/application/ad_placement_manager.dart';
+import '../../ads/presentation/ad_placements.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/waz_theme.dart';
 import '../../../core/di/providers.dart';
@@ -22,10 +24,10 @@ import '../../../core/router/app_router.dart';
 import '../../../core/widgets/design_components.dart';
 import '../../../core/widgets/state_widgets.dart';
 import '../../../core/widgets/waz_components.dart';
-import '../../../integrations/wapcentral/ads/ad_slot.dart';
 import '../../../integrations/wapcentral/notifications/notifications_ui.dart';
 import '../../../integrations/wapcentral/promo/promo_card.dart';
 import '../../create/presentation/create_screen.dart' show pickMediaToEdit;
+import '../../daily_discover/daily_discover/discover_home.dart';
 import '../../library/domain/library_models.dart';
 import '../../library/presentation/library_actions.dart';
 import '../../permissions/domain/access_models.dart';
@@ -95,27 +97,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with WidgetsBindingObse
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.md),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                child: Entrance(index: 2, child: _ToolGrid()),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                child: Entrance(
-                  index: 3,
-                  child: PremiumBanner(
-                    title: 'Go Premium',
-                    subtitle: 'Remove ads · coming soon',
-                    onTap: () => context.push(AppRoutes.premium),
+              const SizedBox(height: AppSpacing.lg),
+              // Daily Discover: festival wishes, daily quotes, weather and events (lib/features/daily_discover).
+              // "Create Something Today" sits right below today's festival card, above Festival Wishes.
+              // The WAPCentral-managed promotion sits just above it; it takes no space unless WAPCentral returns a
+              // live, signed campaign (enabled in the WAPCentral dashboard).
+              const DailyDiscoverFeed(
+                afterHero: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      PromoCard(padding: EdgeInsets.only(bottom: AppSpacing.lg)),
+                      SectionTitle('Create Something Today'),
+                      SizedBox(height: AppSpacing.sm),
+                      _ToolGrid(),
+                    ],
                   ),
                 ),
               ),
-              const PromoCard(padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0)),
-              const AdSlot(
-                placementKey: AdPlacements.homeNative,
-                padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0),
+              const SizedBox(height: AppSpacing.lg),
+              // Premium users (store-verified) are not invited to buy what they already have.
+              if (!ref.watch(isPremiumAdFreeProvider))
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  child: Entrance(
+                    index: 3,
+                    child: PremiumBanner(
+                      title: 'Go Premium',
+                      subtitle: 'Remove ads · coming soon',
+                      onTap: () => context.push(AppRoutes.premium),
+                    ),
+                  ),
+                ),
+              // The home_native ad sits inside the Daily Discover feed (see DailyDiscoverFeed). The banner is the last
+              // thing in the scroll, below all content: it never covers the tab bar and nothing jumps when it loads.
+              const BannerAdPlacement(
+                placement: WazAdPlacements.homeBanner,
+                padding: EdgeInsets.only(top: AppSpacing.lg),
               ),
             ],
           ),
@@ -170,12 +189,12 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: 'Premium',
-            onPressed: () => context.push(AppRoutes.premium),
-            icon: const Icon(Icons.workspace_premium_rounded, color: kPremiumGold, size: 28),
-          ),
           NotificationBellButton(color: Colors.white, onPressed: () => context.push(AppRoutes.notifications)),
+          IconButton(
+            tooltip: 'Settings',
+            onPressed: () => context.push(AppRoutes.settings),
+            icon: const Icon(Icons.settings_outlined, color: Colors.white),
+          ),
         ],
       ),
     );
