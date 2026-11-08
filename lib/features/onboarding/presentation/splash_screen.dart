@@ -17,7 +17,6 @@ import '../../../core/design/tokens.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/design/waz_theme.dart';
-import '../../../core/widgets/status_ring.dart';
 import '../../../core/widgets/waz_components.dart';
 
 /// How long the splash is shown at least (tests shorten it).
@@ -123,31 +122,25 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                 child: AnimatedBuilder(
                   animation: _c,
                   builder: (context, _) {
-                    final ring = Curves.easeOutCubic.transform(Interval(0.0, 0.62).transform(_c.value));
-                    final mark = Curves.easeOutBack.transform(Interval(0.10, 0.50).transform(_c.value));
+                    // The brand mark builds itself: ring segments draw, the arrow drops in, the sparkle pops.
+                    final ring = Curves.easeInOutCubic.transform(Interval(0.0, 0.45).transform(_c.value));
+                    final arrow = Curves.easeOutCubic.transform(Interval(0.32, 0.52).transform(_c.value));
+                    final sparkle = Curves.easeOutBack.transform(Interval(0.45, 0.62).transform(_c.value));
                     final title = Curves.easeOut.transform(Interval(0.45, 0.72).transform(_c.value));
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(
-                          width: 152,
-                          height: 152,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              CustomPaint(
-                                size: const Size(152, 152),
-                                painter: StatusRingPainter(
-                                  segments: 3,
-                                  color: Colors.white.withValues(alpha: 0.9),
-                                  trackColor: Colors.white.withValues(alpha: 0.12),
-                                  progress: ring,
-                                  strokeWidth: 7,
-                                  gapRadians: 0.34,
-                                ),
-                              ),
-                              Transform.scale(scale: mark.clamp(0.0, 1.2), child: const AppMark(size: 96)),
-                            ],
+                        Semantics(
+                          label: 'WazApp logo',
+                          image: true,
+                          child: CustomPaint(
+                            size: const Size(152, 152),
+                            painter: WazMarkPainter(
+                              sparkColor: const Color(0xFF7CF0A6),
+                              ring: ring,
+                              arrow: arrow,
+                              sparkle: sparkle.clamp(0.0, 1.3),
+                            ),
                           ),
                         ),
                         const SizedBox(height: AppSpacing.lg),
@@ -211,19 +204,4 @@ class _Word extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The WazApp mark (see [WazLogo]); kept as a named widget for the splash and older call sites.
-class AppMark extends StatelessWidget {
-  const AppMark({super.key, this.size = 64});
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(size * 0.26),
-      boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 24, offset: Offset(0, 10))],
-    ),
-    child: WazLogo(size: size),
-  );
 }
