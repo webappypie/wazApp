@@ -8,6 +8,8 @@ Single source for every ad WazApp can show, when, and how often. Code of record:
 Ad source: Google AdMob through `wap_ads_sdk` (unchanged; no WAPCentral work in this change). WAPCentral can switch
 any format or placement key off; WazApp's local policy only ever narrows what it allows. Debug/profile builds request
 **Google test units only** (`AdMobWapProvider.testUnits`); production units are used only in release builds.
+Unit source per format: WAPCentral -> cached WAPCentral config -> local fallback units
+(`docs/ads/ADMOB_CONFIG_AUDIT.md`).
 
 ## Eligibility (applies to every placement)
 

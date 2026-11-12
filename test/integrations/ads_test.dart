@@ -36,6 +36,9 @@ class _FakeAdsBackend implements AdsBackend {
   Future<void> refresh() async => refreshes++;
 }
 
+const _b = 'ca-app-pub-4918750794442822/1111111111';
+const _n = 'ca-app-pub-4918750794442822/2222222222';
+
 /// Shaped like WAPCentral GET /ads/config.
 EffectiveAdConfig _config({bool enabled = true, Map<String, String> admob = const {}, Set<String> off = const {}}) {
   Map<String, dynamic> format(String name) => {
@@ -81,22 +84,22 @@ void main() {
     test('units come from WAPCentral and the SDK starts once', () async {
       final api = _FakeGoogle();
       final p = AdMobWapProvider(api: api, useTestAds: false);
-      final cfg = _config(admob: {'banner': 'ca-app-pub-1/2', 'native': 'ca-app-pub-1/3'});
+      final cfg = _config(admob: {'banner': 'ca-app-pub-4918750794442822/1111111111', 'native': 'ca-app-pub-4918750794442822/2222222222'});
       await p.initialize(cfg);
       await p.initialize(cfg);
       expect(p.isReady, isTrue);
-      expect(p.units, {AdFormat.banner: 'ca-app-pub-1/2', AdFormat.native: 'ca-app-pub-1/3'});
+      expect(p.units, {AdFormat.banner: 'ca-app-pub-4918750794442822/1111111111', AdFormat.native: 'ca-app-pub-4918750794442822/2222222222'});
       expect(api.starts, 1);
     });
 
     test('disabled formats are not used; consent can keep AdMob off', () async {
       final p = AdMobWapProvider(api: _FakeGoogle());
-      await p.initialize(_config(admob: {'banner': 'b', 'native': 'n'}, off: {'native'}));
-      expect(p.units, {AdFormat.banner: 'b'});
+      await p.initialize(_config(admob: {'banner': _b, 'native': _n}, off: {'native'}));
+      expect(p.units, {AdFormat.banner: _b});
 
       final noConsent = _FakeGoogle(consent: false);
       final q = AdMobWapProvider(api: noConsent);
-      await q.initialize(_config(admob: {'banner': 'b'}));
+      await q.initialize(_config(admob: {'banner': _b}));
       expect(q.isReady, isFalse);
       expect(q.notReadyReason, contains('consent'));
       expect(noConsent.starts, 0);
@@ -111,6 +114,13 @@ void main() {
       ));
       await tester.pump();
       expect(failure, contains('admob'));
+    });
+
+    test('malformed units, empty units and App IDs are never requested', () async {
+      final p = AdMobWapProvider(api: _FakeGoogle(), useTestAds: false);
+      await p.initialize(_config(admob: {'banner': ' $_b', 'native': 'ca-app-pub-4918750794442822~8675091503'}));
+      expect(p.units, isEmpty);
+      expect(p.isReady, isFalse);
     });
 
     test('non-release builds request only Google test units', () {

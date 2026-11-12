@@ -55,8 +55,9 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
-        <!-- Google Mobile Ads App ID (guide section 8): value comes from build.gradle.kts (test ID in debug/profile).
-             Ad unit IDs are never here; they come from GET /ads/config. -->
+        <!-- Google Mobile Ads App ID (guide section 8): value comes from build.gradle.kts (WazApp's own App ID in every
+             build type). Ad unit IDs are never here: they come from GET /ads/config, with local fallbacks in
+             lib/integrations/wapcentral/ads/admob_ad_units.dart. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />

@@ -10,7 +10,8 @@ Rule: implement only what the guide and the SDK sources document; no invented en
 | Input | How | Without it |
 |---|---|---|
 | `WAP_APP_KEY` | `flutter run --dart-define-from-file=dart_defines.json` (git-ignored; copy `dart_defines.example.json`) or `--dart-define=WAP_APP_KEY=<key>`. Never in source. | Ads, notification feed/registration and promotions are **off** (zero-size slots, "not available" screens). Service-status check, and every media feature, still work. |
-| AdMob App ID | `android/app/build.gradle.kts` `manifestPlaceholders["admobAppId"]`: Google **test** App ID for debug/profile, WazApp production App ID for `release` (the App ID cannot be fetched at runtime). | - |
+| AdMob App ID | `android/app/build.gradle.kts` `manifestPlaceholders["admobAppId"]`: WazApp's own App ID `ca-app-pub-4918750794442822~8675091503` for **every** build type (debug/profile stay safe by requesting only Google test units). Cannot be fetched at runtime. | - |
+| Ad unit fallback | `lib/integrations/wapcentral/ads/admob_ad_units.dart` + `ads_config_service.dart`: WAPCentral -> on-device cache of the last valid WAPCentral config -> local production units. See `docs/ads/ADMOB_CONFIG_AUDIT.md`. | - |
 | Firebase | `android/app/google-services.json` (project `wazapp-512609`, package `com.webappypie.wazapp`) + `com.google.gms.google-services` plugin 4.4.4 | FCM unavailable; app unaffected |
 
 ## 2. Implemented (code in `lib/integrations/wapcentral/`)

@@ -25,6 +25,13 @@ class WapPlatform {
 
   static bool get isConfigured => appKey.isNotEmpty;
 
+  /// Host the ads SDK fetches `/ads/config` from. Debug/profile builds may point it at an unreachable address with
+  /// `--dart-define=WAP_ADS_HOST_OVERRIDE=https://10.255.255.1` to test the WAPCentral-outage fallback while the
+  /// device itself stays online. Release builds always use [hostUrl].
+  static const String adsHostUrl = kReleaseMode
+      ? hostUrl
+      : String.fromEnvironment('WAP_ADS_HOST_OVERRIDE', defaultValue: hostUrl);
+
   // Promotions are signed by WAPCentral with the Cloud KMS key `promo-signing` (RS256). The app holds only the
   // PUBLIC half, which is not a secret; anything unsigned or tampered with is dropped by wap_promo_sdk.
   // Value taken from the sibling ShotNest integration of the same platform; override after a key rotation with

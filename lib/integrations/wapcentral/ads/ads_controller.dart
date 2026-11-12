@@ -6,13 +6,19 @@
 // Without a platform key, or when WAPCentral says "disabled", the answer is false and no ad is requested.
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+// WapAds.initialize cannot take a config service; WapAdsCore.initialize can (see ads_config_service.dart).
+// ignore: implementation_imports
+import 'package:wap_ads_sdk/src/core/wap_ads_core.dart';
 import 'package:wap_ads_sdk/wap_ads.dart';
 
 import '../wap_platform.dart';
 import 'ad_providers.dart';
+import 'ads_config_service.dart';
 
 /// Ad source. [WapAdsBackend] uses wap_ads_sdk; tests supply a fake.
 abstract class AdsBackend {
@@ -42,18 +48,25 @@ class WapAdsBackend implements AdsBackend {
   @override
   Future<void> initialize() async {
     try {
-      await WapAds.initialize(
-        const WapAdsOptions(
-          appId: WapPlatform.appId,
-          appKey: WapPlatform.appKey,
-          baseUrl: WapPlatform.hostUrl,
-          // Build flavour metadata only; testing vs production is decided server-side (guide section 8).
-          environment: kReleaseMode ? WapEnvironment.production : WapEnvironment.development,
-          testMode: false,
-        ),
-        // Replaces the SDK's mock third-party adapters and its hard-coded house campaign (see ad_providers.dart).
-        customProviders: _providers,
-      ).timeout(const Duration(seconds: 12));
+      const options = WapAdsOptions(
+        appId: WapPlatform.appId,
+        appKey: WapPlatform.appKey,
+        baseUrl: WapPlatform.adsHostUrl,
+        // Build flavour metadata only; testing vs production is decided server-side (guide section 8).
+        environment: kReleaseMode ? WapEnvironment.production : WapEnvironment.development,
+        testMode: false,
+      );
+      final configService = WazAppAdsConfigService(options: options, cacheFile: _cacheFile);
+      // WAPCentral -> cached WAPCentral config -> local fallback units; see ads_config_service.dart.
+      // The config step is bounded (6 s), so this outer limit only guards consent + Mobile Ads start-up.
+      await WapAdsCore.instance
+          .initialize(
+            options,
+            // Replaces the SDK's mock third-party adapters and its hard-coded house campaign (see ad_providers.dart).
+            customProviders: _providers,
+            mockConfigService: configService,
+          )
+          .timeout(const Duration(seconds: 30));
       _ready = WapAds.isInitialized;
       _appliedVersion = WapAds.currentConfig?.version;
     } catch (e) {
@@ -62,11 +75,14 @@ class WapAdsBackend implements AdsBackend {
     }
   }
 
+  static Future<File> _cacheFile() async =>
+      File('${(await getApplicationSupportDirectory()).path}/wapcentral/ads_config.json');
+
   @override
   Future<void> refresh() async {
     if (!WapAds.isInitialized) return initialize();
     try {
-      await WapAds.refreshConfig().timeout(const Duration(seconds: 12));
+      await WapAds.refreshConfig().timeout(const Duration(seconds: 15));
     } catch (e) {
       debugPrint('[Ads] config refresh failed: ${e.runtimeType}');
       return;

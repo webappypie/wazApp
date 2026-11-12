@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart' as gma;
 import 'package:wap_ads_sdk/wap_ads.dart';
 
+import 'admob_ad_units.dart';
+import 'ads_config_service.dart';
+
 /// The Google Mobile Ads calls WazApp makes, behind a seam for tests.
 abstract class GoogleAdsApi {
   /// Google UMP consent: refresh, show the form where required, and report
@@ -206,13 +209,7 @@ class AdMobWapProvider implements WapAdProvider {
 
   /// Google's official test units
   /// (developers.google.com/admob/android/test-ads#sample_ad_units).
-  static const testUnits = {
-    AdFormat.banner: 'ca-app-pub-3940256099942544/9214589741',
-    AdFormat.native: 'ca-app-pub-3940256099942544/2247696110',
-    AdFormat.interstitial: 'ca-app-pub-3940256099942544/1033173712',
-    AdFormat.rewarded: 'ca-app-pub-3940256099942544/5224354917',
-    AdFormat.appOpen: 'ca-app-pub-3940256099942544/9257395921',
-  };
+  static const testUnits = AdMobAdUnits.test;
 
   /// Development builds (debug/profile) always request Google's test units,
   /// so production ads are never requested while developing or testing on a
@@ -258,12 +255,13 @@ class AdMobWapProvider implements WapAdProvider {
     config.formats.forEach((format, formatConfig) {
       if (!formatConfig.enabled) return;
       for (final tier in formatConfig.mediationChain) {
-        if (tier.networkId == id && tier.adUnitId.isNotEmpty) {
+        // Only well-formed ad unit IDs; an empty/malformed unit or an App ID is never requested.
+        if (tier.networkId == id && AdMobAdUnits.isAdUnitId(tier.adUnitId)) {
           _units[format] = tier.adUnitId;
         }
       }
     });
-    debugPrint('[AdMob] units from WAPCentral (testMode=${config.testMode}): '
+    debugPrint('[AdMob] units in use (config v${config.version}): '
         '${_units.entries.map((e) => '${e.key.name}=${e.value}').join(', ')}');
     debugPrint('[AdMob] ${adModeSummary(config, useTestAds: _useTestAds)}');
 
@@ -298,7 +296,11 @@ class AdMobWapProvider implements WapAdProvider {
             : 'debug';
     final source = config.version == 'offline_fallback'
         ? 'offline fallback (ads off)'
-        : 'WAPCentral v${config.version}';
+        : config.version == AdConfigResolver.localVersion
+            ? 'LOCAL fallback units (WAPCentral unavailable, nothing cached)'
+            : config.version.contains('+local:')
+                ? 'WAPCentral v${config.version} (some formats from LOCAL fallback)'
+                : 'WAPCentral v${config.version}';
     final formats = config.formats.entries
         .where((e) => e.value.enabled)
         .map((e) => e.key.name)
@@ -306,8 +308,8 @@ class AdMobWapProvider implements WapAdProvider {
     final serving = useTestAds
         ? 'Google TEST units (non-release build safeguard)'
         : config.testMode
-            ? 'WAPCentral units (WAPCentral testing mode)'
-            : 'WAPCentral PRODUCTION units';
+            ? 'test units (WAPCentral testing mode)'
+            : 'PRODUCTION units';
     return 'mode: build=$build source=$source enabled=${config.enabled} '
         'wapTestMode=${config.testMode} formats=[$formats] serving=$serving';
   }
@@ -336,7 +338,7 @@ class AdMobWapProvider implements WapAdProvider {
 
   String? _unitFor(AdFormat format, String adUnitId) {
     final unit = adUnitId.isNotEmpty ? adUnitId : _units[format];
-    if (unit == null) return null;
+    if (unit == null || !AdMobAdUnits.isAdUnitId(unit)) return null;
     return _useTestAds ? testUnits[format] : unit;
   }
 
