@@ -11,6 +11,10 @@
 # WazApp Kotlin native bridge (channel handlers are invoked reflectively by Flutter)
 -keep class com.webappypie.wazapp.** { *; }
 
+# Room databases (WorkManager's WorkDatabase_Impl) are created reflectively via their no-arg constructor.
+# R8 full mode drops it unless kept explicitly; without this the app crashes in InitializationProvider at launch.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+
 # SQLite3 / Drift native binding preservation
 -keep class org.sqlite.** { *; }
 -keep class sqlite3.** { *; }

@@ -84,4 +84,8 @@ dependencies {
     implementation("androidx.media3:media3-effect:1.9.2")
     implementation("androidx.media3:media3-common:1.9.2")
     implementation("com.google.guava:guava:33.4.0-android")
+    // play-services-ads 25.x (via google_mobile_ads) declares WorkManager 2.7.0 + Room 2.2.5. Room 2.2.5's consumer R8
+    // rules don't keep WorkDatabase_Impl's constructor, so R8 full mode strips it and every release build crashes at
+    // startup ("Failed to create an instance of androidx.work.impl.WorkDatabase"). Pin a current WorkManager.
+    implementation("androidx.work:work-runtime:2.10.1")
 }
