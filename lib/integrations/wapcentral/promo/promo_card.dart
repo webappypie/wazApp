@@ -76,21 +76,10 @@ class _PromoCardState extends ConsumerState<PromoCard> {
       child: Text(cta, style: AppTextStyles.labelMedium.copyWith(color: scheme.onPrimary)),
     );
 
-    // Home: campaigns with an animated banner (designed in WAPCentral) show it; the rest keep the
-    // compact card. The Promotions page keeps its large hero layout.
-    final spec = widget.large ? null : p.bannerSpec;
-    if (spec != null) {
-      return _tracked(
-        p,
-        WapAnimatedPromoBanner(
-          key: const Key('promo_banner'),
-          promo: p,
-          spec: spec,
-          margin: EdgeInsets.zero,
-          onTap: () => _open(p),
-        ),
-      );
-    }
+    // Home: campaigns with a video or animated banner (designed in WAPCentral) show it; the rest keep
+    // the compact card. The Promotions page keeps its large hero layout.
+    final rich = widget.large ? null : WapRichPromo.build(p, margin: EdgeInsets.zero, onTap: () => _open(p));
+    if (rich != null) return _tracked(p, rich);
 
     return _tracked(
       p,

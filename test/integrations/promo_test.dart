@@ -15,6 +15,7 @@ PromoPayload _p({
   String? url = 'https://example.com/app',
   bool enabled = true,
   String? banner,
+  String? video,
 }) =>
     PromoPayload(
       schemaVersion: 1,
@@ -25,6 +26,7 @@ PromoPayload _p({
       ctaText: 'Get',
       storeUrl: url,
       banner: banner,
+      video: video,
       cacheTtlSeconds: 60,
       signature: 'x',
     );
@@ -46,6 +48,16 @@ final String _bannerSpec = jsonEncode({
     'badgeText': '#FFFFFF',
   },
   'motion': {'media': 'none', 'text': 'none', 'cta': 'shine', 'ambient': 'drift', 'slideMs': 2000},
+});
+
+/// A valid v1 video-banner design (no poster, so no network images).
+final String _videoSpec = jsonEncode({
+  'v': 1,
+  'videoUrl': 'https://cdn.example.com/promo.mp4',
+  'height': 120,
+  'radius': 12,
+  'overlay': 'title_cta',
+  'colors': {'text': '#FFFFFF', 'ctaBg': '#FACC15', 'ctaText': '#111827'},
 });
 
 class _FakePromo implements PromoBackend {
@@ -144,7 +156,7 @@ void main() {
 
       await tester.pumpWidget(host(large: false));
       await tester.pump(const Duration(milliseconds: 600)); // visibility detector debounce
-      expect(find.byKey(const Key('promo_banner')), findsOneWidget);
+      expect(find.byType(WapAnimatedPromoBanner), findsOneWidget);
       expect(find.text('Try Pikiva'), findsOneWidget);
       expect(b.impressions, ['c1']);
 
@@ -155,7 +167,42 @@ void main() {
       // The Promotions page keeps its large hero layout.
       await tester.pumpWidget(host(large: true));
       await tester.pump(const Duration(milliseconds: 600));
-      expect(find.byKey(const Key('promo_banner')), findsNothing);
+      expect(find.byType(WapAnimatedPromoBanner), findsNothing);
+      expect(find.text('Try Pikiva'), findsOneWidget);
+    });
+
+    testWidgets('a campaign with a video banner shows it on Home and still counts impression and click',
+        (tester) async {
+      final b = _FakePromo();
+      final c = ProviderContainer(overrides: [promoBackendProvider.overrideWithValue(b)]);
+      addTearDown(c.dispose);
+      await c.read(promoControllerProvider.notifier).start();
+      b.notifier.value = _p(video: _videoSpec);
+      Widget host({required bool large}) => UncontrolledProviderScope(
+            container: c,
+            child: MaterialApp(
+              home: MediaQuery(
+                // Reduced motion: the banner holds still.
+                data: const MediaQueryData(size: Size(400, 800), disableAnimations: true),
+                child: Scaffold(body: PromoCard(large: large)),
+              ),
+            ),
+          );
+
+      await tester.pumpWidget(host(large: false));
+      await tester.pump(const Duration(milliseconds: 600)); // visibility detector debounce
+      expect(find.byType(WapVideoPromoBanner), findsOneWidget);
+      expect(find.text('Try Pikiva'), findsOneWidget);
+      expect(b.impressions, ['c1']);
+
+      await tester.tap(find.text('Try Pikiva'));
+      await tester.pump();
+      expect(b.clicks, ['c1']);
+
+      // The Promotions page keeps its large hero layout.
+      await tester.pumpWidget(host(large: true));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(WapVideoPromoBanner), findsNothing);
       expect(find.text('Try Pikiva'), findsOneWidget);
     });
   });
