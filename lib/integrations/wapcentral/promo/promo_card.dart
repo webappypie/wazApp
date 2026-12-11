@@ -76,6 +76,104 @@ class _PromoCardState extends ConsumerState<PromoCard> {
       child: Text(cta, style: AppTextStyles.labelMedium.copyWith(color: scheme.onPrimary)),
     );
 
+    // Home: campaigns with an animated banner (designed in WAPCentral) show it; the rest keep the
+    // compact card. The Promotions page keeps its large hero layout.
+    final spec = widget.large ? null : p.bannerSpec;
+    if (spec != null) {
+      return _tracked(
+        p,
+        WapAnimatedPromoBanner(
+          key: const Key('promo_banner'),
+          promo: p,
+          spec: spec,
+          margin: EdgeInsets.zero,
+          onTap: () => _open(p),
+        ),
+      );
+    }
+
+    return _tracked(
+      p,
+      Material(
+        color: AppColors.card(context),
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+            boxShadow: context.waz.softShadow,
+          ),
+          child: InkWell(
+            onTap: () => _open(p),
+            child: Semantics(
+              button: true,
+              label: [
+                p.sponsorLabel ?? 'Promotion',
+                p.title,
+                p.description,
+                p.ctaText,
+              ].whereType<String>().where((e) => e.isNotEmpty).join('. '),
+              child: ExcludeSemantics(
+                child: widget.large
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (hasImage)
+                            AspectRatio(
+                              aspectRatio: 16 / 9,
+                              child: Image.network(
+                                image.toString(),
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => ColoredBox(color: scheme.surfaceContainerHighest),
+                              ),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.all(AppSpacing.md),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                text,
+                                const SizedBox(height: AppSpacing.sm + 4),
+                                ctaPill,
+                              ],
+                            ),
+                          ),
+                        ],
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.all(AppSpacing.sm + 4),
+                        child: Row(
+                          children: [
+                            if (hasImage) ...[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(AppRadius.md),
+                                child: Image.network(
+                                  image.toString(),
+                                  width: 56,
+                                  height: 56,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, _, _) => const SizedBox(width: 56),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm + 4),
+                            ],
+                            Expanded(child: text),
+                            const SizedBox(width: AppSpacing.sm),
+                            ctaPill,
+                          ],
+                        ),
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Applies the padding and counts the impression once at least half is visible.
+  Widget _tracked(PromoPayload p, Widget child) {
     return Padding(
       padding: widget.padding,
       child: VisibilityDetector(
@@ -86,81 +184,7 @@ class _PromoCardState extends ConsumerState<PromoCard> {
             ref.read(promoControllerProvider.notifier).recordImpression(p);
           }
         },
-        child: Material(
-          color: AppColors.card(context),
-          borderRadius: radius,
-          clipBehavior: Clip.antiAlias,
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
-              boxShadow: context.waz.softShadow,
-            ),
-            child: InkWell(
-              onTap: () => _open(p),
-              child: Semantics(
-                button: true,
-                label: [
-                  p.sponsorLabel ?? 'Promotion',
-                  p.title,
-                  p.description,
-                  p.ctaText,
-                ].whereType<String>().where((e) => e.isNotEmpty).join('. '),
-                child: ExcludeSemantics(
-                  child: widget.large
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (hasImage)
-                              AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: Image.network(
-                                  image.toString(),
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) => ColoredBox(color: scheme.surfaceContainerHighest),
-                                ),
-                              ),
-                            Padding(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  text,
-                                  const SizedBox(height: AppSpacing.sm + 4),
-                                  ctaPill,
-                                ],
-                              ),
-                            ),
-                          ],
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.all(AppSpacing.sm + 4),
-                          child: Row(
-                            children: [
-                              if (hasImage) ...[
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(AppRadius.md),
-                                  child: Image.network(
-                                    image.toString(),
-                                    width: 56,
-                                    height: 56,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (_, _, _) => const SizedBox(width: 56),
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.sm + 4),
-                              ],
-                              Expanded(child: text),
-                              const SizedBox(width: AppSpacing.sm),
-                              ctaPill,
-                            ],
-                          ),
-                        ),
-                ),
-              ),
-            ),
-          ),
-        ),
+        child: child,
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,7 @@ PromoPayload _p({
   String? title = 'Try Pikiva',
   String? url = 'https://example.com/app',
   bool enabled = true,
+  String? banner,
 }) =>
     PromoPayload(
       schemaVersion: 1,
@@ -21,9 +24,29 @@ PromoPayload _p({
       description: 'Great app',
       ctaText: 'Get',
       storeUrl: url,
+      banner: banner,
       cacheTtlSeconds: 60,
       signature: 'x',
     );
+
+/// A valid v1 animated-banner design (no media, so no network images).
+final String _bannerSpec = jsonEncode({
+  'v': 1,
+  'height': 120,
+  'layout': 'media_right',
+  'radius': 14,
+  'background': {'style': 'gradient', 'from': '#1E1B4B', 'to': '#7C3AED', 'angle': 135},
+  'media': <String>[],
+  'colors': {
+    'text': '#FFFFFF',
+    'subtext': '#DDD6FE',
+    'ctaBg': '#FACC15',
+    'ctaText': '#1E1B4B',
+    'badgeBg': '#F43F5E',
+    'badgeText': '#FFFFFF',
+  },
+  'motion': {'media': 'none', 'text': 'none', 'cta': 'shine', 'ambient': 'drift', 'slideMs': 2000},
+});
 
 class _FakePromo implements PromoBackend {
   _FakePromo({this.configured = true});
@@ -99,6 +122,41 @@ void main() {
       b.notifier.value = _p(url: 'ftp://bad');
       await tester.pump();
       expect(find.text('Try Pikiva'), findsNothing);
+    });
+
+    testWidgets('a campaign with an animated banner shows it on Home and still counts impression and click',
+        (tester) async {
+      final b = _FakePromo();
+      final c = ProviderContainer(overrides: [promoBackendProvider.overrideWithValue(b)]);
+      addTearDown(c.dispose);
+      await c.read(promoControllerProvider.notifier).start();
+      b.notifier.value = _p(banner: _bannerSpec);
+      Widget host({required bool large}) => UncontrolledProviderScope(
+            container: c,
+            child: MaterialApp(
+              home: MediaQuery(
+                // Reduced motion: the banner holds still.
+                data: const MediaQueryData(size: Size(400, 800), disableAnimations: true),
+                child: Scaffold(body: PromoCard(large: large)),
+              ),
+            ),
+          );
+
+      await tester.pumpWidget(host(large: false));
+      await tester.pump(const Duration(milliseconds: 600)); // visibility detector debounce
+      expect(find.byKey(const Key('promo_banner')), findsOneWidget);
+      expect(find.text('Try Pikiva'), findsOneWidget);
+      expect(b.impressions, ['c1']);
+
+      await tester.tap(find.text('Try Pikiva'));
+      await tester.pump();
+      expect(b.clicks, ['c1']);
+
+      // The Promotions page keeps its large hero layout.
+      await tester.pumpWidget(host(large: true));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byKey(const Key('promo_banner')), findsNothing);
+      expect(find.text('Try Pikiva'), findsOneWidget);
     });
   });
 }
